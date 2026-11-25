@@ -26,7 +26,7 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="../assets/css/style.css?v=71">
+<link rel="stylesheet" href="../assets/css/style.css?v=72">
 </head>
 <body>
 
@@ -70,10 +70,10 @@
     <!-- Kategori Filter Tabs -->
     <div class="cat-filter-wrap" role="tablist" aria-label="Filter Kategori Kegiatan">
       <button class="cat-pill active" onclick="filterCategory('all', this)" role="tab" aria-selected="true">
-        🌟 Semua <span class="count">13</span>
+        🌟 Semua <span class="count">14</span>
       </button>
       <button class="cat-pill" onclick="filterCategory('acara', this)" role="tab" aria-selected="false">
-        🎉 Acara Sekolah <span class="count">4</span>
+        🎉 Acara Sekolah <span class="count">5</span>
       </button>
       <button class="cat-pill" onclick="filterCategory('program', this)" role="tab" aria-selected="false">
         🎒 Program Sekolah <span class="count">6</span>
@@ -87,6 +87,16 @@
     </div>
 
     <div class="list-row" id="kegiatan-list">
+      <a class="list-item" data-cat="acara" href="kegiatan/hari-guru-2026.html">
+        <img src="../assets/images/kegiatan/hari-guru-2026/hari-guru-1.jpg" alt="Peringatan Hari Guru Nasional 2026" loading="lazy">
+        <div>
+          <div class="tgl">25 November 2026</div>
+          <span class="cat-badge acara">Acara Sekolah</span>
+          <h3>Peringatan Hari Guru Nasional 2026</h3>
+          <p>Persembahan penampilan siswa, penyerahan sertifikat apresiasi, dan momen kebersamaan penuh syukur memperingati Hari Guru Nasional 2026 di Methodist-11 Medan.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
       <a class="list-item" data-cat="program" href="kegiatan/kunjungan-dancow.html">
         <img src="../assets/images/kegiatan/dancow/dancow-1.jpg?v=2" alt="Kunjungan &amp; Senam Dancow FortiGro" loading="lazy">
         <div>
@@ -226,7 +236,7 @@
 
 <footer>
   © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
-  <div class="footer-meta">Versi 0.0054</div>
+  <div class="footer-meta">Versi 0.0055</div>
 </footer>
 
   <div class="lightbox" id="lightbox" onclick="lightboxBg(event)">
