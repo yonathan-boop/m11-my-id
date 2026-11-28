@@ -43,6 +43,7 @@ body {
   color: var(--text);
   overflow: hidden;
   overflow-x: hidden;
+  overscroll-behavior: none;
 }
 
 .hidden {
@@ -587,4 +588,135 @@ body {
   .stage {
     padding: 18px;
   }
+}
+
+/* Mobile Auto-Landscape (Virtual CSS Rotate + Native Compact Landscape) */
+body.virtual-landscape .reader-view {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--vh, 100dvh);
+  height: var(--vw, 100dvw);
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+body.compact-landscape .reader-toolbar {
+  flex-wrap: nowrap;
+  padding: 4px 10px;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body.compact-landscape .reader-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+body.compact-landscape .toolbar-group {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+body.compact-landscape .brand-badge {
+  width: 28px;
+  height: 28px;
+  font-size: 0.9rem;
+  border-radius: 7px;
+}
+
+body.compact-landscape .title-wrap {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+body.compact-landscape .reader-title {
+  font-size: 0.82rem;
+  max-width: 150px;
+}
+
+body.compact-landscape .page-indicator {
+  font-size: 0.74rem;
+  padding: 3px 7px;
+}
+
+body.compact-landscape .ed-btn {
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 0.74rem;
+}
+
+body.compact-landscape .btn {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+}
+
+body.compact-landscape .btn-xs {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 2px 6px;
+  font-size: 0.74rem;
+}
+
+body.compact-landscape .btn-text {
+  display: none;
+}
+
+body.compact-landscape .jump-form input {
+  width: 42px;
+  min-height: 32px;
+  font-size: 0.76rem;
+}
+
+body.compact-landscape .zoom-select {
+  min-height: 28px;
+  font-size: 0.74rem;
+  padding: 2px 4px;
+}
+
+body.compact-landscape .stage {
+  padding: 6px 10px;
+}
+
+body.compact-landscape .thumb-drawer {
+  position: absolute;
+  width: 210px;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.45);
+}
+
+body.compact-landscape .reader-controls {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+}
+
+body.compact-landscape .nav-buttons {
+  display: contents;
+}
+
+body.compact-landscape #prev-btn {
+  order: 1;
+}
+
+body.compact-landscape .scrubber-wrap {
+  order: 2;
+  flex: 1;
+  width: auto;
+  max-width: 380px;
+}
+
+body.compact-landscape #next-btn {
+  order: 3;
+}
+
+body.compact-landscape .nav-btn {
+  min-width: 104px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  flex-shrink: 0;
 }

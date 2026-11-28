@@ -38,7 +38,14 @@ class InstantWebpFlipbook {
     this.numPages = this.edition.totalPages;
     this.totalLeaves = 0;
     this.currentLeaf = 0;
-    this.singleMode = window.innerWidth < 760;
+    this.singleMode = false;
+    this.isTouchDevice =
+      Boolean(window.matchMedia?.('(pointer: coarse)')?.matches) ||
+      (navigator.maxTouchPoints || 0) > 0 ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    this.userDisabledVirtualLandscape = false;
+    this.virtualLandscape = false;
+    this.compactLandscape = false;
     this.zoom = 1;
     this.panX = 0;
     this.panY = 0;
@@ -136,28 +143,52 @@ class InstantWebpFlipbook {
       setTimeout(() => this.updateLayoutSize(), 30);
     });
 
+    this.el.orientToggleBtn?.addEventListener('click', () => {
+      this.userDisabledVirtualLandscape = !this.userDisabledVirtualLandscape;
+      this.updateOrientationMode();
+      this.updateLayoutSize();
+    });
+
     this.el.fullscreenBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
+        const req = document.documentElement.requestFullscreen?.();
+        if (req && typeof req.then === 'function') {
+          req
+            .then(() => screen.orientation?.lock?.('landscape')?.catch?.(() => {}))
+            .catch(() => {});
+        }
       } else {
+        try {
+          screen.orientation?.unlock?.();
+        } catch {}
         document.exitFullscreen?.().catch(() => {});
       }
     });
 
+    const handleViewportChange = () => {
+      this.updateOrientationMode();
+      this.updateLayoutSize();
+    };
+    window.addEventListener('resize', handleViewportChange);
+    window.addEventListener('orientationchange', handleViewportChange);
+    window.visualViewport?.addEventListener('resize', handleViewportChange);
+
     // Mouse pan when zoomed
     this.el.stage.addEventListener('mousedown', (e) => {
       if (this.zoom <= 1 || e.button !== 0) return;
+      const pt = this.toLocalPoint(e.clientX, e.clientY);
       this.isPanning = true;
       this.didPanMove = false;
-      this.panStartX = e.clientX - this.panX;
-      this.panStartY = e.clientY - this.panY;
+      this.panStartX = pt.x - this.panX;
+      this.panStartY = pt.y - this.panY;
       this.el.stage.classList.add('panning');
     });
 
     window.addEventListener('mousemove', (e) => {
       if (!this.isPanning) return;
-      const dx = e.clientX - this.panStartX;
-      const dy = e.clientY - this.panStartY;
+      const pt = this.toLocalPoint(e.clientX, e.clientY);
+      const dx = pt.x - this.panStartX;
+      const dy = pt.y - this.panStartY;
       if (Math.abs(dx - this.panX) > 4 || Math.abs(dy - this.panY) > 4) {
         this.didPanMove = true;
       }
@@ -197,13 +228,14 @@ class InstantWebpFlipbook {
           this.pinchStartDist = this.getTouchDistance(e.touches[0], e.touches[1]);
           this.pinchStartZoom = this.zoom;
         } else if (e.touches.length === 1) {
+          const pt = this.toLocalPoint(e.touches[0].clientX, e.touches[0].clientY);
           if (this.zoom > 1) {
             this.touchMode = 'pan';
-            this.panStartX = e.touches[0].clientX - this.panX;
-            this.panStartY = e.touches[0].clientY - this.panY;
+            this.panStartX = pt.x - this.panX;
+            this.panStartY = pt.y - this.panY;
           } else {
             this.touchMode = 'swipe';
-            this.touchStartX = e.touches[0].clientX;
+            this.touchStartX = pt.x;
           }
         }
       },
@@ -221,8 +253,9 @@ class InstantWebpFlipbook {
           }
         } else if (this.touchMode === 'pan' && e.touches.length === 1 && this.zoom > 1) {
           e.preventDefault();
-          this.panX = e.touches[0].clientX - this.panStartX;
-          this.panY = e.touches[0].clientY - this.panStartY;
+          const pt = this.toLocalPoint(e.touches[0].clientX, e.touches[0].clientY);
+          this.panX = pt.x - this.panStartX;
+          this.panY = pt.y - this.panStartY;
           this.clampPan();
           this.applyViewportTransform();
         }
@@ -234,16 +267,18 @@ class InstantWebpFlipbook {
       'touchend',
       (e) => {
         if (this.touchMode === 'swipe' && this.zoom === 1 && e.changedTouches.length > 0) {
-          const delta = e.changedTouches[0].clientX - this.touchStartX;
+          const pt = this.toLocalPoint(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+          const delta = pt.x - this.touchStartX;
           if (delta < -40) this.next();
           else if (delta > 40) this.prev();
         }
         if (e.touches.length === 0) {
           this.touchMode = null;
         } else if (e.touches.length === 1 && this.zoom > 1) {
+          const pt = this.toLocalPoint(e.touches[0].clientX, e.touches[0].clientY);
           this.touchMode = 'pan';
-          this.panStartX = e.touches[0].clientX - this.panX;
-          this.panStartY = e.touches[0].clientY - this.panY;
+          this.panStartX = pt.x - this.panX;
+          this.panStartY = pt.y - this.panY;
         }
       },
       { passive: true }
@@ -283,6 +318,40 @@ class InstantWebpFlipbook {
 
   getTouchDistance(t1, t2) {
     return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  toLocalPoint(clientX, clientY) {
+    if (!this.virtualLandscape) return { x: clientX, y: clientY };
+    return { x: clientY, y: -clientX };
+  }
+
+  updateOrientationMode() {
+    const vw = window.visualViewport?.width || window.innerWidth;
+    const vh = window.visualViewport?.height || window.innerHeight;
+    document.documentElement.style.setProperty('--vw', `${vw}px`);
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+
+    const isPortrait = vh > vw;
+    const isMobilePortrait = isPortrait && ((this.isTouchDevice && vw <= 900) || vw <= 540);
+    if (!isPortrait) {
+      this.userDisabledVirtualLandscape = false;
+    }
+
+    const nextVirtual = isMobilePortrait && !this.userDisabledVirtualLandscape;
+    const effW = nextVirtual ? vh : vw;
+    const effH = nextVirtual ? vw : vh;
+    const nextCompact = nextVirtual || (effW > effH && effH <= 540);
+
+    this.virtualLandscape = nextVirtual;
+    this.compactLandscape = nextCompact;
+
+    document.body.classList.toggle('virtual-landscape', nextVirtual);
+    document.body.classList.toggle('compact-landscape', nextCompact);
+
+    if (this.el.orientToggleBtn) {
+      this.el.orientToggleBtn.classList.toggle('hidden', !isMobilePortrait);
+      this.el.orientToggleBtn.textContent = nextVirtual ? '📱 Portrait' : '📱 Landscape';
+    }
   }
 
   applyTheme(theme) {
@@ -336,6 +405,7 @@ class InstantWebpFlipbook {
 
   init() {
     this.applyTheme(localStorage.getItem('ynm11-buku-theme') || 'dark');
+    this.updateOrientationMode();
     this.syncEditionUi();
     this.updateModeButton();
     this.buildBookDom();
@@ -426,9 +496,12 @@ class InstantWebpFlipbook {
   }
 
   updateLayoutSize() {
-    const rect = this.el.stage.getBoundingClientRect();
-    const availW = Math.max(240, rect.width - 28);
-    const availH = Math.max(220, rect.height - 24);
+    const stageW = this.el.stage.clientWidth;
+    const stageH = this.el.stage.clientHeight;
+    const padX = this.compactLandscape ? 16 : 28;
+    const padY = this.compactLandscape ? 12 : 24;
+    const availW = Math.max(200, stageW - padX);
+    const availH = Math.max(160, stageH - padY);
 
     if (this.singleMode) {
       let pageW = availW;
@@ -644,7 +717,13 @@ class InstantWebpFlipbook {
       num.textContent = `Hal. ${p}`;
 
       item.append(img, num);
-      item.addEventListener('click', () => this.goToPage(p));
+      item.addEventListener('click', () => {
+        this.goToPage(p);
+        if (this.compactLandscape) {
+          this.el.thumbDrawer.classList.add('hidden');
+          setTimeout(() => this.updateLayoutSize(), 30);
+        }
+      });
       this.el.thumbList.appendChild(item);
     }
     this.highlightThumbnail(this.getCurrentAnchorPage());
@@ -701,11 +780,12 @@ class InstantWebpFlipbook {
       this.panY = 0;
       return;
     }
-    const stageRect = this.el.stage.getBoundingClientRect();
+    const stageW = this.el.stage.clientWidth;
+    const stageH = this.el.stage.clientHeight;
     const bookW = this.singleMode ? this.pageCssWidth : this.pageCssWidth * 2;
     const bookH = this.pageCssHeight;
-    const maxPanX = Math.max(100, (bookW * this.zoom - stageRect.width) / 2 + 80);
-    const maxPanY = Math.max(100, (bookH * this.zoom - stageRect.height) / 2 + 80);
+    const maxPanX = Math.max(100, (bookW * this.zoom - stageW) / 2 + 80);
+    const maxPanY = Math.max(100, (bookH * this.zoom - stageH) / 2 + 80);
     this.panX = Math.max(-maxPanX, Math.min(maxPanX, this.panX));
     this.panY = Math.max(-maxPanY, Math.min(maxPanY, this.panY));
   }
@@ -776,6 +856,7 @@ const reader = new InstantWebpFlipbook({
   drawerCloseBtn: document.getElementById('drawer-close-btn'),
   thumbDrawer: document.getElementById('thumb-drawer'),
   thumbList: document.getElementById('thumb-list'),
+  orientToggleBtn: document.getElementById('orient-toggle-btn'),
   fullscreenBtn: document.getElementById('fullscreen-btn'),
 });
 
