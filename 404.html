@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="id" data-color="navy-gold">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Tidak Ditemukan (404) | Methodist-11 Medan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1e3a8a">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('m11-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { }
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/style.css?v=73">
+<link rel="icon" href="/assets/images/Picture1.png" type="image/png">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo cursor-pointer" href="/">
+      <img src="/assets/images/Picture1.png" alt="Logo Methodist-11">
+      <span class="logo-txt">
+        <span class="logo-full">Methodist-11 Medan</span>
+        <span class="logo-sub">TK · SD · SMP Swasta Kristen</span>
+      </span>
+    </a>
+    <nav id="menu">
+      <a href="/#beranda">Beranda</a>
+      <a href="/#kenapa">Keunggulan</a>
+      <a href="/#jenjang">Jenjang</a>
+      <a href="/#fasilitas">Fasilitas</a>
+      <a href="/#pengumuman">Berita</a>
+      <a href="/pages/kalender.html">Kalender Pendidikan</a>
+      <a href="/#kontak">Kontak</a>
+      <a href="/pages/erapor.html" class="nav-erapor">e-Rapor ↗</a>
+      <a href="/pages/pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap">🌙</button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu navigasi">☰</button>
+    </div>
+  </div>
+</header>
+
+<main style="padding: 84px 20px; text-align: center;">
+  <div class="container" style="max-width: 640px;">
+    <span class="eyebrow">KESALAHAN 404</span>
+    <h1 style="font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 850; color: var(--teks-judul); margin-bottom: 14px;">Halaman tidak ditemukan</h1>
+    <p class="lead">Tautan yang Anda buka mungkin sudah dipindahkan, salah ketik, atau tidak lagi tersedia di website Methodist-11 Medan.</p>
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+      <a class="btn" href="/">← Kembali ke Beranda</a>
+      <a class="btn" href="/pages/pendaftaran.html" style="background: var(--surface); border: 1.5px solid var(--border); color: var(--teks);">Info Pendaftaran PPDB</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
+  <div class="footer-meta">Versi 0.0056</div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    var el = document.documentElement;
+    var t = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    el.setAttribute('data-theme', t);
+    try { localStorage.setItem('m11-theme', t); } catch (e) { }
+    var b = document.getElementById('theme-toggle');
+    if (b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+  (function () {
+    var b = document.getElementById('theme-toggle');
+    if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+  })();
+
+  function toggleMenu(force) {
+    var menu = document.getElementById('menu');
+    if (!menu) return;
+    var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    var btn = document.querySelector('.menu-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      btn.textContent = open ? '✕' : '☰';
+    }
+  }
+  function closeMenu() { toggleMenu(false); }
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>
+</body>
+</html>

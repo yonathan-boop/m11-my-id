@@ -181,6 +181,7 @@
       font-size: 13px;
       font-weight: 750;
       letter-spacing: 0.19em;
+      white-space: nowrap;
     }
 
     .brand-sub {
@@ -192,13 +193,16 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 38px;
       padding: 8px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -206,6 +210,7 @@
       color: #c8d6e9;
       font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
       transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
     }
 
@@ -591,13 +596,35 @@
 
     @media (max-width: 430px) {
       .page {
-        padding-inline: 17px;
+        padding-inline: 16px;
+      }
+
+      .topbar {
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .brand-name {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+      }
+
+      .back-btn {
+        padding: 6px 10px;
+        font-size: 10px;
       }
 
       .year-badge {
-        max-width: 132px;
-        white-space: normal;
-        line-height: 1.35;
+        padding: 6px 10px;
+        font-size: 9.5px;
+        white-space: nowrap;
       }
 
       .eyebrow {

@@ -11,7 +11,7 @@ function syncTheme() {
   const button = document.getElementById('theme-toggle');
   if (!button) return;
   const dark = document.documentElement.dataset.theme === 'dark';
-  button.textContent = dark ? '☀' : '◐';
+  button.textContent = dark ? '☀️' : '🌙';
   button.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
 }
 function toggleMenu(force) {
@@ -20,9 +20,11 @@ function toggleMenu(force) {
   const open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
   menu.classList.toggle('open', open);
   const button = document.querySelector('.menu-toggle');
-  button.setAttribute('aria-expanded', String(open));
-  button.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-  button.textContent = open ? '✕' : '☰';
+  if (button) {
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    button.textContent = open ? '✕' : '☰';
+  }
 }
 syncTheme();
 
@@ -38,9 +40,10 @@ function smoothScrollToY(targetY, duration) {
   duration = duration || Math.min(850, Math.max(480, Math.round(Math.abs(distance) * 0.28)));
   let startTime = null;
 
-  const prevScrollBehavior = document.documentElement.style.scrollBehavior;
-  document.documentElement.style.scrollBehavior = 'auto';
-  document.body.style.scrollBehavior = 'auto';
+  const prevHtmlSB = document.documentElement.style.scrollBehavior;
+  const prevBodySB = document.body.style.scrollBehavior;
+  document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important');
+  document.body.style.setProperty('scroll-behavior', 'auto', 'important');
 
   function easeInOutCubic(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -59,8 +62,10 @@ function smoothScrollToY(targetY, duration) {
       scrollAnimId = requestAnimationFrame(step);
     } else {
       window.scrollTo(0, Math.round(targetY));
-      document.documentElement.style.scrollBehavior = prevScrollBehavior;
-      document.body.style.scrollBehavior = prevScrollBehavior;
+      if (prevHtmlSB) document.documentElement.style.scrollBehavior = prevHtmlSB;
+      else document.documentElement.style.removeProperty('scroll-behavior');
+      if (prevBodySB) document.body.style.scrollBehavior = prevBodySB;
+      else document.body.style.removeProperty('scroll-behavior');
       scrollAnimId = null;
     }
   }
@@ -218,16 +223,24 @@ document.querySelectorAll('.scroll-row').forEach((row, index) => {
 
 const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
 document.querySelectorAll('[data-event-end]').forEach(card => {
+  const body = card.querySelector('.kartu-badan') || card.querySelector('div');
+  if (!body || body.querySelector('.event-status')) return;
   const label = today > card.dataset.eventEnd ? 'Kegiatan selesai' : card.dataset.eventStart && today < card.dataset.eventStart ? 'Akan datang' : 'Agenda sekolah';
   const badge = document.createElement('span');
   badge.className = 'event-status';
   badge.textContent = label;
-  card.querySelector('.kartu-badan')?.prepend(badge);
+  body.prepend(badge);
 });
 const jenjang = document.getElementById('jenjang');
-if (jenjang) jenjang.addEventListener('change', () => {
-  document.getElementById('admission-chat').href = 'https://wa.me/6285261053664?text=' + encodeURIComponent(`Halo Miss, saya ingin informasi pendaftaran ${jenjang.value} Methodist-11. Mohon info biaya, persyaratan, dan jadwal kunjungan. Terima kasih.`);
-});
+const admissionChat = document.getElementById('admission-chat');
+function syncAdmissionChat() {
+  if (!jenjang || !admissionChat) return;
+  admissionChat.href = 'https://wa.me/6285261053664?text=' + encodeURIComponent(`Halo Miss, saya ingin informasi pendaftaran ${jenjang.value} Methodist-11. Mohon info biaya, persyaratan, dan jadwal kunjungan. Terima kasih.`);
+}
+if (jenjang) {
+  syncAdmissionChat();
+  jenjang.addEventListener('change', syncAdmissionChat);
+}
 
 
 // Show the current announcement once per tab session; keep a manual opener.
@@ -257,6 +270,4 @@ if (announcementDialog) {
   let seen = false;
   try { seen = sessionStorage.getItem(seenKey) === 'seen'; } catch (_) {}
   if (!seen && today <= announcementDialog.dataset.expires) showAnnouncement();
-}
-
 }

@@ -6,18 +6,18 @@
 <title>Kalender Pendidikan - Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11</title>
 <meta name="description" content="Kalender pendidikan TK-SD-SMP Swasta Methodist-11 Medan tahun ajaran 2026/2027. Jadwal semester, libur, dan kegiatan sekolah.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://methodist11.sch.id/pages/kalender.html">
+<link rel="canonical" href="https://methodist-11.my.id/pages/kalender.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Methodist-11 Medan">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Kalender Pendidikan - Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11">
 <meta property="og:description" content="Kalender pendidikan TK-SD-SMP Swasta Methodist-11 Medan tahun ajaran 2026/2027. Jadwal semester, libur, dan kegiatan sekolah.">
-<meta property="og:url" content="https://methodist11.sch.id/pages/kalender.html">
-<meta property="og:image" content="https://methodist11.sch.id/assets/images/kegiatan.jpg">
+<meta property="og:url" content="https://methodist-11.my.id/pages/kalender.html">
+<meta property="og:image" content="https://methodist-11.my.id/assets/images/kegiatan.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kalender Pendidikan - Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11">
 <meta name="twitter:description" content="Kalender pendidikan TK-SD-SMP Swasta Methodist-11 Medan tahun ajaran 2026/2027. Jadwal semester, libur, dan kegiatan sekolah.">
-<meta name="twitter:image" content="https://methodist11.sch.id/assets/images/kegiatan.jpg">
+<meta name="twitter:image" content="https://methodist-11.my.id/assets/images/kegiatan.jpg">
 <script>
   (function () {
     try {
@@ -26,7 +26,8 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="../assets/css/style.css?v=72">
+<link rel="stylesheet" href="../assets/css/style.css?v=73">
+<link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body>
 
@@ -69,15 +70,17 @@
     <div class="kalender-wrap">
       <iframe class="pdf-frame" src="../assets/kalender/KALENDER-PENDIDIKAN-2026-2027.pdf" title="Kalender Pendidikan 2026/2027"></iframe>
     </div>
-    <p class="kalender-action">
+    <p class="kalender-hint">Jika pratinjau PDF tidak tampil di browser HP, silakan buka atau unduh file melalui tombol di bawah ini.</p>
+    <div class="kalender-action">
+      <a class="btn" href="../assets/kalender/KALENDER-PENDIDIKAN-2026-2027.pdf" target="_blank" rel="noopener">📄 Buka PDF</a>
       <a class="btn" href="../assets/kalender/KALENDER-PENDIDIKAN-2026-2027.pdf" download="KALENDER PENDIDIKAN 2026-2027.pdf">⬇ Unduh PDF</a>
-    </p>
+    </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
-  <div class="footer-meta">Versi 0.0055</div>
+  © 2026 Yayasan Pendidikan Kristen Methodist Titus <br>TK-SD-SMP Swasta Methodist-11
+  <div class="footer-meta">Versi 0.0056</div>
 </footer>
 
 <script>
@@ -94,12 +97,30 @@
     if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
   })();
 
-  function toggleMenu() { document.getElementById('menu').classList.toggle('open'); }
-
-  function closeMenu() { document.getElementById('menu').classList.remove('open'); }
-
+  function toggleMenu(force) {
+    var menu = document.getElementById('menu');
+    if (!menu) return;
+    var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    var btn = document.querySelector('.menu-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      btn.textContent = open ? '✕' : '☰';
+    }
+  }
+  function closeMenu() { toggleMenu(false); }
   document.querySelectorAll('#menu a').forEach(function (a) {
     a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var lb = document.getElementById('lightbox');
+      if (!lb || !lb.classList.contains('open')) closeMenu();
+    }
   });
 </script>
 </body>

@@ -26,21 +26,21 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/css/style.css?v=72">
+<link rel="stylesheet" href="../../assets/css/style.css?v=73">
 <style>
   .finalis-highlight-card {
-    background: var(--bg-surface, #ffffff);
-    border: 1px solid var(--border-color, #e2e8f0);
-    border-radius: var(--radius-md, 12px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 14px);
     padding: 22px 24px;
     margin: 24px 0;
-    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+    box-shadow: var(--shadow-sm);
   }
   .finalis-highlight-card h3 {
     margin-top: 0;
     margin-bottom: 14px;
     font-size: 1.15rem;
-    color: var(--primary, #003366);
+    color: var(--teks-judul);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -49,6 +49,7 @@
     margin: 0;
     padding-left: 20px;
     line-height: 1.85;
+    color: var(--teks);
   }
   .finalis-list > li {
     margin-bottom: 10px;
@@ -59,23 +60,25 @@
     padding-left: 20px;
     margin-top: 4px;
     font-weight: 500;
+    color: var(--teks-muted);
   }
   .final-schedule-box {
-    background: rgba(13, 110, 253, 0.05);
-    border-left: 4px solid var(--primary, #003366);
+    background: var(--surface-2);
+    border-left: 4px solid var(--biru);
     padding: 18px 22px;
-    border-radius: 0 var(--radius-md, 12px) var(--radius-md, 12px) 0;
+    border-radius: 0 var(--radius-md, 14px) var(--radius-md, 14px) 0;
     margin: 24px 0;
   }
   .final-schedule-box h3 {
     margin-top: 0;
     margin-bottom: 12px;
     font-size: 1.1rem;
-    color: var(--primary, #003366);
+    color: var(--teks-judul);
   }
   .final-schedule-box p {
     margin: 6px 0;
     line-height: 1.6;
+    color: var(--teks);
   }
   .poster-flex {
     display: flex;
@@ -87,17 +90,17 @@
   .poster-item {
     flex: 1 1 300px;
     max-width: 440px;
-    background: var(--bg-card, #ffffff);
-    border-radius: var(--radius-md, 12px);
+    background: var(--surface);
+    border-radius: var(--radius-md, 14px);
     overflow: hidden;
-    box-shadow: var(--shadow-md, 0 4px 6px rgba(0,0,0,0.07));
-    border: 1px solid var(--border-color, #e2e8f0);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
     text-align: center;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
   .poster-item:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg, 0 10px 15px rgba(0,0,0,0.1));
+    box-shadow: var(--shadow-lg);
   }
   .poster-item img {
     width: 100%;
@@ -109,9 +112,9 @@
     padding: 12px 16px;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--text-color, #1e293b);
-    background: var(--bg-surface, #f8fafc);
-    border-top: 1px solid var(--border-color, #e2e8f0);
+    color: var(--teks-judul);
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
   }
   @media (max-width: 600px) {
     .finalis-highlight-card, .final-schedule-box {
@@ -122,6 +125,7 @@
     }
   }
 </style>
+<link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body>
 
@@ -142,7 +146,8 @@
       <a href="../../index.html#pengumuman">Berita</a>
       <a href="../kalender.html">Kalender Pendidikan</a>
       <a href="../../index.html#kontak">Kontak</a>
-      <a href="../erapor.html" class="nav-erapor">e-Rapor ↗</a>`r`n      <a href="../pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
+      <a href="../erapor.html" class="nav-erapor">e-Rapor ↗</a>
+      <a href="../pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap">🌙</button>
@@ -214,14 +219,14 @@
 
   <footer>
     © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
-    <div class="footer-meta">Versi 0.0055</div>
+    <div class="footer-meta">Versi 0.0056</div>
   </footer>
 
   <div class="lightbox" id="lightbox" onclick="lightboxBg(event)">
-    <button class="lb-btn lb-close" onclick="closeLightbox()">✕</button>
-    <button class="lb-btn lb-prev" onclick="lbNav(-1)">‹</button>
+    <button type="button" class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Tutup galeri">✕</button>
+    <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Foto sebelumnya">‹</button>
     <img id="lb-img" src="" alt="Poster Finalis Methodistnesia">
-    <button class="lb-btn lb-next" onclick="lbNav(1)">›</button>
+    <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Foto berikutnya">›</button>
     <div class="lb-counter" id="lb-counter"></div>
   </div>
 
@@ -239,13 +244,31 @@
       if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
     })();
 
-    function toggleMenu() { document.getElementById('menu').classList.toggle('open'); }
-
-    function closeMenu() { document.getElementById('menu').classList.remove('open'); }
-
-    document.querySelectorAll('#menu a').forEach(function (a) {
-      a.addEventListener('click', closeMenu);
-    });
+    function toggleMenu(force) {
+    var menu = document.getElementById('menu');
+    if (!menu) return;
+    var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    var btn = document.querySelector('.menu-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      btn.textContent = open ? '✕' : '☰';
+    }
+  }
+  function closeMenu() { toggleMenu(false); }
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var lb = document.getElementById('lightbox');
+      if (!lb || !lb.classList.contains('open')) closeMenu();
+    }
+  });
 
     var lbItems = [];
     var lbIdx = 0;
@@ -275,8 +298,15 @@
 
     function showLb() {
       var img = document.getElementById('lb-img');
-      img.src = lbItems[lbIdx];
-      document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbItems.length;
+      if (img) img.src = lbItems[lbIdx];
+      var counter = document.getElementById('lb-counter');
+      if (counter) {
+        counter.textContent = lbItems.length > 1 ? ((lbIdx + 1) + ' / ' + lbItems.length) : '';
+        counter.hidden = lbItems.length < 2;
+      }
+      document.querySelectorAll('.lb-prev, .lb-next').forEach(function (btn) {
+        btn.hidden = lbItems.length < 2;
+      });
     }
 
     function lbNav(d) {

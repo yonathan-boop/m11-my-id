@@ -6,18 +6,18 @@
 <title>Imunisasi untuk Seluruh Siswa - Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11</title>
 <meta name="description" content="Berita program imunisasi siswa TK-SD-SMP Swasta Methodist-11 Medan — jadwal dan persyaratan.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://methodist11.sch.id/pages/pengumuman/imunisasi.html">
+<link rel="canonical" href="https://methodist-11.my.id/pages/pengumuman/imunisasi.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Methodist-11 Medan">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Imunisasi untuk Seluruh Siswa - Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11">
 <meta property="og:description" content="Berita program imunisasi siswa TK-SD-SMP Swasta Methodist-11 Medan — jadwal dan persyaratan.">
-<meta property="og:url" content="https://methodist11.sch.id/pages/pengumuman/imunisasi.html">
-<meta property="og:image" content="https://methodist11.sch.id/assets/images/kegiatan.jpg">
+<meta property="og:url" content="https://methodist-11.my.id/pages/pengumuman/imunisasi.html">
+<meta property="og:image" content="https://methodist-11.my.id/assets/images/kegiatan.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Imunisasi untuk Seluruh Siswa - Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11">
 <meta name="twitter:description" content="Berita program imunisasi siswa TK-SD-SMP Swasta Methodist-11 Medan — jadwal dan persyaratan.">
-<meta name="twitter:image" content="https://methodist11.sch.id/assets/images/kegiatan.jpg">
+<meta name="twitter:image" content="https://methodist-11.my.id/assets/images/kegiatan.jpg">
 <script>
   (function () {
     try {
@@ -26,7 +26,8 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="../../assets/css/style.css?v=72">
+<link rel="stylesheet" href="../../assets/css/style.css?v=73">
+<link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body>
 
@@ -47,7 +48,8 @@
       <a href="../../index.html#pengumuman">Berita</a>
       <a href="../kalender.html">Kalender Pendidikan</a>
       <a href="../../index.html#kontak">Kontak</a>
-      <a href="../erapor.html" class="nav-erapor">e-Rapor ↗</a>`r`n      <a href="../pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
+      <a href="../erapor.html" class="nav-erapor">e-Rapor ↗</a>
+      <a href="../pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap">🌙</button>
@@ -77,14 +79,14 @@
 
 <footer>
   © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
-  <div class="footer-meta">Versi 0.0055</div>
+  <div class="footer-meta">Versi 0.0056</div>
 </footer>
 
   <div class="lightbox" id="lightbox" onclick="lightboxBg(event)">
-    <button class="lb-btn lb-close" onclick="closeLightbox()">✕</button>
-    <button class="lb-btn lb-prev" onclick="lbNav(-1)">‹</button>
-    <img id="lb-img" src="" alt="">
-    <button class="lb-btn lb-next" onclick="lbNav(1)">›</button>
+    <button type="button" class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Tutup galeri">✕</button>
+    <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Foto sebelumnya">‹</button>
+    <img id="lb-img" src="" alt="Foto dokumentasi Methodist-11">
+    <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Foto berikutnya">›</button>
     <div class="lb-counter" id="lb-counter"></div>
   </div>
 
@@ -102,12 +104,30 @@
     if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
   })();
 
-  function toggleMenu() { document.getElementById('menu').classList.toggle('open'); }
-
-  function closeMenu() { document.getElementById('menu').classList.remove('open'); }
-
+  function toggleMenu(force) {
+    var menu = document.getElementById('menu');
+    if (!menu) return;
+    var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    var btn = document.querySelector('.menu-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      btn.textContent = open ? '✕' : '☰';
+    }
+  }
+  function closeMenu() { toggleMenu(false); }
   document.querySelectorAll('#menu a').forEach(function (a) {
     a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var lb = document.getElementById('lightbox');
+      if (!lb || !lb.classList.contains('open')) closeMenu();
+    }
   });
   var lbItems = [];
   var lbIdx = 0;
@@ -131,9 +151,17 @@
     if (e.target.id === 'lightbox') closeLightbox();
   }
   function showLb() {
-    document.getElementById('lb-img').src = lbItems[lbIdx];
-    document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbItems.length;
-  }
+      var img = document.getElementById('lb-img');
+      if (img) img.src = lbItems[lbIdx];
+      var counter = document.getElementById('lb-counter');
+      if (counter) {
+        counter.textContent = lbItems.length > 1 ? ((lbIdx + 1) + ' / ' + lbItems.length) : '';
+        counter.hidden = lbItems.length < 2;
+      }
+      document.querySelectorAll('.lb-prev, .lb-next').forEach(function (btn) {
+        btn.hidden = lbItems.length < 2;
+      });
+    }
   function lbNav(d) {
     lbIdx = (lbIdx + d + lbItems.length) % lbItems.length;
     showLb();
