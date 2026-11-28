@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Buku Retreat 2027 — MY IDENTITY: JESUS' DISCIPLE</title>
+  <link rel="stylesheet" href="/buku/styles.css?v=202611281445" />
+</head>
+<body data-theme="dark">
+  <section id="reader-view" class="reader-view">
+    <header class="reader-toolbar">
+      <div class="toolbar-group toolbar-left">
+        <div class="brand-badge" aria-hidden="true">📖</div>
+        <div class="title-wrap">
+          <h1 id="reader-title" class="reader-title">Buku Retreat 2027</h1>
+          <div id="edition-switcher" class="edition-switcher" role="group" aria-label="Pilih Edisi Buku">
+            <button id="ed-murid-btn" class="ed-btn active" type="button" data-edition="murid">Murid</button>
+            <button id="ed-guru-btn" class="ed-btn" type="button" data-edition="guru">Guru</button>
+          </div>
+          <span id="page-indicator" class="page-indicator">Sampul Depan (1 / 24)</span>
+        </div>
+      </div>
+
+      <div class="toolbar-group toolbar-right">
+        <form id="jump-form" class="jump-form" title="Lompat ke halaman">
+          <input id="jump-input" type="number" min="1" max="24" value="1" aria-label="Nomor halaman" />
+          <button class="btn btn-ghost btn-sm" type="submit">Buka</button>
+        </form>
+        <button id="drawer-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Daftar Halaman">📑 <span class="btn-text">Halaman</span></button>
+        <button id="mode-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Ganti Mode 2 Halaman / 1 Halaman">📖 2 Hal</button>
+        <div id="zoom-controls" class="zoom-controls" role="group" aria-label="Menu Zoom">
+          <button id="zoom-out-btn" class="btn btn-ghost btn-xs" type="button" title="Perkecil (−)" disabled>−</button>
+          <select id="zoom-select" class="zoom-select" aria-label="Pilih tingkat zoom">
+            <option value="100" selected>100%</option>
+            <option value="125">125%</option>
+            <option value="150">150%</option>
+            <option value="175">175%</option>
+            <option value="200">200%</option>
+            <option value="250">250%</option>
+            <option value="300">300%</option>
+          </select>
+          <button id="zoom-in-btn" class="btn btn-ghost btn-xs" type="button" title="Perbesar (+)">+</button>
+          <button id="zoom-reset-btn" class="btn btn-ghost btn-xs" type="button" title="Reset Zoom (0)" disabled>Reset</button>
+        </div>
+        <button id="sound-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Suara Balik Halaman">🔊</button>
+        <button id="theme-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Ganti Tema">☀️</button>
+        <a id="download-pdf-btn" class="btn btn-accent btn-sm" href="/buku/buku-retreat-2027.pdf?v=202611281256" download="Buku-Retreat-2027-Murid.pdf" title="Unduh PDF">⬇ <span class="btn-text">PDF</span></a>
+        <button id="fullscreen-btn" class="btn btn-ghost btn-sm" type="button" title="Layar Penuh (F)">⛶</button>
+      </div>
+    </header>
+
+    <div class="reader-body">
+      <aside id="thumb-drawer" class="thumb-drawer hidden" aria-label="Daftar Halaman">
+        <div class="drawer-header">
+          <strong>Daftar Halaman (24)</strong>
+          <button id="drawer-close-btn" class="btn btn-ghost btn-xs" type="button">✕</button>
+        </div>
+        <div id="thumb-list" class="thumb-list"></div>
+      </aside>
+
+      <main id="stage" class="stage">
+        <div id="reader-loading" class="reader-loading">
+          <div class="spinner"></div>
+          <span>Memuat Buku Retreat 2027...</span>
+        </div>
+        <div id="book-viewport" class="book-viewport">
+          <div id="book" class="book"></div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="reader-controls">
+      <div class="nav-buttons">
+        <button id="prev-btn" class="nav-btn" type="button" disabled>&lt; Previous</button>
+        <button id="next-btn" class="nav-btn" type="button" disabled>Next &gt;</button>
+      </div>
+      <div class="scrubber-wrap">
+        <input id="page-scrubber" type="range" min="0" max="12" value="0" aria-label="Geser halaman buku" />
+      </div>
+    </footer>
+  </section>
+
+  <script type="module" src="/buku/reader.js?v=202611281445"></script>
+</body>
+</html>
