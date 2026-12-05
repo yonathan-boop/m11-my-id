@@ -3261,3 +3261,178 @@ body.has-ticker {
   color: #38bdf8;
   border-bottom-color: #1e365d;
 }
+
+/* ================================================================
+   HERO PPDB SPOTLIGHT & PROMO BANNER (JANUARI 2027)
+   ================================================================ */
+.hero-ppdb-card {
+  max-width: 700px;
+  margin: 0 auto 26px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.hero-ppdb-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fde047;
+  margin-bottom: 8px;
+}
+
+.hero-ppdb-headline {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.hero-ppdb-headline .diskon {
+  color: #fde047;
+}
+
+.hero-ppdb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.hero-ppdb-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hero .hero-ppdb-note {
+  font-size: 0.78rem;
+  color: rgba(241, 245, 249, 0.85);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.hero-actions .btn {
+  min-height: 44px;
+}
+
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.ppdb-promo-banner {
+  margin: 18px 0 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #f59e0b;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+}
+
+.ppdb-promo-badge {
+  background: #0a192f;
+  color: #fde047;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.ppdb-promo-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0a192f;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.ppdb-promo-desc {
+  font-size: 0.92rem;
+  color: #334155;
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.ppdb-promo-terms {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #92400e;
+  margin: 0;
+}
+
+[data-theme="dark"] .ppdb-promo-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(30, 58, 138, 0.35) 100%);
+  border-color: rgba(251, 191, 36, 0.65);
+}
+
+[data-theme="dark"] .ppdb-promo-badge {
+  background: #f59e0b;
+  color: #0a192f;
+}
+
+[data-theme="dark"] .ppdb-promo-title {
+  color: #fde047;
+}
+
+[data-theme="dark"] .ppdb-promo-desc {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .ppdb-promo-terms {
+  color: #fcd34d;
+}
+
+@media (max-width: 767px) {
+  .hero-ppdb-card {
+    padding: 16px 14px;
+  }
+  .hero-ppdb-headline {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-ppdb-headline {
+    font-size: 1.05rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
