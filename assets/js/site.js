@@ -235,7 +235,7 @@ const jenjang = document.getElementById('jenjang');
 const admissionChat = document.getElementById('admission-chat');
 function syncAdmissionChat() {
   if (!jenjang || !admissionChat) return;
-  admissionChat.href = 'https://wa.me/6285261053664?text=' + encodeURIComponent(`Halo Miss, saya ingin informasi pendaftaran ${jenjang.value} Methodist-11 T.A. 2027/2028 (promo gratis biaya pendaftaran bulan Januari). Mohon info biaya, persyaratan, dan jadwal kunjungan. Terima kasih.`);
+  admissionChat.href = 'https://wa.me/6285261053664?text=' + encodeURIComponent(`Halo Miss, saya ingin informasi pendaftaran ${jenjang.value} Methodist-11 T.A. 2027/2028 (promo gratis biaya pendaftaran bulan Januari). Mohon info rincian biaya, ketersediaan kuota, dan jadwal kunjungan ke sekolah. Terima kasih.`);
 }
 if (jenjang) {
   syncAdmissionChat();
