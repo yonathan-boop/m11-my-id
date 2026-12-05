@@ -1,0 +1,1139 @@
+/* ==========================================================================
+   Methodist-11 Full-Page Section Choreography & Tactile Interactivity
+   Distinct entrance & interaction per section — zero repetitive reveals
+   ========================================================================== */
+
+/* Top Hairline Progress & Active Scroll-Spy Underline */
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  z-index: 2001;
+  background: linear-gradient(90deg, var(--kuning), var(--kuning-terang), var(--biru-muda));
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+header nav a {
+  position: relative;
+}
+
+header nav a.is-active {
+  color: var(--nav-hover);
+}
+
+header nav a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--kuning), var(--biru-muda));
+}
+
+[data-theme="dark"] header nav a.is-active {
+  color: var(--kuning-terang);
+}
+
+/* Clip horizontal motion without breaking sticky hero */
+section:not(.hero) {
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+   1. #kenapa: Right-to-Left 3D Glide + Magnetic Tilt + Stat Wave
+   -------------------------------------------------------------------------- */
+html.fx-ready #kenapa .card {
+  opacity: var(--p, 1);
+  transform: translate3d(calc((1 - var(--p, 1)) * 88px), 0, 0)
+    rotateY(calc((1 - var(--p, 1)) * -12deg))
+    scale(calc(0.94 + var(--p, 1) * 0.06));
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.fx-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fx-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.14), transparent 62%);
+  transition: opacity 0.25s ease;
+}
+
+.fx-tilt:hover::after {
+  opacity: 1;
+}
+
+[data-theme="dark"] .fx-tilt::after {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 62%);
+}
+
+html.fx-ready #kenapa .stat-item {
+  opacity: var(--p, 1);
+  transform: translateY(calc((1 - var(--p, 1)) * 28px))
+    scale(calc(0.88 + var(--p, 1) * 0.12));
+  will-change: transform, opacity;
+}
+
+.stat-shimmer {
+  background: linear-gradient(120deg, var(--biru) 0%, var(--kuning) 48%, var(--biru) 96%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fxTextShimmer 4.2s linear infinite;
+}
+
+@keyframes fxTextShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* --------------------------------------------------------------------------
+   2. #jenjang: Bottom-Up Left-to-Right Stagger + 180° 3D Flip-Cards
+   -------------------------------------------------------------------------- */
+.jenjang-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 auto 28px;
+}
+
+.jf-card {
+  perspective: 1300px;
+  cursor: pointer;
+  outline: none;
+}
+
+html.fx-ready .jf-card {
+  opacity: var(--p, 1);
+  transform: translate3d(0, calc((1 - var(--p, 1)) * 68px), 0)
+    scale(calc(0.92 + var(--p, 1) * 0.08));
+  will-change: transform, opacity;
+}
+
+.jf-inner {
+  display: grid;
+  grid-template-areas: "face";
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+.jf-card.is-flipped .jf-inner {
+  transform: rotateY(180deg);
+}
+
+.jf-face {
+  grid-area: face;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.jf-front {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--biru);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.jf-card:hover .jf-front {
+  border-color: var(--biru-muda);
+  box-shadow: var(--shadow-hover);
+}
+
+.jf-card.is-matched .jf-front {
+  border-color: var(--kuning);
+  border-top-color: var(--kuning);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.22);
+}
+
+[data-theme="dark"] .jf-card.is-matched .jf-front {
+  border-color: var(--kuning);
+  border-top-color: var(--kuning);
+  box-shadow: 0 14px 30px rgba(251, 191, 36, 0.18);
+}
+
+/* Interactive Age-to-Jenjang Recommender */
+.fx-age-finder {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 22px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.fx-age-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fx-age-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--teks-judul);
+}
+
+.fx-age-badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--biru);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.fx-age-slider {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--biru);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.fx-age-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fx-age-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--teks-muted);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.fx-age-chip:hover,
+.fx-age-chip.active {
+  background: var(--biru);
+  border-color: var(--biru);
+  color: #ffffff;
+}
+
+.fx-age-result {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fx-age-rec-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--biru);
+}
+
+.fx-age-rec-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--teks-judul);
+}
+
+.fx-age-rec-desc {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--teks-muted);
+}
+
+.fx-age-cta {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--kuning);
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fx-age-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(245, 158, 11, 0.28);
+}
+
+[data-theme="dark"] .fx-age-rec-tag {
+  color: var(--kuning-terang);
+}
+
+[data-theme="dark"] .fx-age-slider {
+  accent-color: var(--kuning);
+}
+
+@media (max-width: 760px) {
+  .fx-age-finder {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 14px;
+  }
+}
+
+.jf-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: var(--icon-bg);
+  border: 1.5px solid var(--icon-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+.jf-age-tag {
+  display: inline-block;
+  margin: 0 auto 8px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  color: var(--chip-text);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.jf-front h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--teks-judul);
+  margin-bottom: 8px;
+}
+
+.jf-front p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--teks-muted);
+  margin-bottom: 14px;
+}
+
+.jf-flip-hint {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--biru);
+}
+
+[data-theme="dark"] .jf-front {
+  background: #0f172a;
+  border-color: #1e365d;
+  border-top-color: var(--biru-muda);
+}
+
+[data-theme="dark"] .jf-age-tag {
+  background: #16243d;
+  border-color: #294675;
+  color: #fde68a;
+}
+
+[data-theme="dark"] .jf-flip-hint {
+  color: var(--kuning-terang);
+}
+
+.jf-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, var(--hero-a) 0%, var(--hero-b) 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(251, 191, 36, 0.42);
+  border-top: 4px solid var(--kuning);
+  box-shadow: 0 20px 36px -8px rgba(10, 25, 47, 0.35);
+  text-align: left;
+}
+
+.jf-back-head {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin-bottom: 4px;
+}
+
+.jf-back h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  margin-bottom: 10px;
+}
+
+.jf-back ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jf-back li {
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: rgba(241, 245, 249, 0.94);
+}
+
+.jf-back-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jf-detail-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: none;
+  background: var(--kuning);
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.jf-detail-btn:hover {
+  transform: translateY(-1px);
+}
+
+.jf-back-return {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 860px) {
+  .jenjang-flip-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. #visi: 3D Top-Hinged Unfold + Accent Bar Draw
+   -------------------------------------------------------------------------- */
+#visi .box {
+  position: relative;
+  transform-origin: top center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#visi .box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--biru), var(--kuning));
+  transform: scaleX(var(--p, 1));
+  transform-origin: left center;
+}
+
+#visi .box.is-focused {
+  border-color: var(--kuning);
+  box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14);
+}
+
+html.fx-ready #visi.has-focus .box:not(.is-focused) {
+  opacity: calc(var(--p, 1) * 0.62);
+}
+
+.visi-focus-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-size: 0.66rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+[data-theme="dark"] .visi-focus-pill {
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--kuning-terang);
+}
+
+html.fx-ready #visi .box {
+  opacity: var(--p, 1);
+  transform: perspective(900px)
+    rotateX(calc((1 - var(--p, 1)) * -18deg))
+    translateY(calc((1 - var(--p, 1)) * 24px));
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   4. #fasilitas: Diagonal Wave Pop + Filter Chips + Modal Prev/Next
+   -------------------------------------------------------------------------- */
+.fx-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: -8px auto 20px;
+}
+
+.fx-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--teks-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-chip:hover {
+  border-color: var(--biru);
+  color: var(--teks);
+  transform: translateY(-1px);
+}
+
+.fx-chip.active {
+  background: var(--biru);
+  border-color: var(--biru);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.24);
+}
+
+html.fx-ready #fasilitas .fasilitas-item {
+  opacity: var(--p, 1);
+  transform: scale(calc(0.82 + var(--p, 1) * 0.18))
+    translateY(calc((1 - var(--p, 1)) * 22px));
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform, opacity;
+}
+
+#fasilitas .fasilitas-item.is-hidden-fx {
+  display: none;
+}
+
+.modal-nav-minimal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-nav-minimal-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--latar);
+  color: var(--teks);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.modal-nav-minimal-btn:hover {
+  border-color: var(--biru);
+  background: var(--surface-2);
+}
+
+.modal-badan.is-swapping {
+  animation: fxSwapFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fxSwapFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Feature Spotlights: Cinema Clip-Path Curtain Wipe + Parallax
+   -------------------------------------------------------------------------- */
+.fx-curtain-frame {
+  width: 48%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.fx-curtain-frame img {
+  width: 100% !important;
+  height: 100%;
+  display: block;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+html.fx-ready .fx-curtain-frame[data-curtain="ltr"] {
+  clip-path: inset(0 calc((1 - var(--p, 1)) * 100%) 0 0 round var(--radius-lg));
+  will-change: clip-path;
+}
+
+html.fx-ready .fx-curtain-frame[data-curtain="rtl"] {
+  clip-path: inset(0 0 0 calc((1 - var(--p, 1)) * 100%) round var(--radius-lg));
+  will-change: clip-path;
+}
+
+html.fx-ready .feature .txt {
+  opacity: var(--p, 1);
+  transform: translateY(calc((1 - var(--p, 1)) * 26px));
+  will-change: transform, opacity;
+}
+
+@media (max-width: 820px) {
+  .fx-curtain-frame {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. #pengumuman (Fanned Deck), #kegiatan (Depth Focus), #galeri (3D Polaroid)
+   -------------------------------------------------------------------------- */
+html.fx-ready #pengumuman .kartu {
+  opacity: var(--p, 1);
+  transform: translateY(calc((1 - var(--p, 1)) * 36px))
+    rotate(calc((1 - var(--p, 1)) * -2.8deg));
+  transition: box-shadow 0.25s ease;
+  will-change: transform, opacity;
+}
+
+html.fx-ready #kegiatan .kartu {
+  opacity: var(--p, 1);
+  transform: scale(calc(1 + (1 - var(--p, 1)) * 0.08));
+  filter: blur(calc((1 - var(--p, 1)) * 4px));
+  transition: box-shadow 0.25s ease;
+  will-change: transform, opacity, filter;
+}
+
+html.fx-ready #galeri .kartu {
+  opacity: var(--p, 1);
+  transform: perspective(800px)
+    rotateX(calc((1 - var(--p, 1)) * 18deg))
+    translateY(calc((1 - var(--p, 1)) * 34px));
+  transition: box-shadow 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.scroll-row.is-draggable {
+  cursor: grab;
+}
+
+.scroll-row.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none !important;
+}
+
+.scroll-row.is-dragging .kartu {
+  pointer-events: none;
+}
+
+.scroll-row .kartu img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-row .kartu:hover img {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   7. #pendaftaran: Timeline Steps, Tactile Checklist, Live WIB Badge & Aside
+   -------------------------------------------------------------------------- */
+html.fx-ready #pendaftaran .steps li {
+  opacity: var(--p, 1);
+  transform: translateX(calc((1 - var(--p, 1)) * -32px));
+  will-change: transform, opacity;
+}
+
+html.fx-ready #pendaftaran .admission-card {
+  opacity: var(--p, 1);
+  transform: translateX(calc((1 - var(--p, 1)) * 36px));
+  will-change: transform, opacity;
+}
+
+.ppdb-list.is-interactive {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ppdb-list.is-interactive li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 10px;
+  margin: 0 -6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.ppdb-list.is-interactive li:hover {
+  background: var(--surface-2);
+}
+
+.ppdb-tick {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-focus);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ppdb-list.is-interactive li.is-checked .ppdb-tick {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.ppdb-list.is-interactive li.is-checked .ppdb-txt {
+  opacity: 0.68;
+  text-decoration: line-through;
+}
+
+.ppdb-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.office-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--teks);
+}
+
+.office-inline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.office-inline-badge.is-open .office-inline-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  animation: fxDotPulse 1.8s infinite;
+}
+
+.office-inline-badge.is-closed .office-inline-dot {
+  background: #f59e0b;
+}
+
+@keyframes fxDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+/* --------------------------------------------------------------------------
+   8. #kontak (Spring Pop + Copy Chips) & #lokasi (Aperture Unveil)
+   -------------------------------------------------------------------------- */
+html.fx-ready #kontak .sosmed-item {
+  opacity: var(--p, 1);
+  transform: scale(calc(0.6 + var(--p, 1) * 0.4))
+    translateY(calc((1 - var(--p, 1)) * 22px));
+  will-change: transform, opacity;
+}
+
+html.fx-ready #lokasi .map-wrap {
+  opacity: var(--p, 1);
+  transform: scale(calc(0.9 + var(--p, 1) * 0.1));
+  will-change: transform, opacity;
+}
+
+.copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--biru);
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.16s ease;
+}
+
+.copy-chip:hover {
+  background: var(--biru);
+  border-color: var(--biru);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .copy-chip {
+  color: var(--kuning-terang);
+}
+
+[data-theme="dark"] .copy-chip:hover {
+  background: var(--kuning);
+  border-color: var(--kuning);
+  color: #0f172a;
+}
+
+.fx-mini-toast {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 2500;
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.fx-mini-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   9. PPDB Readiness Meter, Smart WA Builder, Chapter Rail & Tactile Ripple
+   -------------------------------------------------------------------------- */
+.ppdb-meter-wrap {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.ppdb-meter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ppdb-meter-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teks-judul);
+}
+
+.ppdb-meter-status {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--teks-muted);
+}
+
+.ppdb-meter-status.is-complete {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+  color: #047857;
+}
+
+[data-theme="dark"] .ppdb-meter-status.is-complete {
+  color: #6ee7b7;
+}
+
+.ppdb-meter-track {
+  height: 8px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.ppdb-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--biru), #10b981);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smart WhatsApp Message Builder inside .admission-card */
+.wa-builder-box {
+  margin: 12px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-builder-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--teks);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.wa-builder-input:focus {
+  outline: none;
+  border-color: var(--biru);
+}
+
+.wa-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wa-topic-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--teks-muted);
+  font-family: inherit;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.wa-topic-chip.active {
+  background: var(--biru);
+  border-color: var(--biru);
+  color: #ffffff;
+}
+
+.wa-preview-bubble {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #064e3b;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .wa-preview-bubble {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #d1fae5;
+}
+
+/* Desktop Floating Chapter Rail */
+.fx-chapter-rail {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 8px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .fx-chapter-rail {
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.fx-chapter-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--border-focus);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-chapter-dot:hover,
+.fx-chapter-dot.is-active {
+  opacity: 1;
+  background: var(--biru);
+  transform: scale(1.3);
+}
+
+[data-theme="dark"] .fx-chapter-dot:hover,
+[data-theme="dark"] .fx-chapter-dot.is-active {
+  background: var(--kuning);
+}
+
+.fx-chapter-tip {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.fx-chapter-dot:hover .fx-chapter-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 1099px) {
+  .fx-chapter-rail {
+    display: none !important;
+  }
+}
+
+/* Tactile Click Ripple */
+.fx-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.36);
+  transform: scale(0);
+  pointer-events: none;
+  animation: fxRipple 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fxRipple {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .fx-progress,
+  .stat-shimmer,
+  .office-inline-badge.is-open .office-inline-dot,
+  .jf-inner,
+  .fx-ripple-wave {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.fx-ready #kenapa .card,
+  html.fx-ready #kenapa .stat-item,
+  html.fx-ready .jf-card,
+  html.fx-ready #visi .box,
+  html.fx-ready #fasilitas .fasilitas-item,
+  html.fx-ready .fx-curtain-frame,
+  html.fx-ready .feature .txt,
+  html.fx-ready #pengumuman .kartu,
+  html.fx-ready #kegiatan .kartu,
+  html.fx-ready #galeri .kartu,
+  html.fx-ready #pendaftaran .steps li,
+  html.fx-ready #pendaftaran .admission-card,
+  html.fx-ready #kontak .sosmed-item,
+  html.fx-ready #lokasi .map-wrap {
+    --p: 1 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}

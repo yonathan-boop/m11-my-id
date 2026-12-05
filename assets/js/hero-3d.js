@@ -1,0 +1,379 @@
+import * as THREE from '../vendor/three.module.js';
+
+function createStudioEnv(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x091326);
+
+  const panels = [
+    { pos: [6, 7, 6], scale: [8, 8, 1], color: 0xffe4b5, intensity: 4.5 },
+    { pos: [-7, 3, 5], scale: [7, 10, 1], color: 0x93c5fd, intensity: 3.2 },
+    { pos: [0, -6, 3], scale: [14, 14, 1], color: 0x1e3a8a, intensity: 1.4 },
+    { pos: [0, 6, -6], scale: [10, 6, 1], color: 0xfbbf24, intensity: 3.8 },
+    { pos: [-5, -3, -5], scale: [6, 6, 1], color: 0x38bdf8, intensity: 2.0 }
+  ];
+
+  const geo = new THREE.PlaneGeometry(1, 1);
+  panels.forEach((cfg) => {
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(cfg.color).multiplyScalar(cfg.intensity),
+      side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+    mesh.scale.set(cfg.scale[0], cfg.scale[1], cfg.scale[2]);
+    mesh.lookAt(0, 0, 0);
+    envScene.add(mesh);
+  });
+
+  const target = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  geo.dispose();
+  return target.texture;
+}
+
+function createCrestTexture(imgUrl) {
+  const size = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+
+  function paint(img) {
+    const cx = size / 2;
+    const cy = size / 2;
+    const grad = ctx.createRadialGradient(cx, cy * 0.8, 40, cx, cy, size * 0.5);
+    grad.addColorStop(0, '#1e3a8a');
+    grad.addColorStop(1, '#091326');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 0.44, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 0.41, 0, Math.PI * 2);
+    ctx.stroke();
+
+    if (img) {
+      const badgeR = size * 0.31;
+      const halo = ctx.createRadialGradient(cx, cy, badgeR * 0.3, cx, cy, badgeR * 1.15);
+      halo.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+      halo.addColorStop(0.85, 'rgba(239, 246, 255, 0.92)');
+      halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, badgeR * 1.12, 0, Math.PI * 2);
+      ctx.fill();
+
+      const drawSize = size * 0.52;
+      ctx.drawImage(img, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
+    }
+    tex.needsUpdate = true;
+  }
+
+  paint(null);
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => paint(img);
+  img.src = imgUrl;
+
+  return tex;
+}
+
+function initHero3D() {
+  const track = document.getElementById('beranda');
+  const canvas = document.getElementById('hero-3d-canvas');
+  const heroTop = document.getElementById('hero-3d-top');
+  const heroBottom = document.getElementById('hero-3d-bottom');
+  const callouts = Array.from(document.querySelectorAll('.hero-3d-callout'));
+  if (!track || !canvas) return;
+
+  const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch {
+    return;
+  }
+
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  scene.environment = createStudioEnv(renderer);
+
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0.08, 6.2);
+
+  const keyLight = new THREE.DirectionalLight(0xfff3d6, 2.2);
+  keyLight.position.set(4, 5, 6);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.8);
+  rimLight.position.set(-5, -2, -4);
+  scene.add(rimLight);
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xf59e0b,
+    metalness: 0.92,
+    roughness: 0.16
+  });
+  const sapphireMat = new THREE.MeshStandardMaterial({
+    color: 0x102a6b,
+    metalness: 0.35,
+    roughness: 0.25
+  });
+
+  const medallion = new THREE.Group();
+  root.add(medallion);
+
+  const rimGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.18, 64);
+  rimGeo.rotateX(Math.PI / 2);
+  medallion.add(new THREE.Mesh(rimGeo, goldMat));
+
+  const outerTorus = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.055, 24, 72), goldMat);
+  outerTorus.position.z = 0.09;
+  medallion.add(outerTorus);
+
+  const backTorus = outerTorus.clone();
+  backTorus.position.z = -0.09;
+  medallion.add(backTorus);
+
+  const crestTex = createCrestTexture('assets/images/Picture1.png');
+  const faceMat = new THREE.MeshStandardMaterial({
+    map: crestTex,
+    metalness: 0.2,
+    roughness: 0.22
+  });
+
+  const faceGeo = new THREE.CircleGeometry(1.34, 64);
+  const frontFace = new THREE.Mesh(faceGeo, faceMat);
+  frontFace.position.z = 0.096;
+  medallion.add(frontFace);
+
+  const backFace = new THREE.Mesh(faceGeo, faceMat);
+  backFace.position.z = -0.096;
+  backFace.rotation.y = Math.PI;
+  medallion.add(backFace);
+
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.86, 0.022, 16, 96), goldMat);
+  ring1.rotation.set(0.55, 0.3, 0);
+  root.add(ring1);
+
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.016, 16, 96), sapphireMat);
+  ring2.rotation.set(-0.65, -0.4, 0.2);
+  root.add(ring2);
+
+  const pulseMat = new THREE.MeshBasicMaterial({
+    color: 0xfde68a,
+    transparent: true,
+    opacity: 0
+  });
+  const pulseRing = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.032, 16, 80), pulseMat);
+  pulseRing.visible = false;
+  root.add(pulseRing);
+
+  const pCount = 110;
+  const pPos = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const rad = 2.1 + Math.random() * 2.2;
+    pPos[i * 3] = Math.cos(a) * rad;
+    pPos[i * 3 + 1] = (Math.random() - 0.5) * 3.0;
+    pPos[i * 3 + 2] = Math.sin(a) * rad * 0.6 - 0.8;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const pMat = new THREE.PointsMaterial({ color: 0xfde68a, size: 0.042, transparent: true, opacity: 0.72 });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  let scrollTarget = 0;
+  let scrollLerp = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let targetPX = 0;
+  let targetPY = 0;
+  let userRotY = 0;
+  let userRotX = 0;
+  let spinVelY = 0;
+  let spinVelX = 0;
+  let pulseT = 0;
+  let isDragging = false;
+  let dragMoved = false;
+  let downX = 0;
+  let downY = 0;
+  let lastPX = 0;
+  let lastPY = 0;
+  let isVisible = true;
+  const startClock = performance.now();
+
+  function computeScroll() {
+    if (prefersReduced) {
+      scrollTarget = 0;
+      return;
+    }
+    const rect = track.getBoundingClientRect();
+    const totalScrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const passed = Math.min(totalScrollable, Math.max(0, -rect.top));
+    scrollTarget = passed / totalScrollable;
+  }
+
+  function resize() {
+    const stage = canvas.parentElement;
+    const w = Math.max(300, stage ? stage.clientWidth : window.innerWidth);
+    const h = Math.max(300, stage ? stage.clientHeight : window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  window.addEventListener('scroll', computeScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    resize();
+    computeScroll();
+  }, { passive: true });
+  window.addEventListener('pointermove', (e) => {
+    targetPX = ((e.clientX / window.innerWidth) - 0.5) * 2;
+    targetPY = ((e.clientY / window.innerHeight) - 0.5) * 2;
+    if (!isDragging || prefersReduced) return;
+    const dx = e.clientX - lastPX;
+    const dy = e.clientY - lastPY;
+    lastPX = e.clientX;
+    lastPY = e.clientY;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) dragMoved = true;
+    spinVelY = dx * 0.0085;
+    spinVelX = dy * 0.005;
+    userRotY += spinVelY;
+    userRotX = Math.max(-0.55, Math.min(0.55, userRotX + spinVelX));
+  }, { passive: true });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (prefersReduced || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    isDragging = true;
+    dragMoved = false;
+    downX = e.clientX;
+    downY = e.clientY;
+    lastPX = e.clientX;
+    lastPY = e.clientY;
+    canvas.classList.add('is-grabbing');
+  }, { passive: true });
+
+  function endCanvasDrag(isCancel) {
+    if (!isDragging) return;
+    isDragging = false;
+    canvas.classList.remove('is-grabbing');
+    if (!isCancel && !dragMoved && !prefersReduced) {
+      spinVelY += 0.24;
+      pulseT = 1.0;
+    }
+  }
+  window.addEventListener('pointerup', () => endCanvasDrag(false), { passive: true });
+  window.addEventListener('pointercancel', () => endCanvasDrag(true), { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      isVisible = !!(entries[0] && entries[0].isIntersecting);
+    }, { threshold: 0.01 });
+    obs.observe(track);
+  }
+
+  resize();
+  computeScroll();
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!isVisible || document.hidden) return;
+
+    scrollLerp += (scrollTarget - scrollLerp) * 0.09;
+    pointerX += (targetPX - pointerX) * 0.06;
+    pointerY += (targetPY - pointerY) * 0.06;
+
+    const p = prefersReduced ? 0 : scrollLerp;
+    const t = prefersReduced ? 0 : (now - startClock) * 0.001;
+    const isMobile = window.innerWidth < 768;
+
+    // Subtle lower Y offset at p=0 so gyro-rings never touch hero headline
+    const baseScale = isMobile ? 0.5 : 0.72;
+    const zoomScale = baseScale * (1 + Math.sin(p * Math.PI) * 0.08);
+    root.scale.setScalar(zoomScale);
+    const yStart = isMobile ? -0.14 : -0.34;
+    const yMid = isMobile ? 0.14 : 0.02;
+    root.position.y = yStart + (yMid - yStart) * Math.min(1, p * 2.2) + Math.sin(t * 1.4) * 0.05;
+
+    if (!isDragging) {
+      userRotY += spinVelY;
+      spinVelY *= 0.94;
+      userRotX = Math.max(-0.55, Math.min(0.55, (userRotX + spinVelX) * 0.92));
+      spinVelX *= 0.90;
+    }
+
+    medallion.rotation.y = p * Math.PI * 2 + userRotY + pxClamped(pointerX) * 0.26 + Math.sin(t * 0.6) * 0.07;
+    medallion.rotation.x = Math.max(-0.55, Math.min(0.55, userRotX - pxClamped(pointerY) * 0.14 + Math.sin(p * Math.PI) * 0.16));
+
+    ring1.rotation.z = t * 0.35 + p * 2.2;
+    ring1.rotation.x = 0.55 + p * 0.65;
+    ring2.rotation.z = -t * 0.25 - p * 1.8;
+    ring2.rotation.y = -0.4 + p * 0.8;
+
+    if (pulseT > 0.01) {
+      pulseRing.visible = true;
+      pulseT *= 0.93;
+      pulseRing.scale.setScalar(1 + (1 - pulseT) * 1.15);
+      pulseMat.opacity = pulseT * 0.85;
+    } else {
+      pulseRing.visible = false;
+      pulseMat.opacity = 0;
+    }
+
+    particles.rotation.y = t * 0.06 + p * 0.8 + pulseT * 0.45;
+    camera.position.z = (isMobile ? 7.0 : 6.1) - Math.sin(p * Math.PI) * 0.55;
+
+    if (!prefersReduced && heroTop && heroBottom) {
+      const fade = Math.max(0, 1 - p * 3.2);
+      heroTop.style.opacity = fade.toFixed(3);
+      heroTop.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
+      heroBottom.style.opacity = fade.toFixed(3);
+      heroBottom.style.transform = `translateY(${(p * 42).toFixed(1)}px)`;
+      heroBottom.style.pointerEvents = fade > 0.25 ? 'auto' : 'none';
+    }
+
+    callouts.forEach((el) => {
+      const threshold = parseFloat(el.dataset.at || '0.3');
+      const local = prefersReduced ? 0 : Math.max(0, Math.min(1, (p - threshold) / 0.14));
+      el.style.opacity = local.toFixed(3);
+      el.style.transform = `translateY(${((1 - local) * 18).toFixed(1)}px) scale(${(0.96 + local * 0.04).toFixed(3)})`;
+    });
+
+    renderer.render(scene, camera);
+  }
+
+  function pxClamped(v) {
+    return Math.max(-1, Math.min(1, v));
+  }
+
+  requestAnimationFrame(frame);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHero3D);
+} else {
+  initHero3D();
+}

@@ -63,14 +63,17 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=83">
+<link rel="stylesheet" href="assets/css/style.css?v=84">
+<link rel="stylesheet" href="assets/css/hero-3d.css?v=4">
+<link rel="stylesheet" href="assets/css/sections-fx.css?v=3">
 <link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body class="has-ticker">
+<div class="fx-progress" id="fx-progress" aria-hidden="true"></div>
 
 <header>
   <div class="container nav">
-    <a class="logo cursor-pointer" href="/">
+    <a class="logo cursor-pointer" href="./">
       <img src="assets/images/Picture1.png" alt="Logo Methodist-11">
       <span class="logo-txt">
         <span class="logo-full">Methodist-11 Medan</span>
@@ -95,26 +98,48 @@
   </div>
 </header>
 
-<section class="hero" id="beranda">
-  <div class="container">
-    <a class="pengumuman" href="#pendaftaran" style="color: #fff; text-decoration: none; cursor: pointer;">🎉 <b>PPDB 2027/2028 DIBUKA:</b> <span class="diskon">GRATIS Biaya Pendaftaran</span> Selama Bulan Januari 2027 · Kuota Terbatas ↗</a>
-    <h3 class="hero-yayasan">Yayasan Pendidikan Kristen Methodist Titus</h3>
-    <h1 class="hero-sekolah">TK-SD-SMP Swasta Methodist-11</h1>
-    <div class="tagline">Menciptakan Generasi Penerus Berdisiplin Tinggi, Bertanggung Jawab, Pintar, Berbakti pada Orang Tua, Bangsa dan Negara serta Berakhlak Mulia.</div>
-    <p>Penerimaan Murid Baru (PPDB) Tahun Ajaran 2027/2028 jenjang PG, TK, SD, dan SMP telah dibuka. Bergabunglah bersama sekolah yang beriman, cerdas, berkarakter, dan berwawasan global.</p>
-    <div class="hero-ppdb-card" role="region" aria-label="Promo Pendaftaran Murid Baru Januari 2027">
-      <span class="hero-ppdb-eyebrow">PENERIMAAN MURID BARU (PPDB) · T.A. 2027/2028</span>
-      <div class="hero-ppdb-headline"><span class="diskon">GRATIS Biaya Pendaftaran</span> Selama Bulan Januari 2027</div>
-      <div class="hero-ppdb-chips">
-        <span class="hero-ppdb-chip">🎓 Jenjang PG · TK · SD · SMP</span>
-        <span class="hero-ppdb-chip">⚡ Kuota Terbatas</span>
-        <span class="hero-ppdb-chip">🏫 Pendaftaran Langsung di Sekolah</span>
+<section class="hero hero-3d-track" id="beranda">
+  <div class="hero-3d-stage">
+    <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-3d-overlay">
+      <div class="hero-3d-top" id="hero-3d-top">
+        <a class="pengumuman" href="#pendaftaran" style="color: #fff; text-decoration: none; cursor: pointer;">🎉 <b>PPDB 2027/2028 DIBUKA:</b> <span class="diskon">GRATIS Biaya Pendaftaran</span> Selama Bulan Januari 2027 · Kuota Terbatas ↗</a>
+        <h3 class="hero-yayasan">Yayasan Pendidikan Kristen Methodist Titus</h3>
+        <h1 class="hero-sekolah">TK-SD-SMP Swasta Methodist-11</h1>
+        <div class="tagline">Menciptakan Generasi Penerus Berdisiplin Tinggi, Bertanggung Jawab, Pintar, Berbakti pada Orang Tua, Bangsa dan Negara serta Berakhlak Mulia.</div>
       </div>
-      <p class="hero-ppdb-note">*Gratis Biaya Pendaftaran · S&amp;K Berlaku</p>
+
+      <div class="hero-3d-bottom" id="hero-3d-bottom">
+        <div class="hero-actions">
+          <a href="#pendaftaran" class="btn">Info &amp; Syarat Pendaftaran ↓</a>
+          <a href="pages/pendaftaran.html" class="btn btn-hero-secondary">Panduan Lengkap PPDB ↗</a>
+        </div>
+        <div class="hero-3d-cue">↓ Scroll atau geser/klik lambang 3D</div>
+      </div>
     </div>
-    <div class="hero-actions">
-      <a href="#pendaftaran" class="btn">Info &amp; Syarat Pendaftaran ↓</a>
-      <a href="pages/pendaftaran.html" class="btn btn-hero-secondary">Panduan Lengkap PPDB ↗</a>
+
+    <div class="hero-3d-callouts" aria-label="Sorotan Keunggulan Sekolah">
+      <div class="hero-3d-callout pos-tl" data-at="0.22">
+        <span class="c-num">01 / AKREDITASI</span>
+        <h3>Akreditasi A Unggul</h3>
+        <p>Berdiri sejak 2001 di Medan Johor dengan standar mutu pendidikan terverifikasi.</p>
+      </div>
+      <div class="hero-3d-callout pos-tr" data-at="0.30">
+        <span class="c-num">02 / FASILITAS</span>
+        <h3>100% Kelas Full AC</h3>
+        <p>Dilengkapi LCD Infocus, Lab Bahasa, Lab Komputer TIK, Lab Biologi &amp; Perpustakaan.</p>
+      </div>
+      <div class="hero-3d-callout pos-bl" data-at="0.38">
+        <span class="c-num">03 / JENJANG</span>
+        <h3>PG · TK · SD · SMP</h3>
+        <p>Pendidikan Kristen terpadu lengkap dengan Kolam Renang &amp; Area Bermain TK.</p>
+      </div>
+      <div class="hero-3d-callout pos-br" data-at="0.46">
+        <span class="c-num">04 / PROMO PPDB</span>
+        <h3>Gratis Daftar Jan 2027</h3>
+        <p>Pendaftaran murid baru T.A. 2027/2028 bebas biaya pendaftaran selama Januari 2027.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -168,8 +193,124 @@
   <div class="container">
     <span class="eyebrow" style="display:block; text-align:center; margin-bottom:8px;">PILIHAN JENJANG PENDIDIKAN</span>
     <h2 style="text-align:center;">Fokus &amp; Keunggulan per Jenjang</h2>
-    <p class="sub" style="text-align:center; max-width:680px; margin:0 auto 28px;">Setiap tahap usia memiliki kebutuhan unik. Temukan program terarah kami untuk Playgroup &amp; TK, SD, serta SMP dengan fasilitas terpadu.</p>
-    
+    <p class="sub" style="text-align:center; max-width:680px; margin:0 auto 24px;">Setiap tahap usia memiliki kebutuhan unik. Klik kartu jenjang untuk membalik &amp; melihat ringkasan, lalu buka detail lengkap di bawah.</p>
+
+    <!-- Interactive Age-to-Jenjang Recommender -->
+    <div class="fx-age-finder" id="fx-age-finder" aria-label="Pencari Jenjang Berdasarkan Usia Anak">
+      <div>
+        <div class="fx-age-head">
+          <label class="fx-age-title" for="fx-age-slider">Cari Jenjang Sesuai Usia Anak</label>
+          <span class="fx-age-badge" id="fx-age-value">6 Tahun</span>
+        </div>
+        <input class="fx-age-slider" type="range" id="fx-age-slider" min="3" max="15" value="6" step="1" aria-label="Usia anak dalam tahun">
+        <div class="fx-age-chips">
+          <button type="button" class="fx-age-chip" data-age="3" data-range="3-4">3–4 th (PG)</button>
+          <button type="button" class="fx-age-chip" data-age="5" data-range="5">5 th (TK)</button>
+          <button type="button" class="fx-age-chip active" data-age="6" data-range="6-11">6–11 th (SD)</button>
+          <button type="button" class="fx-age-chip" data-age="12" data-range="12-15">12–15 th (SMP)</button>
+        </div>
+      </div>
+      <div class="fx-age-result">
+        <span class="fx-age-rec-tag">Rekomendasi Jenjang</span>
+        <div class="fx-age-rec-name" id="fx-age-rec-name">SD (Kelas 1–6)</div>
+        <div class="fx-age-rec-desc" id="fx-age-rec-desc">Fondasi kuat literasi, numerasi, Bahasa Inggris &amp; Mandarin, serta lab TIK.</div>
+        <button type="button" class="fx-age-cta" id="fx-age-cta">Lihat &amp; Balik Kartu ↻</button>
+      </div>
+    </div>
+
+    <!-- 3-Column 3D Flip-Cards (Bottom-Up, Left-to-Right Stagger) -->
+    <div class="jenjang-flip-grid" id="jenjang-flip-grid">
+      <div class="jf-card" role="button" tabindex="0" aria-pressed="false" aria-label="Balik kartu Playgroup dan TK">
+        <div class="jf-inner">
+          <div class="jf-face jf-front">
+            <div>
+              <div class="jf-icon">🧸</div>
+              <span class="jf-age-tag">Usia 3–5 Tahun</span>
+              <h3>Playgroup &amp; TK</h3>
+              <p>Belajar ceria, mandiri &amp; berkarakter kasih dengan stimulasi motorik dan pembiasaan doa harian.</p>
+            </div>
+            <span class="jf-flip-hint">↻ Klik kartu untuk lihat detail</span>
+          </div>
+          <div class="jf-face jf-back">
+            <div>
+              <div class="jf-back-head">Pendidikan Anak Usia Dini</div>
+              <h3>🧸 Keunggulan PG &amp; TK</h3>
+              <ul>
+                <li>❄️ Ruang kelas sejuk Full AC &amp; aman terjaga</li>
+                <li>🏊 Kolam Renang Anak khusus PG &amp; TK</li>
+                <li>🛝 Area bermain edukatif Indoor &amp; Outdoor</li>
+                <li>🌱 Kelompok Bermain (PG) &amp; TK-A / TK-B</li>
+              </ul>
+            </div>
+            <div class="jf-back-actions">
+              <button type="button" class="jf-detail-btn" data-unit="pgtk">Buka Detail Lengkap ↓</button>
+              <span class="jf-back-return">↻ Balik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jf-card" role="button" tabindex="0" aria-pressed="false" aria-label="Balik kartu Sekolah Dasar">
+        <div class="jf-inner">
+          <div class="jf-face jf-front">
+            <div>
+              <div class="jf-icon">🎒</div>
+              <span class="jf-age-tag">Kelas 1–6 SD</span>
+              <h3>SD (Sekolah Dasar)</h3>
+              <p>Fondasi kuat literasi, numerasi, budi pekerti, bahasa asing, serta literasi digital sejak dini.</p>
+            </div>
+            <span class="jf-flip-hint">↻ Klik kartu untuk lihat detail</span>
+          </div>
+          <div class="jf-face jf-back">
+            <div>
+              <div class="jf-back-head">Sekolah Dasar Swasta Methodist-11</div>
+              <h3>🎒 Keunggulan Jenjang SD</h3>
+              <ul>
+                <li>❄️ Kelas Full AC + LCD Infocus interaktif</li>
+                <li>🗣️ Lab Bahasa Inggris &amp; Mandarin</li>
+                <li>💻 Lab Komputer TIK &amp; logika digital</li>
+                <li>🏆 Pembinaan lomba (KENAL TKA &amp; Methodistnesia)</li>
+              </ul>
+            </div>
+            <div class="jf-back-actions">
+              <button type="button" class="jf-detail-btn" data-unit="sd">Buka Detail Lengkap ↓</button>
+              <span class="jf-back-return">↻ Balik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jf-card" role="button" tabindex="0" aria-pressed="false" aria-label="Balik kartu SMP">
+        <div class="jf-inner">
+          <div class="jf-face jf-front">
+            <div>
+              <div class="jf-icon">🔬</div>
+              <span class="jf-age-tag">Kelas 7–9 SMP</span>
+              <h3>SMP (Sekolah Menengah Pertama)</h3>
+              <p>Akademik terpadu, praktikum sains mandiri, kepemimpinan OSIS &amp; wadah ekskul terlengkap.</p>
+            </div>
+            <span class="jf-flip-hint">↻ Klik kartu untuk lihat detail</span>
+          </div>
+          <div class="jf-face jf-back">
+            <div>
+              <div class="jf-back-head">Kesiapan Menuju SLTA Favorit</div>
+              <h3>🔬 Keunggulan Jenjang SMP</h3>
+              <ul>
+                <li>🔬 Lab Biologi &amp; Praktikum Sains mandiri</li>
+                <li>🏆 Pusat ekskul olahraga, musik, pramuka &amp; sains</li>
+                <li>🖥️ Lab Komputer TIK &amp; Lab Bahasa ber-AC</li>
+                <li>🏛️ Retreat karakter &amp; seminar OSIS di Aula</li>
+              </ul>
+            </div>
+            <div class="jf-back-actions">
+              <button type="button" class="jf-detail-btn" data-unit="smp">Buka Detail Lengkap ↓</button>
+              <span class="jf-back-return">↻ Balik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Tab Navigation -->
     <div class="unit-tabs-nav" role="tablist" aria-label="Pilihan Jenjang Sekolah">
       <button type="button" class="unit-tab-btn active" role="tab" aria-selected="true" aria-controls="unit-pgtk" id="tab-pgtk" onclick="switchUnitTab('pgtk')">
@@ -355,17 +496,23 @@
   <div class="container">
     <h2>Aktivitas &amp; Fasilitas</h2>
     <p class="sub">Sekolah Methodist-11 memiliki banyak fasilitas guna menunjang kegiatan belajar mengajar</p>
+    <div class="fx-filter-bar" id="fas-filter-bar" role="group" aria-label="Filter kategori fasilitas">
+      <button type="button" class="fx-chip active" data-fas-filter="all">Semua (10)</button>
+      <button type="button" class="fx-chip" data-fas-filter="kelas-lab">Kelas &amp; Lab</button>
+      <button type="button" class="fx-chip" data-fas-filter="umum">Fasilitas Umum</button>
+      <button type="button" class="fx-chip" data-fas-filter="pgtk">Khusus PG &amp; TK</button>
+    </div>
     <div class="fasilitas-grid">
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">1</span> Ruang belajar Full AC + LCD Infocus</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">2</span> Lab Bahasa Full AC + LCD Infocus</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">3</span> Lab Komputer Full AC + LCD Infocus</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">4</span> Lab Biologi Full AC</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">5</span> Perpustakaan Full AC</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">6</span> Aula Full AC</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">7</span> Ruang Bermain TK</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">8</span> Alat Bermain Anak PG dan TK</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">9</span> Kolam Renang TK</div>
-      <div class="fasilitas-item cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">10</span> Ruang Serba Guna</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="kelas-lab" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">1</span> Ruang belajar Full AC + LCD Infocus</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="kelas-lab" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">2</span> Lab Bahasa Full AC + LCD Infocus</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="kelas-lab" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">3</span> Lab Komputer Full AC + LCD Infocus</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="kelas-lab" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">4</span> Lab Biologi Full AC</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="umum" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">5</span> Perpustakaan Full AC</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="umum" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">6</span> Aula Full AC</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="pgtk" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">7</span> Ruang Bermain TK</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="pgtk" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">8</span> Alat Bermain Anak PG dan TK</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="pgtk" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">9</span> Kolam Renang TK</div>
+      <div class="fasilitas-item cursor-pointer" data-cat="umum" role="button" tabindex="0" aria-haspopup="dialog"><span class="c">10</span> Ruang Serba Guna</div>
     </div>
   </div>
 </section>
@@ -373,7 +520,9 @@
 <section>
   <div class="container">
     <div class="feature">
-      <img src="assets/images/kegiatan.jpg" alt="Kegiatan Sekolah" onclick="openLightbox(this.src)" loading="lazy">
+      <div class="fx-curtain-frame" data-curtain="ltr">
+        <img src="assets/images/kegiatan.jpg" alt="Kegiatan Sekolah" onclick="openLightbox(this.src)" loading="lazy">
+      </div>
       <div class="txt">
         <h3>🏅 Sekolah yang Asik dan Sportif</h3>
         <p>Methodist-11 aktif dalam perlombaan baik tingkat kota maupun nasional. Kami percaya setiap anak memiliki bakat yang perlu diarahkan, didukung, dan dirayakan.</p>
@@ -391,7 +540,9 @@
         <h3>Berkembang Bersama Pendidik Terbaik</h3>
         <p>Guru-guru di Methodist-11 tidak hanya mengajar, tetapi membimbing dengan teladan. Mereka membantu setiap siswa menemukan potensi terbaiknya di lingkungan yang aman dan positif.</p>
       </div>
-      <img src="assets/images/IMG_5825.jpg" alt="Guru-guru Methodist-11" onclick="openLightbox(this.src)" loading="lazy">
+      <div class="fx-curtain-frame" data-curtain="rtl">
+        <img src="assets/images/IMG_5825.jpg" alt="Guru-guru Methodist-11" onclick="openLightbox(this.src)" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -505,6 +656,13 @@
   <div class="container">
     <h2>Kegiatan &amp; Kehidupan Sekolah</h2>
     <p class="sub">Ragam acara perayaan, program edukatif, aktivitas pembinaan karakter, dan prestasi murid</p>
+    <div class="fx-filter-bar" id="keg-filter-bar" role="group" aria-label="Filter kategori kegiatan">
+      <button type="button" class="fx-chip active" data-keg-cat="all">Semua</button>
+      <button type="button" class="fx-chip" data-keg-cat="prestasi">Prestasi</button>
+      <button type="button" class="fx-chip" data-keg-cat="acara">Acara</button>
+      <button type="button" class="fx-chip" data-keg-cat="program">Program</button>
+      <button type="button" class="fx-chip" data-keg-cat="rutin">Aktivitas Rutin</button>
+    </div>
     <div class="scroll-row" id="kegiatan-scroll">
       <a class="kartu" href="pages/pengumuman/kompetisi-kenal-tka.html">
         <img src="assets/images/pengumuman/kompetisi-kenal-tka.jpg" alt="Regu Provinsi KENAL TKA BP 2026 SD Methodist-11" loading="lazy">
@@ -696,6 +854,16 @@
           📋 Syarat Pendaftaran (Tingkat TK-SD-SMP)
         </h3>
 
+        <div class="ppdb-meter-wrap" aria-live="polite">
+          <div class="ppdb-meter-head">
+            <span class="ppdb-meter-label" id="ppdb-meter-label">0/3 Berkas Siswa Baru Siap · Total 0/7</span>
+            <span class="ppdb-meter-status" id="ppdb-meter-status">Checklist Berkas</span>
+          </div>
+          <div class="ppdb-meter-track">
+            <div class="ppdb-meter-fill" id="ppdb-meter-fill"></div>
+          </div>
+        </div>
+
         <div class="ppdb-card-group">
           <!-- Siswa Baru -->
           <div class="ppdb-open-card">
@@ -720,7 +888,7 @@
 
           <!-- Waktu Pelayanan -->
           <div class="ppdb-open-card">
-            <div class="ppdb-card-title">⏰ Waktu &amp; Tempat Pelayanan di Sekolah</div>
+            <div class="ppdb-card-title">⏰ Waktu &amp; Tempat Pelayanan di Sekolah <span class="office-inline-badge" id="office-inline-badge"></span></div>
             <div class="ppdb-schedule">
               <p><strong>Hari Pelayanan:</strong> Setiap Hari Kerja (Senin s.d. Sabtu)</p>
               <p><strong>Jam Operasional:</strong> 07.30 – 12.15 WIB</p>
@@ -745,6 +913,16 @@
         <option value="SD" selected>SD — Sekolah Dasar</option>
         <option value="SMP">SMP — Sekolah Menengah Pertama</option>
       </select>
+      <div class="wa-builder-box">
+        <label for="wa-nama-anak">Nama anak (opsional)</label>
+        <input class="wa-builder-input" type="text" id="wa-nama-anak" placeholder="Misal: Budi" autocomplete="off">
+        <div class="wa-topic-chips" aria-label="Pilih topik pertanyaan">
+          <button type="button" class="wa-topic-chip active" data-topic="Biaya & SPP">Biaya &amp; SPP</button>
+          <button type="button" class="wa-topic-chip active" data-topic="Promo Gratis Jan 2027">Promo Jan 2027</button>
+          <button type="button" class="wa-topic-chip" data-topic="Jadwal Kunjungan">Jadwal Kunjungan</button>
+        </div>
+        <div class="wa-preview-bubble" id="wa-live-preview" aria-live="polite"></div>
+      </div>
       <a id="admission-chat-beranda" class="btn" href="https://wa.me/6285261053664?text=Halo%20Miss%2C%20saya%20ingin%20informasi%20pendaftaran%20SD%20Methodist-11%20T.A.%202027%2F2028%20%28promo%20gratis%20biaya%20pendaftaran%20bulan%20Januari%29.%20Mohon%20info%20rincian%20biaya%20sekolah%2C%20ketentuan%20promo%2C%20dan%20ketersediaan%20kuota.%20Terima%20kasih." target="_blank" rel="noopener">Tanya via WhatsApp ↗</a>
       <div class="visit-info">
         <strong>Senin–Sabtu · 07.30–12.15 WIB</strong>
@@ -759,9 +937,9 @@
   <div class="container">
     <h2>Hubungi Kami</h2>
     <p class="sub">Kunjungi Methodist-11 — informasi kontak dan pendaftaran</p>
-    <p class="info"><span class="lbl">Alamat</span>📍 Jl. Berlian Sari III No.151 A, Kedai Durian, Kec. Medan Johor, Kota Medan, Sumatera Utara 20145</p>
-    <p class="info"><span class="lbl">Telepon</span>📞 <a href="tel:+62617880439" style="color: inherit; text-decoration: none;">(061) 7880439</a></p>
-    <p class="info"><span class="lbl">Email</span>✉️ <a href="mailto:sdmeth11@gmail.com" style="color: inherit; text-decoration: none;">sdmeth11@gmail.com</a></p>
+    <p class="info"><span class="lbl">Alamat</span>📍 Jl. Berlian Sari III No.151 A, Kedai Durian, Kec. Medan Johor, Kota Medan, Sumatera Utara 20145 <button type="button" class="copy-chip" data-copy="Jl. Berlian Sari III No.151 A, Kedai Durian, Kec. Medan Johor, Kota Medan, Sumatera Utara 20145" data-copy-label="Alamat sekolah">📋 Salin</button></p>
+    <p class="info"><span class="lbl">Telepon</span>📞 <a href="tel:+62617880439" style="color: inherit; text-decoration: none;">(061) 7880439</a> <button type="button" class="copy-chip" data-copy="(061) 7880439" data-copy-label="Nomor telepon">📋 Salin</button></p>
+    <p class="info"><span class="lbl">Email</span>✉️ <a href="mailto:sdmeth11@gmail.com" style="color: inherit; text-decoration: none;">sdmeth11@gmail.com</a> <button type="button" class="copy-chip" data-copy="sdmeth11@gmail.com" data-copy-label="Email sekolah">📋 Salin</button></p>
     <p class="info"><span class="lbl">Jam Operasional</span>🕖 07.30 – 12.15 WIB (Senin–Sabtu)</p>
     <div class="sosmed">
       <div class="sosmed-item">
@@ -804,7 +982,7 @@
 
 <footer>
   © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
-  <div class="footer-meta">Versi 0.0066</div>
+  <div class="footer-meta">Versi 0.0067</div>
 </footer>
 
 <!-- Running Text Pengumuman PPDB di Bagian Bawah -->
@@ -864,6 +1042,10 @@
     <div class="modal-badan">
       <h3 id="modal-fas-judul"></h3>
       <p id="modal-fas-desk"></p>
+      <div class="modal-nav-minimal">
+        <button type="button" class="modal-nav-minimal-btn" id="modal-fas-prev">‹ Sebelumnya</button>
+        <button type="button" class="modal-nav-minimal-btn" id="modal-fas-next">Berikutnya ›</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1398,6 +1580,10 @@
 
 </script>
 
+<div class="fx-mini-toast" id="fx-mini-toast" role="status" aria-live="polite"></div>
+
 <script src="assets/js/lightbox-zoom.js" defer></script>
+<script type="module" src="assets/js/hero-3d.js?v=3"></script>
+<script src="assets/js/sections-fx.js?v=3" defer></script>
 </body>
 </html>
