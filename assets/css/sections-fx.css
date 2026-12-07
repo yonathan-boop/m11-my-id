@@ -51,15 +51,29 @@ section:not(.hero) {
   overflow-x: clip;
 }
 
+/* 100% GPU Compositor Entrance Transitions (Monitor-Refresh-Rate Native) */
+html.fx-ready .fx-reveal {
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-d, 0ms),
+    opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-d, 0ms),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  will-change: transform, opacity;
+}
+
+html.fx-ready .fx-reveal.fx-settled {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  will-change: auto;
+}
+
 /* --------------------------------------------------------------------------
    1. #kenapa: Right-to-Left 3D Glide + Magnetic Tilt + Stat Wave
    -------------------------------------------------------------------------- */
-html.fx-ready #kenapa .card {
-  opacity: var(--p, 1);
-  transform: translate3d(calc((1 - var(--p, 1)) * 88px), 0, 0)
-    rotateY(calc((1 - var(--p, 1)) * -12deg))
-    scale(calc(0.94 + var(--p, 1) * 0.06));
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+html.fx-ready #kenapa .card:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(52px, 0, 0) scale(0.96);
 }
 
 .fx-tilt {
@@ -86,24 +100,16 @@ html.fx-ready #kenapa .card {
   background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 62%);
 }
 
-html.fx-ready #kenapa .stat-item {
-  opacity: var(--p, 1);
-  transform: translate3d(0, calc((1 - var(--p, 1)) * 28px), 0)
-    scale(calc(0.88 + var(--p, 1) * 0.12));
+html.fx-ready #kenapa .stat-item:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.92);
 }
 
 .stat-shimmer {
-  background: linear-gradient(120deg, var(--biru) 0%, var(--kuning) 48%, var(--biru) 96%);
-  background-size: 200% auto;
+  background: linear-gradient(120deg, var(--biru) 0%, var(--kuning) 52%, var(--biru) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: fxTextShimmer 4.2s linear infinite;
-}
-
-@keyframes fxTextShimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
 }
 
 /* --------------------------------------------------------------------------
@@ -122,10 +128,9 @@ html.fx-ready #kenapa .stat-item {
   outline: none;
 }
 
-html.fx-ready .jf-card {
-  opacity: var(--p, 1);
-  transform: translate3d(0, calc((1 - var(--p, 1)) * 68px), 0)
-    scale(calc(0.92 + var(--p, 1) * 0.08));
+html.fx-ready .jf-card:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.95);
 }
 
 .jf-inner {
@@ -481,8 +486,13 @@ html.fx-ready .jf-card {
   right: 0;
   height: 3px;
   background: linear-gradient(90deg, var(--biru), var(--kuning));
-  transform: scaleX(var(--p, 1));
+  transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-d, 0ms);
+}
+
+#visi .box.fx-in::before {
+  transform: scaleX(1);
 }
 
 #visi .box.is-focused {
@@ -490,8 +500,8 @@ html.fx-ready .jf-card {
   box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14);
 }
 
-html.fx-ready #visi.has-focus .box:not(.is-focused) {
-  opacity: calc(var(--p, 1) * 0.62);
+html.fx-ready #visi.has-focus .box.fx-in:not(.is-focused) {
+  opacity: 0.62;
 }
 
 .visi-focus-pill {
@@ -511,12 +521,9 @@ html.fx-ready #visi.has-focus .box:not(.is-focused) {
   color: var(--kuning-terang);
 }
 
-html.fx-ready #visi .box {
-  opacity: var(--p, 1);
-  transform: perspective(900px)
-    rotateX(calc((1 - var(--p, 1)) * -18deg))
-    translate3d(0, calc((1 - var(--p, 1)) * 24px), 0);
-  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+html.fx-ready #visi .box:not(.fx-in) {
+  opacity: 0;
+  transform: perspective(900px) rotateX(-12deg) translate3d(0, 20px, 0);
 }
 
 /* --------------------------------------------------------------------------
@@ -557,11 +564,9 @@ html.fx-ready #visi .box {
   box-shadow: 0 4px 12px rgba(30, 64, 175, 0.24);
 }
 
-html.fx-ready #fasilitas .fasilitas-item {
-  opacity: var(--p, 1);
-  transform: scale(calc(0.82 + var(--p, 1) * 0.18))
-    translate3d(0, calc((1 - var(--p, 1)) * 22px), 0);
-  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+html.fx-ready #fasilitas .fasilitas-item:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.92);
 }
 
 #fasilitas .fasilitas-item.is-hidden-fx {
@@ -627,21 +632,19 @@ html.fx-ready #fasilitas .fasilitas-item {
   cursor: zoom-in;
 }
 
-html.fx-ready .fx-curtain-frame[data-curtain="ltr"] {
-  opacity: var(--p, 1);
-  transform: translate3d(calc((1 - var(--p, 1)) * -32px), 0, 0)
-    scale(calc(0.96 + var(--p, 1) * 0.04));
+html.fx-ready .fx-curtain-frame[data-curtain="ltr"]:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(-32px, 0, 0) scale(0.97);
 }
 
-html.fx-ready .fx-curtain-frame[data-curtain="rtl"] {
-  opacity: var(--p, 1);
-  transform: translate3d(calc((1 - var(--p, 1)) * 32px), 0, 0)
-    scale(calc(0.96 + var(--p, 1) * 0.04));
+html.fx-ready .fx-curtain-frame[data-curtain="rtl"]:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0) scale(0.97);
 }
 
-html.fx-ready .feature .txt {
-  opacity: var(--p, 1);
-  transform: translate3d(0, calc((1 - var(--p, 1)) * 26px), 0);
+html.fx-ready .feature .txt:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
 }
 
 @media (max-width: 820px) {
@@ -653,26 +656,19 @@ html.fx-ready .feature .txt {
 /* --------------------------------------------------------------------------
    6. #pengumuman (Fanned Deck), #kegiatan (Depth Focus), #galeri (3D Polaroid)
    -------------------------------------------------------------------------- */
-html.fx-ready #pengumuman .kartu {
-  opacity: var(--p, 1);
-  transform: translate3d(0, calc((1 - var(--p, 1)) * 36px), 0)
-    rotate(calc((1 - var(--p, 1)) * -2.8deg));
-  transition: box-shadow 0.25s ease;
+html.fx-ready #pengumuman .kartu:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) rotate(-2deg);
 }
 
-html.fx-ready #kegiatan .kartu {
-  opacity: var(--p, 1);
-  transform: translate3d(0, calc((1 - var(--p, 1)) * 26px), 0)
-    scale(calc(0.95 + var(--p, 1) * 0.05));
-  transition: box-shadow 0.25s ease;
+html.fx-ready #kegiatan .kartu:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.96);
 }
 
-html.fx-ready #galeri .kartu {
-  opacity: var(--p, 1);
-  transform: perspective(800px)
-    rotateX(calc((1 - var(--p, 1)) * 18deg))
-    translate3d(0, calc((1 - var(--p, 1)) * 34px), 0);
-  transition: box-shadow 0.25s ease;
+html.fx-ready #galeri .kartu:not(.fx-in) {
+  opacity: 0;
+  transform: perspective(800px) rotateX(12deg) translate3d(0, 28px, 0);
 }
 
 .scroll-row.is-draggable {
@@ -705,14 +701,14 @@ html.fx-ready #galeri .kartu {
 /* --------------------------------------------------------------------------
    7. #pendaftaran: Timeline Steps, Tactile Checklist, Live WIB Badge & Aside
    -------------------------------------------------------------------------- */
-html.fx-ready #pendaftaran .steps li {
-  opacity: var(--p, 1);
-  transform: translate3d(calc((1 - var(--p, 1)) * -32px), 0, 0);
+html.fx-ready #pendaftaran .steps li:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
 }
 
-html.fx-ready #pendaftaran .admission-card {
-  opacity: var(--p, 1);
-  transform: translate3d(calc((1 - var(--p, 1)) * 36px), 0, 0);
+html.fx-ready #pendaftaran .admission-card:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0);
 }
 
 .ppdb-list.is-interactive {
@@ -809,15 +805,14 @@ html.fx-ready #pendaftaran .admission-card {
 /* --------------------------------------------------------------------------
    8. #kontak (Spring Pop + Copy Chips) & #lokasi (Aperture Unveil)
    -------------------------------------------------------------------------- */
-html.fx-ready #kontak .sosmed-item {
-  opacity: var(--p, 1);
-  transform: scale(calc(0.6 + var(--p, 1) * 0.4))
-    translate3d(0, calc((1 - var(--p, 1)) * 22px), 0);
+html.fx-ready #kontak .sosmed-item:not(.fx-in) {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.84);
 }
 
-html.fx-ready #lokasi .map-wrap {
-  opacity: var(--p, 1);
-  transform: scale(calc(0.9 + var(--p, 1) * 0.1));
+html.fx-ready #lokasi .map-wrap:not(.fx-in) {
+  opacity: 0;
+  transform: scale(0.95);
 }
 
 .copy-chip {
@@ -1115,24 +1110,10 @@ html.fx-ready #lokasi .map-wrap {
     animation: none !important;
     transition: none !important;
   }
-  html.fx-ready #kenapa .card,
-  html.fx-ready #kenapa .stat-item,
-  html.fx-ready .jf-card,
-  html.fx-ready #visi .box,
-  html.fx-ready #fasilitas .fasilitas-item,
-  html.fx-ready .fx-curtain-frame,
-  html.fx-ready .feature .txt,
-  html.fx-ready #pengumuman .kartu,
-  html.fx-ready #kegiatan .kartu,
-  html.fx-ready #galeri .kartu,
-  html.fx-ready #pendaftaran .steps li,
-  html.fx-ready #pendaftaran .admission-card,
-  html.fx-ready #kontak .sosmed-item,
-  html.fx-ready #lokasi .map-wrap {
-    --p: 1 !important;
+  html.fx-ready .fx-reveal,
+  html.fx-ready #visi .box::before {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
+    transition: none !important;
   }
 }

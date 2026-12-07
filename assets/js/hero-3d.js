@@ -222,11 +222,14 @@ function initHero3D() {
   let lastPX = 0;
   let lastPY = 0;
   let isVisible = true;
+  let isMobile = window.innerWidth < 768;
   let trackTop = 0;
   let totalScrollable = 1;
   let rafHandle = 0;
   let lastTime = 0;
   let lastDomP = -1;
+  const calloutThresholds = callouts.map((el) => parseFloat(el.dataset.at || '0.3'));
+  const calloutShown = callouts.map(() => false);
   const startClock = performance.now();
 
   function computeScroll() {
@@ -243,7 +246,8 @@ function initHero3D() {
     const stage = canvas.parentElement;
     const w = Math.max(300, stage ? stage.clientWidth : window.innerWidth);
     const h = Math.max(300, stage ? stage.clientHeight : window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    isMobile = w < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w >= 1024 ? 1.25 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -342,8 +346,8 @@ function initHero3D() {
 
     const dt = lastTime ? Math.min(0.05, Math.max(0.004, (now - lastTime) * 0.001)) : 0.016;
     lastTime = now;
-    const scrollAlpha = 1 - Math.exp(-14 * dt);
-    const pointerAlpha = 1 - Math.exp(-10 * dt);
+    const scrollAlpha = 1 - Math.exp(-24 * dt);
+    const pointerAlpha = 1 - Math.exp(-14 * dt);
     const spinDecay = Math.pow(0.94, dt * 60);
     const tiltDecay = Math.pow(0.92, dt * 60);
     const spinXDecay = Math.pow(0.90, dt * 60);
@@ -356,7 +360,6 @@ function initHero3D() {
 
     const p = prefersReduced ? 0 : scrollLerp;
     const t = prefersReduced ? 0 : (now - startClock) * 0.001;
-    const isMobile = window.innerWidth < 768;
 
     // Subtle lower Y offset at p=0 so gyro-rings never touch hero headline
     const baseScale = isMobile ? 0.5 : 0.72;
@@ -406,12 +409,13 @@ function initHero3D() {
         heroBottom.style.pointerEvents = fade > 0.25 ? 'auto' : 'none';
       }
 
-      callouts.forEach((el) => {
-        const threshold = parseFloat(el.dataset.at || '0.3');
-        const local = prefersReduced ? 0 : Math.max(0, Math.min(1, (p - threshold) / 0.14));
-        el.style.opacity = local.toFixed(3);
-        el.style.transform = `translate3d(0, ${((1 - local) * 18).toFixed(1)}px, 0) scale(${(0.96 + local * 0.04).toFixed(3)})`;
-      });
+      for (let ci = 0; ci < callouts.length; ci++) {
+        const shown = !prefersReduced && p >= calloutThresholds[ci];
+        if (shown !== calloutShown[ci]) {
+          calloutShown[ci] = shown;
+          callouts[ci].classList.toggle('is-shown', shown);
+        }
+      }
     }
 
     renderer.render(scene, camera);

@@ -137,6 +137,14 @@ body:not(.has-ticker) .hero-3d-overlay {
   text-align: left;
   opacity: 0;
   transform: translate3d(0, 18px, 0) scale(0.96);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.hero-3d-callout.is-shown {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .hero-3d-callout.pos-tl { top: 10%; left: 3.5%; }
