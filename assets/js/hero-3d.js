@@ -92,6 +92,70 @@ function createCrestTexture(imgUrl) {
   return tex;
 }
 
+function createSnowflakeTexture() {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const c = size / 2;
+
+  const halo = ctx.createRadialGradient(c, c, 2, c, c, c);
+  halo.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+  halo.addColorStop(0.35, 'rgba(224, 242, 254, 0.45)');
+  halo.addColorStop(1, 'rgba(224, 242, 254, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, size, size);
+
+  ctx.save();
+  ctx.translate(c, c);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 2.1;
+  for (let i = 0; i < 6; i++) {
+    ctx.save();
+    ctx.rotate((i * Math.PI) / 3);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -24);
+    ctx.moveTo(0, -11);
+    ctx.lineTo(-5.5, -16);
+    ctx.moveTo(0, -11);
+    ctx.lineTo(5.5, -16);
+    ctx.moveTo(0, -18);
+    ctx.lineTo(-4, -22);
+    ctx.moveTo(0, -18);
+    ctx.lineTo(4, -22);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createSoftSnowTexture() {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const c = size / 2;
+
+  const grad = ctx.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+  grad.addColorStop(0.45, 'rgba(224, 242, 254, 0.4)');
+  grad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function initHero3D() {
   const track = document.getElementById('beranda');
   const canvas = document.getElementById('hero-3d-canvas');
@@ -189,20 +253,133 @@ function initHero3D() {
   pulseRing.visible = false;
   root.add(pulseRing);
 
-  const pCount = 80;
-  const pPos = new Float32Array(pCount * 3);
-  for (let i = 0; i < pCount; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const rad = 2.1 + Math.random() * 2.2;
-    pPos[i * 3] = Math.cos(a) * rad;
-    pPos[i * 3 + 1] = (Math.random() - 0.5) * 3.0;
-    pPos[i * 3 + 2] = Math.sin(a) * rad * 0.6 - 0.8;
+  const snowFlakeTex = createSnowflakeTexture();
+  const softSnowTex = createSoftSnowTexture();
+
+  function createSnowLayer(count, opts) {
+    const pos = new Float32Array(count * 3);
+    const baseX = new Float32Array(count);
+    const speed = new Float32Array(count);
+    const phase = new Float32Array(count);
+    const swayAmp = new Float32Array(count);
+    const swayFreq = new Float32Array(count);
+
+    for (let i = 0; i < count; i++) {
+      const x = (Math.random() * 2 - 1) * opts.xHalf;
+      const y = opts.yBottom + Math.random() * (opts.yTop - opts.yBottom);
+      const z = opts.zMin + Math.random() * (opts.zMax - opts.zMin);
+      baseX[i] = x;
+      pos[i * 3] = x;
+      pos[i * 3 + 1] = y;
+      pos[i * 3 + 2] = z;
+      speed[i] = opts.speedMin + Math.random() * (opts.speedMax - opts.speedMin);
+      phase[i] = Math.random() * Math.PI * 2;
+      swayAmp[i] = opts.swayMin + Math.random() * (opts.swayMax - opts.swayMin);
+      swayFreq[i] = opts.freqMin + Math.random() * (opts.freqMax - opts.freqMin);
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      color: opts.color,
+      size: opts.size,
+      map: opts.map,
+      transparent: true,
+      opacity: opts.opacity,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+    return {
+      points,
+      geo,
+      pos,
+      baseX,
+      speed,
+      phase,
+      swayAmp,
+      swayFreq,
+      count,
+      xHalf: opts.xHalf,
+      yTop: opts.yTop,
+      yBottom: opts.yBottom
+    };
   }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-  const pMat = new THREE.PointsMaterial({ color: 0xfde68a, size: 0.042, transparent: true, opacity: 0.72 });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
+
+  const snowCrystals = createSnowLayer(60, {
+    size: 0.24,
+    map: snowFlakeTex,
+    color: 0xffffff,
+    opacity: 0.92,
+    xHalf: 5.6,
+    yTop: 3.4,
+    yBottom: -3.4,
+    zMin: -1.8,
+    zMax: 1.8,
+    speedMin: 0.36,
+    speedMax: 0.72,
+    swayMin: 0.16,
+    swayMax: 0.38,
+    freqMin: 0.6,
+    freqMax: 1.3
+  });
+
+  const snowFlurries = createSnowLayer(90, {
+    size: 0.11,
+    map: softSnowTex,
+    color: 0xe0f2fe,
+    opacity: 0.68,
+    xHalf: 6.4,
+    yTop: 3.6,
+    yBottom: -3.6,
+    zMin: -3.4,
+    zMax: 0.8,
+    speedMin: 0.22,
+    speedMax: 0.48,
+    swayMin: 0.10,
+    swayMax: 0.24,
+    freqMin: 0.4,
+    freqMax: 1.0
+  });
+
+  const snowGlints = createSnowLayer(24, {
+    size: 0.09,
+    map: softSnowTex,
+    color: 0xfde68a,
+    opacity: 0.58,
+    xHalf: 5.8,
+    yTop: 3.4,
+    yBottom: -3.4,
+    zMin: -2.4,
+    zMax: 1.2,
+    speedMin: 0.16,
+    speedMax: 0.34,
+    swayMin: 0.12,
+    swayMax: 0.28,
+    freqMin: 0.5,
+    freqMax: 1.1
+  });
+
+  function updateSnow(layer, dt, t, windX) {
+    if (prefersReduced) return;
+    const { pos, baseX, speed, phase, swayAmp, swayFreq, count, xHalf, yTop, yBottom } = layer;
+    for (let i = 0; i < count; i++) {
+      const idx = i * 3;
+      let y = pos[idx + 1] - speed[i] * dt;
+      if (y < yBottom) {
+        y = yTop;
+        baseX[i] = (Math.random() * 2 - 1) * xHalf;
+      }
+      baseX[i] += windX * dt * 0.65;
+      if (baseX[i] > xHalf) baseX[i] -= xHalf * 2;
+      else if (baseX[i] < -xHalf) baseX[i] += xHalf * 2;
+
+      pos[idx] = baseX[i] + Math.sin(t * swayFreq[i] + phase[i]) * swayAmp[i];
+      pos[idx + 1] = y;
+    }
+    layer.geo.attributes.position.needsUpdate = true;
+  }
 
   let scrollTarget = 0;
   let scrollLerp = 0;
@@ -362,10 +539,10 @@ function initHero3D() {
     const t = prefersReduced ? 0 : (now - startClock) * 0.001;
 
     // Subtle lower Y offset at p=0 so gyro-rings never touch hero headline
-    const baseScale = isMobile ? 0.5 : 0.72;
+    const baseScale = isMobile ? 0.35 : 0.504;
     const zoomScale = baseScale * (1 + Math.sin(p * Math.PI) * 0.08);
     root.scale.setScalar(zoomScale);
-    const yStart = isMobile ? -0.14 : -0.34;
+    const yStart = isMobile ? -0.08 : -0.22;
     const yMid = isMobile ? 0.14 : 0.02;
     root.position.y = yStart + (yMid - yStart) * Math.min(1, p * 2.2) + Math.sin(t * 1.4) * 0.05;
 
@@ -394,7 +571,12 @@ function initHero3D() {
       pulseMat.opacity = 0;
     }
 
-    particles.rotation.y = t * 0.06 + p * 0.8 + pulseT * 0.45;
+    updateSnow(snowCrystals, dt, t, pointerX * 0.35 + pulseT * 0.45);
+    updateSnow(snowFlurries, dt, t, pointerX * 0.18 + pulseT * 0.2);
+    updateSnow(snowGlints, dt, t, pointerX * 0.22 + pulseT * 0.3);
+    snowCrystals.points.rotation.y = p * 0.25;
+    snowFlurries.points.rotation.y = p * 0.12;
+    snowGlints.points.rotation.y = p * 0.18;
     camera.position.z = (isMobile ? 7.0 : 6.1) - Math.sin(p * Math.PI) * 0.55;
 
     if (Math.abs(p - lastDomP) > 0.0005) {
