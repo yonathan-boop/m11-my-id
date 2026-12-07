@@ -540,9 +540,13 @@
           }, 80);
           if (Math.abs(velocity) > 1.2 && !prefersReduced) {
             var v = velocity * 1.15;
-            function glide() {
-              v *= 0.93;
-              row.scrollLeft -= v;
+            var lastGlide = 0;
+            function glide(now) {
+              var gdt = lastGlide ? Math.min(0.05, Math.max(0.002, (now - lastGlide) * 0.001)) : 0.016;
+              lastGlide = now;
+              var step60 = gdt * 60;
+              v *= Math.pow(0.93, step60);
+              row.scrollLeft -= v * step60;
               if (Math.abs(v) > 0.35) momentumId = requestAnimationFrame(glide);
               else momentumId = null;
             }

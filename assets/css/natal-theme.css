@@ -94,6 +94,18 @@ html[data-season="natal"] .bottom-ticker {
   background: linear-gradient(90deg, rgba(7, 20, 38, 0.99) 0%, rgba(15, 45, 36, 0.99) 50%, rgba(7, 20, 38, 0.99) 100%);
 }
 
+html[data-season="natal"] .ticker-track::before {
+  background: linear-gradient(90deg, rgba(7, 20, 38, 0.99), transparent);
+}
+
+html[data-season="natal"] .ticker-track::after {
+  background: linear-gradient(270deg, rgba(7, 20, 38, 0.99), transparent);
+}
+
+html[data-season="natal"] .ticker-close {
+  background: rgba(7, 20, 38, 0.99);
+}
+
 html[data-season="natal"] .ticker-badge {
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   color: #fef3c7;

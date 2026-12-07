@@ -2442,6 +2442,7 @@ body.has-ticker {
   display: flex;
   align-items: center;
   overflow: hidden;
+  contain: layout style paint;
   user-select: none;
 }
 
@@ -2485,6 +2486,7 @@ body.has-ticker {
 }
 
 .ticker-track {
+  position: relative;
   display: flex;
   overflow: hidden;
   white-space: nowrap;
@@ -2492,27 +2494,61 @@ body.has-ticker {
   min-width: 0;
   text-decoration: none;
   cursor: pointer;
-  mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 16px), transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 16px), transparent);
+  contain: layout style;
+}
+
+.ticker-track::before,
+.ticker-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ticker-track::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(9, 19, 38, 0.99), transparent);
+}
+
+.ticker-track::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(9, 19, 38, 0.99), transparent);
+}
+
+.ticker-belt {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: ticker-marquee 22s linear infinite;
 }
 
 .ticker-inner {
   display: flex;
   align-items: center;
   gap: 25px;
-  padding-left: 14px;
+  padding-right: 25px;
   white-space: nowrap;
-  animation: ticker-marquee 26s linear infinite;
-  will-change: transform;
+  flex-shrink: 0;
 }
 
-.bottom-ticker:hover .ticker-inner {
+.bottom-ticker:hover .ticker-belt {
   animation-play-state: paused;
 }
 
 @keyframes ticker-marquee {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-belt {
+    animation: none;
+  }
 }
 
 .ticker-item {
@@ -2575,10 +2611,12 @@ body.has-ticker {
   .ticker-item {
     font-size: 0.56rem;
   }
+  .ticker-belt {
+    animation-duration: 18s;
+  }
   .ticker-inner {
-    gap: 16px;
-    padding-left: 8px;
-    animation-duration: 22s;
+    gap: 18px;
+    padding-right: 18px;
   }
   .ticker-close {
     min-width: 36px;
@@ -2591,9 +2629,9 @@ body.has-ticker {
   .ticker-badge {
     display: none;
   }
-  .ticker-track {
-    mask-image: linear-gradient(to right, transparent, black 8px, black calc(100% - 8px), transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8px, black calc(100% - 8px), transparent);
+  .ticker-track::before,
+  .ticker-track::after {
+    width: 10px;
   }
 }
 
