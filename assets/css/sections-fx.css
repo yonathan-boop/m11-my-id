@@ -681,13 +681,19 @@ html.fx-ready #galeri .kartu {
   cursor: grab;
 }
 
-.scroll-row.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none !important;
+.scroll-row.is-draggable .kartu {
+  cursor: pointer;
 }
 
+.scroll-row.is-dragging,
 .scroll-row.is-dragging .kartu {
-  pointer-events: none;
+  cursor: grabbing;
+}
+
+.scroll-row.is-dragging {
+  scroll-snap-type: none !important;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .scroll-row .kartu img {

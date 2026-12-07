@@ -519,28 +519,40 @@
 
       var isDown = false;
       var moved = false;
+      var suppressClick = false;
+      var suppressTimer = null;
       var startX = 0;
       var startScroll = 0;
       var lastX = 0;
       var velocity = 0;
       var momentumId = null;
+      var DRAG_THRESHOLD = 6;
+
+      row.addEventListener('dragstart', function (e) {
+        e.preventDefault();
+      });
 
       row.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'touch' || e.button !== 0) return;
         isDown = true;
         moved = false;
+        suppressClick = false;
+        if (suppressTimer) { clearTimeout(suppressTimer); suppressTimer = null; }
         startX = e.clientX;
         lastX = e.clientX;
         startScroll = row.scrollLeft;
         velocity = 0;
         if (momentumId) { cancelAnimationFrame(momentumId); momentumId = null; }
-        row.classList.add('is-dragging');
       });
 
       window.addEventListener('pointermove', function (e) {
         if (!isDown) return;
         var dx = e.clientX - startX;
-        if (Math.abs(dx) > 5) moved = true;
+        if (!moved) {
+          if (Math.abs(dx) <= DRAG_THRESHOLD) return;
+          moved = true;
+          row.classList.add('is-dragging');
+        }
         velocity = e.clientX - lastX;
         lastX = e.clientX;
         row.scrollLeft = startScroll - dx;
@@ -549,26 +561,37 @@
       function endDrag() {
         if (!isDown) return;
         isDown = false;
+        var didDrag = moved;
+        moved = false;
         row.classList.remove('is-dragging');
-        if (Math.abs(velocity) > 1.2 && !prefersReduced) {
-          var v = velocity * 1.15;
-          function glide() {
-            v *= 0.93;
-            row.scrollLeft -= v;
-            if (Math.abs(v) > 0.35) momentumId = requestAnimationFrame(glide);
-            else momentumId = null;
+        if (didDrag) {
+          suppressClick = true;
+          if (suppressTimer) clearTimeout(suppressTimer);
+          suppressTimer = setTimeout(function () {
+            suppressClick = false;
+            suppressTimer = null;
+          }, 80);
+          if (Math.abs(velocity) > 1.2 && !prefersReduced) {
+            var v = velocity * 1.15;
+            function glide() {
+              v *= 0.93;
+              row.scrollLeft -= v;
+              if (Math.abs(v) > 0.35) momentumId = requestAnimationFrame(glide);
+              else momentumId = null;
+            }
+            momentumId = requestAnimationFrame(glide);
           }
-          momentumId = requestAnimationFrame(glide);
         }
       }
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
 
       row.addEventListener('click', function (e) {
-        if (moved) {
+        if (suppressClick) {
           e.preventDefault();
           e.stopPropagation();
-          moved = false;
+          suppressClick = false;
+          if (suppressTimer) { clearTimeout(suppressTimer); suppressTimer = null; }
         }
       }, true);
     });
