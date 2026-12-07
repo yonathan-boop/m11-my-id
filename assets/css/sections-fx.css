@@ -8,13 +8,19 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 0%;
+  width: 100%;
   height: 2.5px;
   z-index: 2001;
   background: linear-gradient(90deg, var(--kuning), var(--kuning-terang), var(--biru-muda));
   box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
   pointer-events: none;
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.fx-active {
+  will-change: transform, opacity;
 }
 
 header nav a {
@@ -54,13 +60,11 @@ html.fx-ready #kenapa .card {
     rotateY(calc((1 - var(--p, 1)) * -12deg))
     scale(calc(0.94 + var(--p, 1) * 0.06));
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
-  will-change: transform, opacity;
 }
 
 .fx-tilt {
   position: relative;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 
 .fx-tilt::after {
@@ -84,9 +88,8 @@ html.fx-ready #kenapa .card {
 
 html.fx-ready #kenapa .stat-item {
   opacity: var(--p, 1);
-  transform: translateY(calc((1 - var(--p, 1)) * 28px))
+  transform: translate3d(0, calc((1 - var(--p, 1)) * 28px), 0)
     scale(calc(0.88 + var(--p, 1) * 0.12));
-  will-change: transform, opacity;
 }
 
 .stat-shimmer {
@@ -123,7 +126,6 @@ html.fx-ready .jf-card {
   opacity: var(--p, 1);
   transform: translate3d(0, calc((1 - var(--p, 1)) * 68px), 0)
     scale(calc(0.92 + var(--p, 1) * 0.08));
-  will-change: transform, opacity;
 }
 
 .jf-inner {
@@ -513,9 +515,8 @@ html.fx-ready #visi .box {
   opacity: var(--p, 1);
   transform: perspective(900px)
     rotateX(calc((1 - var(--p, 1)) * -18deg))
-    translateY(calc((1 - var(--p, 1)) * 24px));
+    translate3d(0, calc((1 - var(--p, 1)) * 24px), 0);
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
-  will-change: transform, opacity;
 }
 
 /* --------------------------------------------------------------------------
@@ -559,9 +560,8 @@ html.fx-ready #visi .box {
 html.fx-ready #fasilitas .fasilitas-item {
   opacity: var(--p, 1);
   transform: scale(calc(0.82 + var(--p, 1) * 0.18))
-    translateY(calc((1 - var(--p, 1)) * 22px));
+    translate3d(0, calc((1 - var(--p, 1)) * 22px), 0);
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
-  will-change: transform, opacity;
 }
 
 #fasilitas .fasilitas-item.is-hidden-fx {
@@ -628,19 +628,20 @@ html.fx-ready #fasilitas .fasilitas-item {
 }
 
 html.fx-ready .fx-curtain-frame[data-curtain="ltr"] {
-  clip-path: inset(0 calc((1 - var(--p, 1)) * 100%) 0 0 round var(--radius-lg));
-  will-change: clip-path;
+  opacity: var(--p, 1);
+  transform: translate3d(calc((1 - var(--p, 1)) * -32px), 0, 0)
+    scale(calc(0.96 + var(--p, 1) * 0.04));
 }
 
 html.fx-ready .fx-curtain-frame[data-curtain="rtl"] {
-  clip-path: inset(0 0 0 calc((1 - var(--p, 1)) * 100%) round var(--radius-lg));
-  will-change: clip-path;
+  opacity: var(--p, 1);
+  transform: translate3d(calc((1 - var(--p, 1)) * 32px), 0, 0)
+    scale(calc(0.96 + var(--p, 1) * 0.04));
 }
 
 html.fx-ready .feature .txt {
   opacity: var(--p, 1);
-  transform: translateY(calc((1 - var(--p, 1)) * 26px));
-  will-change: transform, opacity;
+  transform: translate3d(0, calc((1 - var(--p, 1)) * 26px), 0);
 }
 
 @media (max-width: 820px) {
@@ -654,27 +655,24 @@ html.fx-ready .feature .txt {
    -------------------------------------------------------------------------- */
 html.fx-ready #pengumuman .kartu {
   opacity: var(--p, 1);
-  transform: translateY(calc((1 - var(--p, 1)) * 36px))
+  transform: translate3d(0, calc((1 - var(--p, 1)) * 36px), 0)
     rotate(calc((1 - var(--p, 1)) * -2.8deg));
   transition: box-shadow 0.25s ease;
-  will-change: transform, opacity;
 }
 
 html.fx-ready #kegiatan .kartu {
   opacity: var(--p, 1);
-  transform: scale(calc(1 + (1 - var(--p, 1)) * 0.08));
-  filter: blur(calc((1 - var(--p, 1)) * 4px));
+  transform: translate3d(0, calc((1 - var(--p, 1)) * 26px), 0)
+    scale(calc(0.95 + var(--p, 1) * 0.05));
   transition: box-shadow 0.25s ease;
-  will-change: transform, opacity, filter;
 }
 
 html.fx-ready #galeri .kartu {
   opacity: var(--p, 1);
   transform: perspective(800px)
     rotateX(calc((1 - var(--p, 1)) * 18deg))
-    translateY(calc((1 - var(--p, 1)) * 34px));
+    translate3d(0, calc((1 - var(--p, 1)) * 34px), 0);
   transition: box-shadow 0.25s ease;
-  will-change: transform, opacity;
 }
 
 .scroll-row.is-draggable {
@@ -709,14 +707,12 @@ html.fx-ready #galeri .kartu {
    -------------------------------------------------------------------------- */
 html.fx-ready #pendaftaran .steps li {
   opacity: var(--p, 1);
-  transform: translateX(calc((1 - var(--p, 1)) * -32px));
-  will-change: transform, opacity;
+  transform: translate3d(calc((1 - var(--p, 1)) * -32px), 0, 0);
 }
 
 html.fx-ready #pendaftaran .admission-card {
   opacity: var(--p, 1);
-  transform: translateX(calc((1 - var(--p, 1)) * 36px));
-  will-change: transform, opacity;
+  transform: translate3d(calc((1 - var(--p, 1)) * 36px), 0, 0);
 }
 
 .ppdb-list.is-interactive {
@@ -816,14 +812,12 @@ html.fx-ready #pendaftaran .admission-card {
 html.fx-ready #kontak .sosmed-item {
   opacity: var(--p, 1);
   transform: scale(calc(0.6 + var(--p, 1) * 0.4))
-    translateY(calc((1 - var(--p, 1)) * 22px));
-  will-change: transform, opacity;
+    translate3d(0, calc((1 - var(--p, 1)) * 22px), 0);
 }
 
 html.fx-ready #lokasi .map-wrap {
   opacity: var(--p, 1);
   transform: scale(calc(0.9 + var(--p, 1) * 0.1));
-  will-change: transform, opacity;
 }
 
 .copy-chip {
@@ -1027,14 +1021,13 @@ html.fx-ready #lokasi .map-wrap {
   gap: 9px;
   padding: 8px 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
   box-shadow: var(--shadow-sm);
 }
 
 [data-theme="dark"] .fx-chapter-rail {
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(15, 23, 42, 0.92);
 }
 
 .fx-chapter-dot {

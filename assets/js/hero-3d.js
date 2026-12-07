@@ -35,7 +35,7 @@ function createStudioEnv(renderer) {
 }
 
 function createCrestTexture(imgUrl) {
-  const size = 1024;
+  const size = 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -43,25 +43,25 @@ function createCrestTexture(imgUrl) {
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = 4;
 
   function paint(img) {
     const cx = size / 2;
     const cy = size / 2;
-    const grad = ctx.createRadialGradient(cx, cy * 0.8, 40, cx, cy, size * 0.5);
+    const grad = ctx.createRadialGradient(cx, cy * 0.8, 20, cx, cy, size * 0.5);
     grad.addColorStop(0, '#1e3a8a');
     grad.addColorStop(1, '#091326');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
 
     ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy, size * 0.44, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 10;
+    ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.arc(cx, cy, size * 0.41, 0, Math.PI * 2);
     ctx.stroke();
@@ -143,11 +143,11 @@ function initHero3D() {
   const medallion = new THREE.Group();
   root.add(medallion);
 
-  const rimGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.18, 64);
+  const rimGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.18, 48);
   rimGeo.rotateX(Math.PI / 2);
   medallion.add(new THREE.Mesh(rimGeo, goldMat));
 
-  const outerTorus = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.055, 24, 72), goldMat);
+  const outerTorus = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.055, 16, 56), goldMat);
   outerTorus.position.z = 0.09;
   medallion.add(outerTorus);
 
@@ -162,7 +162,7 @@ function initHero3D() {
     roughness: 0.22
   });
 
-  const faceGeo = new THREE.CircleGeometry(1.34, 64);
+  const faceGeo = new THREE.CircleGeometry(1.34, 48);
   const frontFace = new THREE.Mesh(faceGeo, faceMat);
   frontFace.position.z = 0.096;
   medallion.add(frontFace);
@@ -172,11 +172,11 @@ function initHero3D() {
   backFace.rotation.y = Math.PI;
   medallion.add(backFace);
 
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.86, 0.022, 16, 96), goldMat);
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.86, 0.022, 12, 64), goldMat);
   ring1.rotation.set(0.55, 0.3, 0);
   root.add(ring1);
 
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.016, 16, 96), sapphireMat);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.016, 12, 64), sapphireMat);
   ring2.rotation.set(-0.65, -0.4, 0.2);
   root.add(ring2);
 
@@ -185,11 +185,11 @@ function initHero3D() {
     transparent: true,
     opacity: 0
   });
-  const pulseRing = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.032, 16, 80), pulseMat);
+  const pulseRing = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.032, 12, 64), pulseMat);
   pulseRing.visible = false;
   root.add(pulseRing);
 
-  const pCount = 110;
+  const pCount = 80;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
     const a = Math.random() * Math.PI * 2;
@@ -222,6 +222,11 @@ function initHero3D() {
   let lastPX = 0;
   let lastPY = 0;
   let isVisible = true;
+  let trackTop = 0;
+  let totalScrollable = 1;
+  let rafHandle = 0;
+  let lastTime = 0;
+  let lastDomP = -1;
   const startClock = performance.now();
 
   function computeScroll() {
@@ -229,9 +234,8 @@ function initHero3D() {
       scrollTarget = 0;
       return;
     }
-    const rect = track.getBoundingClientRect();
-    const totalScrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-    const passed = Math.min(totalScrollable, Math.max(0, -rect.top));
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const passed = Math.min(totalScrollable, Math.max(0, scrollY - trackTop));
     scrollTarget = passed / totalScrollable;
   }
 
@@ -239,14 +243,21 @@ function initHero3D() {
     const stage = canvas.parentElement;
     const w = Math.max(300, stage ? stage.clientWidth : window.innerWidth);
     const h = Math.max(300, stage ? stage.clientHeight : window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    trackTop = track.getBoundingClientRect().top + scrollY;
+    totalScrollable = Math.max(1, track.offsetHeight - window.innerHeight);
   }
 
   window.addEventListener('scroll', computeScroll, { passive: true });
   window.addEventListener('resize', () => {
+    resize();
+    computeScroll();
+  }, { passive: true });
+  window.addEventListener('load', () => {
     resize();
     computeScroll();
   }, { passive: true });
@@ -288,23 +299,60 @@ function initHero3D() {
   window.addEventListener('pointerup', () => endCanvasDrag(false), { passive: true });
   window.addEventListener('pointercancel', () => endCanvasDrag(true), { passive: true });
 
+  function stopLoop() {
+    if (rafHandle) {
+      cancelAnimationFrame(rafHandle);
+      rafHandle = 0;
+    }
+    lastTime = 0;
+  }
+
+  function startLoop() {
+    if (!rafHandle && isVisible && !document.hidden) {
+      lastTime = 0;
+      computeScroll();
+      rafHandle = requestAnimationFrame(frame);
+    }
+  }
+
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entries) => {
       isVisible = !!(entries[0] && entries[0].isIntersecting);
+      if (isVisible) startLoop();
+      else stopLoop();
     }, { threshold: 0.01 });
     obs.observe(track);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
 
   resize();
   computeScroll();
 
   function frame(now) {
-    requestAnimationFrame(frame);
-    if (!isVisible || document.hidden) return;
+    if (!isVisible || document.hidden) {
+      rafHandle = 0;
+      lastTime = 0;
+      return;
+    }
+    rafHandle = requestAnimationFrame(frame);
 
-    scrollLerp += (scrollTarget - scrollLerp) * 0.09;
-    pointerX += (targetPX - pointerX) * 0.06;
-    pointerY += (targetPY - pointerY) * 0.06;
+    const dt = lastTime ? Math.min(0.05, Math.max(0.004, (now - lastTime) * 0.001)) : 0.016;
+    lastTime = now;
+    const scrollAlpha = 1 - Math.exp(-14 * dt);
+    const pointerAlpha = 1 - Math.exp(-10 * dt);
+    const spinDecay = Math.pow(0.94, dt * 60);
+    const tiltDecay = Math.pow(0.92, dt * 60);
+    const spinXDecay = Math.pow(0.90, dt * 60);
+    const pulseDecay = Math.pow(0.93, dt * 60);
+
+    scrollLerp += (scrollTarget - scrollLerp) * scrollAlpha;
+    if (Math.abs(scrollTarget - scrollLerp) < 0.0005) scrollLerp = scrollTarget;
+    pointerX += (targetPX - pointerX) * pointerAlpha;
+    pointerY += (targetPY - pointerY) * pointerAlpha;
 
     const p = prefersReduced ? 0 : scrollLerp;
     const t = prefersReduced ? 0 : (now - startClock) * 0.001;
@@ -320,9 +368,9 @@ function initHero3D() {
 
     if (!isDragging) {
       userRotY += spinVelY;
-      spinVelY *= 0.94;
-      userRotX = Math.max(-0.55, Math.min(0.55, (userRotX + spinVelX) * 0.92));
-      spinVelX *= 0.90;
+      spinVelY *= spinDecay;
+      userRotX = Math.max(-0.55, Math.min(0.55, (userRotX + spinVelX) * tiltDecay));
+      spinVelX *= spinXDecay;
     }
 
     medallion.rotation.y = p * Math.PI * 2 + userRotY + pxClamped(pointerX) * 0.26 + Math.sin(t * 0.6) * 0.07;
@@ -335,7 +383,7 @@ function initHero3D() {
 
     if (pulseT > 0.01) {
       pulseRing.visible = true;
-      pulseT *= 0.93;
+      pulseT *= pulseDecay;
       pulseRing.scale.setScalar(1 + (1 - pulseT) * 1.15);
       pulseMat.opacity = pulseT * 0.85;
     } else {
@@ -346,21 +394,25 @@ function initHero3D() {
     particles.rotation.y = t * 0.06 + p * 0.8 + pulseT * 0.45;
     camera.position.z = (isMobile ? 7.0 : 6.1) - Math.sin(p * Math.PI) * 0.55;
 
-    if (!prefersReduced && heroTop && heroBottom) {
-      const fade = Math.max(0, 1 - p * 3.2);
-      heroTop.style.opacity = fade.toFixed(3);
-      heroTop.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
-      heroBottom.style.opacity = fade.toFixed(3);
-      heroBottom.style.transform = `translateY(${(p * 42).toFixed(1)}px)`;
-      heroBottom.style.pointerEvents = fade > 0.25 ? 'auto' : 'none';
-    }
+    if (Math.abs(p - lastDomP) > 0.0005) {
+      lastDomP = p;
+      if (!prefersReduced && heroTop && heroBottom) {
+        const fade = Math.max(0, 1 - p * 3.2);
+        heroTop.style.opacity = fade.toFixed(3);
+        heroTop.style.transform = `translate3d(0, ${(-p * 60).toFixed(1)}px, 0)`;
+        heroTop.style.pointerEvents = fade > 0.25 ? '' : 'none';
+        heroBottom.style.opacity = fade.toFixed(3);
+        heroBottom.style.transform = `translate3d(0, ${(p * 42).toFixed(1)}px, 0)`;
+        heroBottom.style.pointerEvents = fade > 0.25 ? 'auto' : 'none';
+      }
 
-    callouts.forEach((el) => {
-      const threshold = parseFloat(el.dataset.at || '0.3');
-      const local = prefersReduced ? 0 : Math.max(0, Math.min(1, (p - threshold) / 0.14));
-      el.style.opacity = local.toFixed(3);
-      el.style.transform = `translateY(${((1 - local) * 18).toFixed(1)}px) scale(${(0.96 + local * 0.04).toFixed(3)})`;
-    });
+      callouts.forEach((el) => {
+        const threshold = parseFloat(el.dataset.at || '0.3');
+        const local = prefersReduced ? 0 : Math.max(0, Math.min(1, (p - threshold) / 0.14));
+        el.style.opacity = local.toFixed(3);
+        el.style.transform = `translate3d(0, ${((1 - local) * 18).toFixed(1)}px, 0) scale(${(0.96 + local * 0.04).toFixed(3)})`;
+      });
+    }
 
     renderer.render(scene, camera);
   }
@@ -369,7 +421,7 @@ function initHero3D() {
     return Math.max(-1, Math.min(1, v));
   }
 
-  requestAnimationFrame(frame);
+  startLoop();
 }
 
 if (document.readyState === 'loading') {
