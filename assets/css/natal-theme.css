@@ -1,24 +1,139 @@
 /* ==========================================================================
-   Methodist-11 Royal Winter Christmas Theme ("Tema Natal 2026")
+   Methodist-11 Royal Christmas Theme ("Tema Natal 2026 — Merah, Salju & Emas")
    Scoped cleanly to html[data-season="natal"] — Light & Dark mode ready
-   Zero backdrop-filter, 100% GPU-compositor transitions, mobile-first
+   Cohesive Studio Christmas Artwork + Crisp 6-Pointed Crystalline Snowflakes
+   Zero backdrop-filter, 100% GPU compositor only, mobile-first
    ========================================================================== */
 
-/* 1. Winter Midnight + Pine Emerald + Bethlehem Gold Hero Backdrop */
+/* 1. Vibrant Festive Christmas Hero Backdrop with Full-Bleed Studio Scene */
 html[data-season="natal"] .hero.hero-3d-track {
-  background:
-    radial-gradient(circle at 50% 34%, rgba(251, 191, 36, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 18% 72%, rgba(15, 81, 50, 0.34) 0%, transparent 48%),
-    radial-gradient(circle at 84% 70%, rgba(185, 28, 28, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 50% 42%, #132c5c 0%, #071426 68%, #040a14 100%);
+  background: linear-gradient(180deg, #b91c1c 0%, #991b1b 60%, #7f1d1d 100%);
+}
+
+html[data-season="natal"][data-theme="dark"] .hero.hero-3d-track {
+  background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 65%, #450a0a 100%);
+}
+
+.natal-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.natal-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Soft Center-Only Readability Scrim (keeps Santa, trees, snowman, reindeer & white snow vivid!) */
+.natal-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 56% 50% at 50% 34%, rgba(92, 10, 18, 0.38) 0%, rgba(92, 10, 18, 0.14) 58%, transparent 100%);
+  pointer-events: none;
+}
+
+.natal-hero-mobile-strip {
+  display: none;
 }
 
 html[data-season="natal"] .hero-3d-overlay {
-  padding-top: 36px;
+  padding-top: 24px;
 }
 
-/* 2. Grand Evergreen Pine Garland + Alternating Glowing Christmas Lights */
+/* High-Contrast Hero CTAs & Cue Over Bright Snow-White Hills */
+html[data-season="natal"] .hero-3d-bottom .btn-hero-secondary {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(254, 240, 138, 0.78);
+  box-shadow: 0 6px 18px rgba(127, 29, 29, 0.34);
+}
+
+html[data-season="natal"] .hero-3d-bottom .btn-hero-secondary:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  color: #ffffff;
+}
+
+html[data-season="natal"] .hero-3d-cue {
+  background: rgba(127, 29, 29, 0.9);
+  color: #fef08a;
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* Crisp Snow-White Wave Transitioning Smoothly Below Hero */
+html[data-season="natal"] .hero.hero-3d-track::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 26px;
+  z-index: 5;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 420px 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='26' viewBox='0 0 420 26'%3E%3Cpath d='M0 16 Q70 2 140 14 T280 12 T420 16 L420 26 L0 26 Z' fill='%23f1f5f9'/%3E%3Cpath d='M0 20 Q105 8 210 19 T420 20 L420 26 L0 26 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+html[data-season="natal"][data-theme="dark"] .hero.hero-3d-track::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='26' viewBox='0 0 420 26'%3E%3Cpath d='M0 16 Q70 2 140 14 T280 12 T420 16 L420 26 L0 26 Z' fill='%23070c18'/%3E%3Cpath d='M0 16 Q70 2 140 14 T280 12 T420 16' fill='none' stroke='%23ffffff' stroke-width='3' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+/* 2. Subpage Hero: Vibrant Christmas Red + Snow-White Bottom Drift */
+html[data-season="natal"] .page-hero {
+  position: relative;
+  padding-top: 84px;
+  padding-bottom: 82px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.24), transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(22, 101, 52, 0.22), transparent 44%),
+    linear-gradient(135deg, #b91c1c 0%, #dc2626 48%, #991b1b 100%);
+  overflow: hidden;
+}
+
+html[data-season="natal"][data-theme="dark"] .page-hero {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.18), transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(185, 28, 28, 0.42), transparent 48%),
+    linear-gradient(135deg, #88131d 0%, #991b1b 52%, #1e1b4b 100%);
+}
+
+html[data-season="natal"] .page-hero .eyebrow {
+  color: #fde68a !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+html[data-season="natal"] .page-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 26px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 360px 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26' viewBox='0 0 360 26'%3E%3Cpath d='M0 16 Q60 2 120 14 T240 12 T360 16 L360 26 L0 26 Z' fill='%23f8fafc'/%3E%3Cpath d='M0 20 Q90 8 180 18 T360 20 L360 26 L0 26 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+html[data-season="natal"][data-theme="dark"] .page-hero::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26' viewBox='0 0 360 26'%3E%3Cpath d='M0 16 Q60 2 120 14 T240 12 T360 16 L360 26 L0 26 Z' fill='%23070c18'/%3E%3Cpath d='M0 16 Q60 2 120 14 T240 12 T360 16' fill='none' stroke='%23ffffff' stroke-width='2.5' opacity='0.65'/%3E%3C/svg%3E");
+}
+
+/* 3. Evergreen Pine + Snow-Frosted Red & Gold Garland (Auto-Tucks Cleanly on Scroll!) */
 html[data-season="natal"] header {
+  border-bottom-color: rgba(220, 38, 38, 0.35);
+}
+
+html[data-season="natal"][data-theme="dark"] header {
   border-bottom-color: rgba(251, 191, 36, 0.45);
 }
 
@@ -29,139 +144,570 @@ html[data-season="natal"] header::after {
   left: 0;
   right: 0;
   top: 100%;
-  height: 30px;
+  height: 26px;
   pointer-events: none;
-  z-index: 98;
+  z-index: 96;
   background-repeat: repeat-x;
-  background-size: 180px 30px;
+  background-size: 180px 26px;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  will-change: transform, opacity;
 }
 
-/* Layer A: Lush Scalloped Evergreen Pine Boughs, Gold Bead Chain & Warm Gold/Ruby Bulbs */
+html[data-season="natal"].is-scrolled header::before,
+html[data-season="natal"].is-scrolled header::after {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0 !important;
+  visibility: hidden;
+  animation: none !important;
+}
+
 html[data-season="natal"] header::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='30' viewBox='0 0 180 30'%3E%3Cpath d='M0 2 Q45 20 90 2 Q135 20 180 2 L180 0 L0 0 Z' fill='%23064e3b'/%3E%3Cpath d='M0 2 Q45 17 90 2 Q135 17 180 2' fill='none' stroke='%2315803d' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M0 1 Q45 15 90 1 Q135 15 180 1' fill='none' stroke='%2316a34a' stroke-width='2.2' stroke-dasharray='4 5'/%3E%3Cpath d='M0 3 Q45 19 90 3 Q135 19 180 3' fill='none' stroke='%23fbbf24' stroke-width='1.5' stroke-dasharray='2 5' opacity='0.92'/%3E%3Ccircle cx='90' cy='5' r='3.6' fill='%23dc2626'/%3E%3Ccircle cx='86.5' cy='4' r='2' fill='%23b91c1c'/%3E%3Ccircle cx='93.5' cy='4' r='2' fill='%23b91c1c'/%3E%3Ccircle cx='24' cy='12' r='8' fill='%23fbbf24' opacity='0.28'/%3E%3Ccircle cx='24' cy='12' r='3.4' fill='%23fde68a'/%3E%3Ccircle cx='66' cy='12' r='8' fill='%23ef4444' opacity='0.28'/%3E%3Ccircle cx='66' cy='12' r='3.4' fill='%23fca5a5'/%3E%3Ccircle cx='114' cy='12' r='8' fill='%2322c55e' opacity='0.26'/%3E%3Ccircle cx='114' cy='12' r='3.4' fill='%2386efac'/%3E%3Ccircle cx='156' cy='12' r='8' fill='%23fbbf24' opacity='0.28'/%3E%3Ccircle cx='156' cy='12' r='3.4' fill='%23fde68a'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='26' viewBox='0 0 180 26'%3E%3Cpath d='M0 2 Q45 18 90 2 Q135 18 180 2 L180 0 L0 0 Z' fill='%23064e3b'/%3E%3Cpath d='M0 2 Q45 15 90 2 Q135 15 180 2' fill='none' stroke='%2315803d' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M0 1 Q45 10 90 1 Q135 10 180 1' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-dasharray='7 8' opacity='0.9'/%3E%3Cpath d='M0 3 Q45 17 90 3 Q135 17 180 3' fill='none' stroke='%23fbbf24' stroke-width='1.5' stroke-dasharray='2 5' opacity='0.94'/%3E%3Ccircle cx='90' cy='5' r='4' fill='%23dc2626'/%3E%3Ccircle cx='24' cy='10' r='3.5' fill='%23ef4444'/%3E%3Ccircle cx='66' cy='10' r='3.3' fill='%23fde68a'/%3E%3Ccircle cx='114' cy='10' r='3.5' fill='%23ef4444'/%3E%3Ccircle cx='156' cy='10' r='3.2' fill='%23ffffff'/%3E%3C/svg%3E");
 }
 
-/* Layer B: Alternating Glowing Jewel Bulbs & Star Sparkles (GPU Opacity Twinkle) */
 html[data-season="natal"] header::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='30' viewBox='0 0 180 30'%3E%3Ccircle cx='45' cy='15' r='9' fill='%23ffffff' opacity='0.34'/%3E%3Ccircle cx='45' cy='15' r='3.6' fill='%23ffffff'/%3E%3Cpath d='M45 7 L46.2 13.8 L53 15 L46.2 16.2 L45 23 L43.8 16.2 L37 15 L43.8 13.8 Z' fill='%23fef3c7' opacity='0.9'/%3E%3Ccircle cx='90' cy='14' r='8.5' fill='%23fbbf24' opacity='0.35'/%3E%3Ccircle cx='90' cy='14' r='3.4' fill='%23fef08a'/%3E%3Ccircle cx='135' cy='15' r='9' fill='%23dc2626' opacity='0.36'/%3E%3Ccircle cx='135' cy='15' r='3.6' fill='%23fecaca'/%3E%3Cpath d='M135 8 L136 14 L142 15 L136 16 L135 22 L134 16 L128 15 L134 14 Z' fill='%23ffffff' opacity='0.82'/%3E%3Ccircle cx='6' cy='6' r='6' fill='%2322c55e' opacity='0.30'/%3E%3Ccircle cx='6' cy='6' r='2.6' fill='%23bbf7d0'/%3E%3Ccircle cx='174' cy='6' r='6' fill='%23ef4444' opacity='0.30'/%3E%3Ccircle cx='174' cy='6' r='2.6' fill='%23fecaca'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='26' viewBox='0 0 180 26'%3E%3Ccircle cx='45' cy='13' r='7.5' fill='%23ffffff' opacity='0.38'/%3E%3Ccircle cx='45' cy='13' r='3' fill='%23ffffff'/%3E%3Ccircle cx='90' cy='12' r='7.5' fill='%23fbbf24' opacity='0.36'/%3E%3Ccircle cx='90' cy='12' r='3' fill='%23fef08a'/%3E%3Ccircle cx='135' cy='13' r='7.5' fill='%23dc2626' opacity='0.42'/%3E%3Ccircle cx='135' cy='13' r='3.2' fill='%23fecaca'/%3E%3C/svg%3E");
   animation: natalTwinkle 2.4s ease-in-out infinite;
-  will-change: opacity;
 }
 
 @keyframes natalTwinkle {
-  0%, 100% { opacity: 0.32; }
+  0%, 100% { opacity: 0.34; }
   50% { opacity: 1; }
 }
 
-/* 3. Hero Christmas Greeting Pill */
+/* 4. Hero Greeting Pill & Red-Gold-Snow Section Accents */
 html[data-season="natal"] .natal-hero-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin: 0 auto 8px;
+  margin: 0 auto 6px;
   padding: 4px 14px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(185, 28, 28, 0.90) 0%, rgba(15, 81, 50, 0.90) 100%);
-  border: 1px solid rgba(251, 191, 36, 0.68);
-  color: #fef3c7;
-  font-size: 0.72rem;
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.94) 0%, rgba(220, 38, 38, 0.96) 50%, rgba(153, 27, 27, 0.94) 100%);
+  border: 1px solid rgba(254, 240, 138, 0.85);
+  color: #ffffff;
+  font-size: 0.68rem;
   font-weight: 800;
+  line-height: 1.3;
   letter-spacing: 0.03em;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  max-width: 96%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
   pointer-events: auto;
 }
 
-/* 4. Festive Accents on Progress Bar, Hero Callouts, Ticker & Footer */
 html[data-season="natal"] .fx-progress {
-  background: linear-gradient(90deg, #dc2626, #fbbf24, #16a34a);
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+  background: linear-gradient(90deg, #dc2626, #fbbf24, #ffffff, #16a34a);
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.45);
+}
+
+html[data-season="natal"] section h2::after {
+  background: linear-gradient(90deg, #dc2626 0%, #f59e0b 65%, #fbbf24 100%);
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.32);
+}
+
+html[data-season="natal"] .hero-3d-top .pengumuman {
+  background: rgba(127, 29, 29, 0.88);
+  border-color: rgba(254, 240, 138, 0.65);
 }
 
 html[data-season="natal"] .hero-3d-callout {
-  border-color: rgba(251, 191, 36, 0.52);
-  background:
-    radial-gradient(circle at top right, rgba(185, 28, 28, 0.22), transparent 55%),
-    rgba(7, 20, 38, 0.92);
+  border-color: rgba(254, 240, 138, 0.72);
+  background: rgba(105, 14, 22, 0.93);
 }
 
 html[data-season="natal"] .hero-3d-callout .c-num {
   color: #fde68a;
 }
 
+/* Snow-White Frosted Top Trim on Featured Cards (PPDB Promo & Stat Strip) */
+html[data-season="natal"] .ppdb-promo-banner {
+  position: relative;
+  border-color: #dc2626;
+  background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 45%, #fffbeb 100%);
+  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.14);
+  overflow: hidden;
+  padding-top: 24px;
+}
+
+html[data-season="natal"] .ppdb-promo-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 120px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 0 L120 0 L120 5 Q105 11 90 6 T60 8 T30 5 T0 7 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+html[data-season="natal"] .ppdb-promo-badge {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+  color: #ffffff;
+  border: 1px solid rgba(254, 240, 138, 0.55);
+}
+
+html[data-season="natal"][data-theme="dark"] .ppdb-promo-banner {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.34) 0%, rgba(127, 29, 29, 0.24) 55%, rgba(15, 23, 42, 0.92) 100%);
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+html[data-season="natal"] .stat-strip {
+  position: relative;
+  border-top: 3px solid #dc2626;
+}
+
+html[data-season="natal"] .stat-strip::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  right: 16px;
+  height: 8px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 96px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='8' viewBox='0 0 96 8'%3E%3Cpath d='M0 0 L96 0 L96 3 Q82 8 68 4 T36 6 T0 4 Z' fill='%23ffffff' opacity='0.94'/%3E%3C/svg%3E");
+}
+
+/* 5. Joyful Framed Christmas Showcase Banner (natal-snowbank-banner.webp) */
+.natal-showcase-sec {
+  padding: 36px 0 48px;
+  background: var(--latar);
+}
+
+.natal-showcase-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 22px 46px -14px rgba(153, 27, 27, 0.28), 0 0 0 1px rgba(220, 38, 38, 0.24);
+  background: #991b1b;
+}
+
+.natal-showcase-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.5;
+  min-height: 240px;
+  max-height: 440px;
+  overflow: hidden;
+}
+
+.natal-showcase-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 64%;
+}
+
+.natal-showcase-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(105, 12, 20, 0.72) 0%, rgba(105, 12, 20, 0.24) 40%, rgba(0, 0, 0, 0) 68%);
+}
+
+.natal-showcase-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #991b1b;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.natal-showcase-overlay h3 {
+  font-size: clamp(1.15rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  color: #ffffff !important;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.natal-showcase-overlay p {
+  font-size: clamp(0.76rem, 1.3vw, 0.9rem);
+  color: #fffbeb;
+  max-width: 580px;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.natal-showcase-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background: linear-gradient(90deg, #ffffff 0%, #fff5f5 50%, #ffffff 100%);
+  border-top: 1px solid rgba(220, 38, 38, 0.14);
+}
+
+[data-theme="dark"] .natal-showcase-bar {
+  background: linear-gradient(90deg, #1b0c16 0%, #2a0d18 50%, #1b0c16 100%);
+  border-top-color: rgba(254, 240, 138, 0.2);
+}
+
+.natal-showcase-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #991b1b;
+}
+
+[data-theme="dark"] .natal-showcase-caption {
+  color: #fde68a;
+}
+
+.natal-ornament-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.natal-ornament-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #dc2626;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.24);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.natal-ornament-btn--snow {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #991b1b;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="dark"] .natal-ornament-btn--snow {
+  background: rgba(255, 255, 255, 0.96);
+  color: #991b1b;
+}
+
+.natal-ornament-btn:hover {
+  filter: brightness(1.06);
+  transform: translate3d(0, -2px, 0) scale(1.03);
+}
+
+.natal-ornament-btn.is-popping {
+  animation: ornamentPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ornamentPop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.12) rotate(-3deg); }
+  70% { transform: scale(0.96) rotate(2deg); }
+  100% { transform: scale(1); }
+}
+
+/* 6. Festive Christmas Red Bottom Ticker */
 html[data-season="natal"] .bottom-ticker {
   border-top: 1.5px solid #fbbf24;
-  background: linear-gradient(90deg, rgba(7, 20, 38, 0.99) 0%, rgba(15, 45, 36, 0.99) 50%, rgba(7, 20, 38, 0.99) 100%);
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #991b1b 100%);
 }
 
 html[data-season="natal"] .ticker-track::before {
-  background: linear-gradient(90deg, rgba(7, 20, 38, 0.99), transparent);
+  background: linear-gradient(90deg, #991b1b, transparent);
 }
 
 html[data-season="natal"] .ticker-track::after {
-  background: linear-gradient(270deg, rgba(7, 20, 38, 0.99), transparent);
+  background: linear-gradient(270deg, #991b1b, transparent);
 }
 
 html[data-season="natal"] .ticker-close {
-  background: rgba(7, 20, 38, 0.99);
+  background: #991b1b;
+  color: #fef3c7;
 }
 
 html[data-season="natal"] .ticker-badge {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-  color: #fef3c7;
-  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+  color: #991b1b;
+  border: 1px solid #fbbf24;
 }
 
 html[data-season="natal"] .ticker-badge-dot {
-  background-color: #fde68a;
+  background-color: #dc2626;
+}
+
+/* 7. Festive Footer with Crisp Snow-White Wave Cap */
+html[data-season="natal"] footer {
+  position: relative;
+  background: linear-gradient(180deg, #88131d 0%, #5c0c16 55%, #2b0710 100%);
+  border-top: none;
+  padding-top: 46px;
+  overflow: hidden;
+}
+
+html[data-season="natal"] footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 360px 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26' viewBox='0 0 360 26'%3E%3Cpath d='M0 0 L360 0 L360 11 Q285 24 210 13 T75 16 T0 11 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+html[data-season="natal"][data-theme="dark"] footer::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26' viewBox='0 0 360 26'%3E%3Cpath d='M0 0 L360 0 L360 11 Q285 24 210 13 T75 16 T0 11 Z' fill='%23f1f5f9' opacity='0.92'/%3E%3C/svg%3E");
 }
 
 html[data-season="natal"] .natal-footer-note {
-  margin-top: 6px;
-  font-size: 0.76rem;
+  margin-top: 8px;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #fde68a;
   letter-spacing: 0.02em;
 }
 
-/* 5. Ambient Body Snow Canvas (Below Sticky Header & Ticker) */
-html[data-season="natal"] #natal-snow-canvas {
+/* 8. Pretty 6-Pointed Crystalline CSS Snowflakes (ZERO JS Loop, 100% Compositor) */
+html[data-season="natal"] .natal-snow-layer {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 95;
+  z-index: 90;
+  overflow: hidden;
+  contain: strict;
 }
 
-/* 6. Mobile-First Responsive Sizing (360px - 430px) */
+.natal-flake {
+  position: absolute;
+  top: -28px;
+  left: var(--x, 50%);
+  width: var(--s, 18px);
+  height: var(--s, 18px);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.78'/%3E%3Cstop offset='45%25' stop-color='%23e0f2fe' stop-opacity='0.24'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cg stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M32 6 V58 M10 19 L54 45 M54 19 L10 45'/%3E%3Cpath d='M26 12 L32 18 L38 12 M26 52 L32 46 L38 52'/%3E%3Cpath d='M13 27 L20 25 L18 18 M51 37 L44 39 L46 46'/%3E%3Cpath d='M46 18 L44 25 L51 27 M18 46 L20 39 L13 37'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: natalCrystalFall var(--dur, 12s) linear var(--d, 0s) infinite;
+}
+
+.natal-flake.is-gold {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3' stop-opacity='0.82'/%3E%3Cstop offset='50%25' stop-color='%23fbbf24' stop-opacity='0.24'/%3E%3Cstop offset='100%25' stop-color='%23fbbf24' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cg stroke='%23fde68a' stroke-width='2.3' stroke-linecap='round' fill='none'%3E%3Cpath d='M32 8 V56 M11 20 L53 44 M53 20 L11 44'/%3E%3Cpath d='M27 14 L32 19 L37 14 M27 50 L32 45 L37 50'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-season="natal"]:not([data-theme="dark"]) .natal-flake:not(.is-gold) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.88'/%3E%3Cstop offset='52%25' stop-color='%23bae6fd' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cg stroke='%2338bdf8' stroke-width='3.2' stroke-linecap='round' fill='none' opacity='0.52'%3E%3Cpath d='M32 6 V58 M10 19 L54 45 M54 19 L10 45'/%3E%3Cpath d='M26 12 L32 18 L38 12 M26 52 L32 46 L38 52'/%3E%3Cpath d='M13 27 L20 25 L18 18 M51 37 L44 39 L46 46'/%3E%3Cpath d='M46 18 L44 25 L51 27 M18 46 L20 39 L13 37'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M32 6 V58 M10 19 L54 45 M54 19 L10 45'/%3E%3Cpath d='M26 12 L32 18 L38 12 M26 52 L32 46 L38 52'/%3E%3Cpath d='M13 27 L20 25 L18 18 M51 37 L44 39 L46 46'/%3E%3Cpath d='M46 18 L44 25 L51 27 M18 46 L20 39 L13 37'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes natalCrystalFall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--op, 0.85);
+  }
+  50% {
+    transform: translate3d(var(--sway, 20px), 52vh, 0) rotate(135deg);
+  }
+  92% {
+    opacity: var(--op, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 20px) * -0.55), 104vh, 0) rotate(270deg);
+    opacity: 0;
+  }
+}
+
+.natal-spark {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 115;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z' fill='%23fde047'/%3E%3C/svg%3E");
+  will-change: transform, opacity;
+  animation: natalSparkOut 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes natalSparkOut {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 24px), var(--ty, -34px), 0) scale(0.25) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+/* 9. Mobile-First Responsive Sizing (360px - 430px) */
 @media (max-width: 767px) {
   html[data-season="natal"] .hero-3d-overlay {
-    padding-top: 26px;
+    padding-top: 18px;
+    padding-bottom: 66px;
+  }
+  html[data-season="natal"] .page-hero {
+    padding-top: 72px;
+    padding-bottom: 64px;
   }
   html[data-season="natal"] header::before,
   html[data-season="natal"] header::after {
-    height: 22px;
-    background-size: 132px 22px;
+    height: 20px;
+    background-size: 132px 20px;
   }
   html[data-season="natal"] .natal-hero-pill {
-    font-size: 0.57rem;
-    padding: 3px 10px;
+    font-size: clamp(0.56rem, 2.7vw, 0.65rem);
+    padding: 4px 11px;
     margin-bottom: 5px;
-    max-width: 96%;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+    text-align: center;
   }
   html[data-season="natal"] .hero-3d-top .pengumuman {
     margin-bottom: 5px !important;
   }
+  .natal-showcase-art {
+    aspect-ratio: 16 / 10.5;
+    min-height: 210px;
+  }
+  .natal-showcase-bar {
+    flex-direction: column;
+    text-align: center;
+    padding: 12px 14px;
+  }
 }
 
-/* 7. Reduced Motion Respect */
+/* Narrow Phone Portrait Only (<= 560px): Show uncropped Snowman/Reindeer/Santa bottom strip */
+@media (max-width: 560px) {
+  html[data-season="natal"] .hero-3d-overlay {
+    padding-top: 14px;
+    padding-bottom: clamp(114px, 19vh, 146px);
+  }
+  .natal-hero-art img {
+    object-position: 64% 12%;
+  }
+  .natal-hero-mobile-strip {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 26px;
+    height: clamp(104px, 17vh, 144px);
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  }
+  .natal-hero-mobile-strip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+}
+
+/* Short Phone Screens (e.g. 360x667): Keep CTAs & scroll cue cleanly above ticker & snowbank */
+@media (max-width: 560px) and (max-height: 740px) {
+  html[data-season="natal"] .hero-3d-overlay {
+    padding-top: 10px;
+    padding-bottom: 104px;
+  }
+  html[data-season="natal"] .natal-hero-pill {
+    padding: 3px 10px;
+    margin-bottom: 4px;
+  }
+  html[data-season="natal"] .hero-3d-top .pengumuman {
+    padding: 3px 10px !important;
+    margin-bottom: 4px !important;
+    font-size: 0.6rem !important;
+  }
+  html[data-season="natal"] .hero-3d-top .hero-sekolah {
+    font-size: 1.32rem;
+    margin-bottom: 4px;
+  }
+  html[data-season="natal"] .hero-3d-top .tagline {
+    font-size: 0.64rem;
+    line-height: 1.36;
+  }
+  html[data-season="natal"] .hero-3d-crest-slot {
+    min-height: 98px;
+  }
+  html[data-season="natal"] .hero-3d-bottom {
+    gap: 4px;
+  }
+  html[data-season="natal"] .hero-3d-bottom .hero-actions {
+    gap: 6px;
+  }
+  html[data-season="natal"] .hero-3d-bottom .hero-actions .btn {
+    padding: 9px 12px !important;
+    font-size: 11.5px !important;
+  }
+  .natal-hero-mobile-strip {
+    height: 92px;
+    bottom: 26px;
+  }
+}
+
+/* 10. Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
+  html[data-season="natal"] header::before,
   html[data-season="natal"] header::after {
     animation: none !important;
+    transition: none !important;
   }
-  html[data-season="natal"] #natal-snow-canvas {
+  .natal-ornament-btn,
+  .natal-ornament-btn.is-popping {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-season="natal"] .natal-snow-layer,
+  html[data-season="natal"] .natal-spark {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 560px) {
+  html[data-season="natal"] .hero-3d-overlay {
+    padding-bottom: 164px;
+  }
+  .natal-hero-mobile-strip {
+    height: 132px;
+    bottom: 24px;
   }
 }

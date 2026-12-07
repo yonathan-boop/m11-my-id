@@ -63,13 +63,14 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=89">
-<link rel="stylesheet" href="assets/css/hero-3d.css?v=6">
-<link rel="stylesheet" href="assets/css/sections-fx.css?v=6">
-<link rel="stylesheet" href="assets/css/natal-theme.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=92">
+<link rel="stylesheet" href="assets/css/hero-3d.css?v=9">
+<link rel="stylesheet" href="assets/css/sections-fx.css?v=8">
+<link rel="stylesheet" href="assets/css/natal-theme.css?v=9">
 <link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body class="has-ticker">
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
 <div class="fx-progress" id="fx-progress" aria-hidden="true"></div>
 
 <header>
@@ -93,24 +94,38 @@
       <a href="pages/pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
     </nav>
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap">🌙</button>
-      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu navigasi">☰</button>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu navigasi" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
 </header>
 
+<main id="main-content" tabindex="-1">
 <section class="hero hero-3d-track" id="beranda">
   <div class="hero-3d-stage">
+    <!-- Cohesive Studio Christmas Scene: Santa Sleigh, Christmas Trees, Snowman, Reindeer, Gifts & Snow-White Hills -->
+    <picture class="natal-hero-art" aria-hidden="true">
+      <source srcset="assets/images/natal/natal-hero-scene.webp" type="image/webp">
+      <img src="assets/images/natal/natal-hero-scene.jpg" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <!-- Mobile-only uncropped Festive Snowbank Strip (Snowman, Reindeer, Santa, Trees & Snow Hills) -->
+    <picture class="natal-hero-mobile-strip" aria-hidden="true">
+      <source srcset="assets/images/natal/natal-snowbank-banner.webp" type="image/webp">
+      <img src="assets/images/natal/natal-snowbank-banner.jpg" alt="" decoding="async">
+    </picture>
+
     <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
 
     <div class="hero-3d-overlay">
       <div class="hero-3d-top" id="hero-3d-top">
         <div class="natal-hero-pill" role="note" aria-label="Ucapan Selamat Natal 2026 dan Tahun Baru 2027">🎄 Selamat Menyambut Natal 2026 &amp; Tahun Baru 2027 ✨</div>
         <a class="pengumuman" href="#pendaftaran" style="color: #fff; text-decoration: none; cursor: pointer;">🎉 <b>PPDB 2027/2028 DIBUKA:</b> <span class="diskon">GRATIS Biaya Pendaftaran</span> Selama Bulan Januari 2027 · Kuota Terbatas ↗</a>
-        <h3 class="hero-yayasan">Yayasan Pendidikan Kristen Methodist Titus</h3>
+        <p class="hero-yayasan">Yayasan Pendidikan Kristen Methodist Titus</p>
         <h1 class="hero-sekolah">TK-SD-SMP Swasta Methodist-11</h1>
         <div class="tagline">Menciptakan Generasi Penerus Berdisiplin Tinggi, Bertanggung Jawab, Pintar, Berbakti pada Orang Tua, Bangsa dan Negara serta Berakhlak Mulia.</div>
       </div>
+
+      <div class="hero-3d-crest-slot" id="hero-3d-crest-slot" aria-hidden="true"></div>
 
       <div class="hero-3d-bottom" id="hero-3d-bottom">
         <div class="hero-actions">
@@ -470,26 +485,28 @@
   <div class="container">
     <h2>Visi, Misi, Motto &amp; Tujuan</h2>
     <p class="sub">Fondasi pendidikan kami</p>
-    <div class="box">
-      <h3>Visi Sekolah Methodist-11</h3>
-      <p>Membentuk peserta didik yang beriman, cerdas, berkarakter, dan berwawasan global.</p>
-    </div>
-    <div class="box">
-      <h3>Misi Sekolah Methodist-11</h3>
-      <ol>
-        <li>Menerapkan program keagamaan yang mampu membentuk peserta didik yang beriman kepada Allah dan berakhlak mulia kepada sesama manusia.</li>
-        <li>Melaksanakan pembelajaran berbasis literasi dan numerasi untuk membentuk kecerdasan peserta didik.</li>
-        <li>Melaksanakan kegiatan kokurikuler untuk menguatkan 8 dimensi profil lulusan.</li>
-        <li>Mengintegrasikan teknologi informasi dan komunikasi dalam proses pembelajaran untuk membangun wawasan peserta didik.</li>
-      </ol>
-    </div>
-    <div class="box">
-      <h3>Motto Sekolah Methodist-11</h3>
-      <p>Takut akan Tuhan adalah permulaan pengetahuan.</p>
-    </div>
-    <div class="box">
-      <h3>Tujuan Sekolah Methodist-11</h3>
-      <p>Melahirkan lulusan yang memiliki mental yang kuat, pintar sesuai bakat, memiliki karakter Pancasilais, dan memiliki wawasan global di era digitalisasi.</p>
+    <div class="visi-grid">
+      <div class="box">
+        <h3>Visi Sekolah Methodist-11</h3>
+        <p>Membentuk peserta didik yang beriman, cerdas, berkarakter, dan berwawasan global.</p>
+      </div>
+      <div class="box">
+        <h3>Misi Sekolah Methodist-11</h3>
+        <ol>
+          <li>Menerapkan program keagamaan yang mampu membentuk peserta didik yang beriman kepada Allah dan berakhlak mulia kepada sesama manusia.</li>
+          <li>Melaksanakan pembelajaran berbasis literasi dan numerasi untuk membentuk kecerdasan peserta didik.</li>
+          <li>Melaksanakan kegiatan kokurikuler untuk menguatkan 8 dimensi profil lulusan.</li>
+          <li>Mengintegrasikan teknologi informasi dan komunikasi dalam proses pembelajaran untuk membangun wawasan peserta didik.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>Motto Sekolah Methodist-11</h3>
+        <p>Takut akan Tuhan adalah permulaan pengetahuan.</p>
+      </div>
+      <div class="box">
+        <h3>Tujuan Sekolah Methodist-11</h3>
+        <p>Melahirkan lulusan yang memiliki mental yang kuat, pintar sesuai bakat, memiliki karakter Pancasilais, dan memiliki wawasan global di era digitalisasi.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -556,7 +573,7 @@
     <p class="sub">Informasi terbaru dari sekolah</p>
     <div class="scroll-row" id="pengumuman-scroll">
       <a class="kartu" href="pages/pengumuman/kompetisi-kenal-tka.html">
-        <img src="assets/images/pengumuman/kompetisi-kenal-tka.jpg" alt="SD Methodist-11 Lolos Babak Penyisihan Provinsi KENAL TKA BP 2026" loading="lazy">
+        <img class="img-top" src="assets/images/pengumuman/kompetisi-kenal-tka.jpg" alt="SD Methodist-11 Lolos Babak Penyisihan Provinsi KENAL TKA BP 2026" loading="lazy">
         <div class="kartu-badan">
           <span class="event-status" style="background:#0284c7;color:#fff;border-color:#0369a1;">Babak Provinsi</span>
           <div class="tgl">28 November 2026</div>
@@ -667,7 +684,7 @@
     </div>
     <div class="scroll-row" id="kegiatan-scroll">
       <a class="kartu" href="pages/pengumuman/kompetisi-kenal-tka.html">
-        <img src="assets/images/pengumuman/kompetisi-kenal-tka.jpg" alt="Regu Provinsi KENAL TKA BP 2026 SD Methodist-11" loading="lazy">
+        <img class="img-top" src="assets/images/pengumuman/kompetisi-kenal-tka.jpg" alt="Regu Provinsi KENAL TKA BP 2026 SD Methodist-11" loading="lazy">
         <div class="kartu-badan">
           <span class="cat-badge prestasi">Prestasi Sekolah</span>
           <h3>Regu Provinsi KENAL TKA BP 2026</h3>
@@ -911,7 +928,7 @@
       <p>Pilih jenjang untuk menyiapkan pertanyaan melalui WhatsApp.</p>
       <label for="jenjang-beranda">Jenjang pendidikan</label>
       <select id="jenjang-beranda">
-        <option value="PG/TK">PG / TK — Playgroup &amp; Taman Kanak-kanak</option>
+        <option value="PG/TK">PG / TK — Playgroup &amp; TK</option>
         <option value="SD" selected>SD — Sekolah Dasar</option>
         <option value="SMP">SMP — Sekolah Menengah Pertama</option>
       </select>
@@ -976,16 +993,57 @@
     <h2>Lokasi Kami</h2>
     <p class="sub">Jl. Berlian Sari III No.151 A, Kedai Durian, Kec. Medan Johor, Kota Medan, Sumatera Utara</p>
     <div class="map-wrap">
-      <iframe src="https://www.google.com/maps?q=3.5271,98.6891&z=16&hl=id&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11"></iframe>
+      <div class="map-fallback-card" aria-label="Ringkasan Lokasi Sekolah">
+        <div class="map-fb-head">
+          <img src="assets/images/Picture1.png" alt="Logo Methodist-11">
+          <div>
+            <div class="map-fb-title">TK-SD-SMP Swasta Methodist-11</div>
+            <div class="map-fb-sub">Yayasan Pendidikan Kristen Methodist Titus</div>
+          </div>
+        </div>
+        <p class="map-fb-addr">Jl. Berlian Sari III No.151 A, Kedai Durian, Kec. Medan Johor, Kota Medan, Sumatera Utara 20145</p>
+        <div class="map-fb-meta">
+          <span class="map-fb-pill">📍 Medan Johor · Dekat Jl. Karya Wisata</span>
+          <span class="map-fb-pill">🕖 Senin–Sabtu · 07.30–12.15 WIB</span>
+          <span class="map-fb-pill">📞 (061) 7880439</span>
+        </div>
+        <a class="btn btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=3.5271,98.6891" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
+      </div>
+      <iframe id="campus-map-iframe" data-src="https://www.google.com/maps?q=3.5271,98.6891&z=16&hl=id&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Yayasan Pendidikan Kristen Methodist Titus TK-SD-SMP Swasta Methodist-11"></iframe>
     </div>
     <p class="map-alamat">📍 Buka rute ke sekolah → <a href="https://www.google.com/maps/dir/?api=1&destination=3.5271,98.6891" target="_blank" rel="noopener">Petunjuk Arah (Google Maps)</a></p>
   </div>
 </section>
+<section class="natal-showcase-sec" aria-label="Ucapan Natal 2026 dan Tahun Baru 2027">
+  <div class="container">
+    <div class="natal-showcase-card">
+      <div class="natal-showcase-art">
+        <picture>
+          <source srcset="assets/images/natal/natal-snowbank-banner.webp" type="image/webp">
+          <img src="assets/images/natal/natal-snowbank-banner.jpg" alt="Suasana Natal Methodist-11: Santa Claus, Rusa, Boneka Salju, Pohon Natal, dan Kado di atas hamparan salju putih" loading="lazy">
+        </picture>
+        <div class="natal-showcase-overlay">
+          <span class="natal-showcase-tag">🎄 Natal 2026 &amp; Tahun Baru 2027</span>
+          <h3>Damai &amp; Sukacita Natal bagi Keluarga Besar Methodist-11</h3>
+          <p>Kiranya kasih, pengharapan, dan semangat belajar yang mulia menyertai seluruh murid, guru, dan orang tua.</p>
+        </div>
+      </div>
+      <div class="natal-showcase-bar">
+        <span class="natal-showcase-caption">✨ Klik untuk ucapan hangat Natal &amp; info promo spesial:</span>
+        <div class="natal-ornament-bar" aria-label="Ornamen Natal Interaktif">
+          <button type="button" class="natal-ornament-btn" data-natal-msg="🎁 Hadiah Natal Spesial: Gratis Biaya Pendaftaran PPDB Januari 2027!">🎁 Buka Kado Natal</button>
+          <button type="button" class="natal-ornament-btn natal-ornament-btn--snow" data-natal-msg="⛄ Ho ho ho! Damai &amp; Sukacita Natal menyertai keluarga besar Methodist-11!">⛄ Sapa Boneka Salju</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
   © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
   <div class="natal-footer-note">🎄 Damai Natal Menyertai Keluarga Besar Methodist-11 · 2026/2027 ✨</div>
-  <div class="footer-meta">Versi 0.0072</div>
+  <div class="footer-meta">Versi 0.0074</div>
 </footer>
 
 <!-- Running Text Pengumuman PPDB di Bagian Bawah -->
@@ -1016,35 +1074,55 @@
   <button type="button" class="ticker-close" onclick="document.querySelector('.bottom-ticker').style.display='none';document.body.classList.remove('has-ticker')" aria-label="Tutup running text" title="Tutup">✕</button>
 </div>
 
-<div class="floating-toast" id="toast-pengumuman" role="status" aria-live="polite">
-  <div class="toast-card" id="toast-card-tka-provinsi" data-expires="2026-12-15">
-    <a class="toast-content" href="pages/pengumuman/kompetisi-kenal-tka.html" title="Jadwal Babak Penyisihan Provinsi KENAL TKA BP 2026: Selasa, 15 Des 2026 pukul 08.30–10.30 WIB">
-      <span class="toast-badge">TKA</span>
-      <span class="toast-title">Provinsi · 15 Des ↗</span>
-    </a>
-    <button type="button" class="toast-close" onclick="closeToast(event)" aria-label="Tutup notifikasi" title="Tutup">✕</button>
+<div class="floating-toast" id="toast-pengumuman" role="region" aria-label="Notifikasi Pengumuman Penting">
+  <div class="toast-popover" id="toast-popover" aria-live="polite">
+    <div class="toast-popover-head">
+      <span>Info Penting Sekolah</span>
+      <span id="toast-popover-count">2 Info</span>
+    </div>
+    <div class="toast-card" id="toast-card-tka-provinsi" data-expires="2026-12-15">
+      <a class="toast-content" href="pages/pengumuman/kompetisi-kenal-tka.html" title="Jadwal Babak Penyisihan Provinsi KENAL TKA BP 2026: Selasa, 15 Des 2026 pukul 08.30–10.30 WIB">
+        <span class="toast-badge">TKA</span>
+        <span class="toast-title">Provinsi · 15 Des ↗</span>
+      </a>
+      <button type="button" class="toast-close" onclick="closeToast(event)" aria-label="Tutup notifikasi TKA" title="Tutup">✕</button>
+    </div>
+    <div class="toast-card" id="toast-card-retreat" data-expires="2027-01-08">
+      <a class="toast-content" href="pages/pengumuman/retreat.html" title="Buka Pengumuman Retreat Siswa">
+        <span class="toast-badge">Retreat</span>
+        <span class="toast-title">Retreat Siswa · 6–8 Jan 2027 ↗</span>
+      </a>
+      <button type="button" class="toast-close" onclick="closeToast(event)" aria-label="Tutup notifikasi Retreat" title="Tutup">✕</button>
+    </div>
   </div>
-  <div class="toast-card" id="toast-card-retreat" data-expires="2027-01-08">
-    <a class="toast-content" href="pages/pengumuman/retreat.html" title="Buka Pengumuman Retreat Siswa">
-      <span class="toast-badge">Retreat</span>
-      <span class="toast-title">Retreat Siswa · 6–8 Jan 2027 ↗</span>
-    </a>
-    <button type="button" class="toast-close" onclick="closeToast(event)" aria-label="Tutup notifikasi" title="Tutup">✕</button>
+  <div class="toast-pill-bar">
+    <button type="button" class="toast-pill-trigger" id="toast-pill-trigger" aria-expanded="false" aria-controls="toast-popover">
+      <span class="toast-pill-count" id="toast-pill-count">2</span>
+      <span class="toast-pill-label">Info Penting</span>
+    </button>
+    <button type="button" class="toast-pill-dismiss" id="toast-pill-dismiss" aria-label="Tutup semua notifikasi" title="Tutup">✕</button>
   </div>
 </div>
 
 <div class="modal-overlay" id="modal-fasilitas" onclick="tutupFasilitas()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-fas-judul" onclick="event.stopPropagation()">
     <button type="button" class="modal-close" onclick="tutupFasilitas()" aria-label="Tutup">✕</button>
-    <div class="modal-icon-banner">
+    <div class="modal-photo-wrap" id="modal-fas-photo-wrap" hidden>
+      <img id="modal-fas-photo" src="assets/images/kegiatan.jpg" alt="">
+      <span class="modal-photo-caption" id="modal-fas-photo-tag">Fasilitas Sekolah</span>
+    </div>
+    <div class="modal-icon-banner" id="modal-fas-icon-wrap">
       <div class="modal-icon-emoji" id="modal-fas-emoji" aria-hidden="true">🏫</div>
       <span class="modal-icon-tag" id="modal-fas-tag">Fasilitas Sekolah</span>
     </div>
     <div class="modal-badan">
+      <div class="modal-meta-row" id="modal-fas-meta"></div>
       <h3 id="modal-fas-judul"></h3>
       <p id="modal-fas-desk"></p>
+      <ul class="modal-highlights" id="modal-fas-highlights"></ul>
       <div class="modal-nav-minimal">
         <button type="button" class="modal-nav-minimal-btn" id="modal-fas-prev">‹ Sebelumnya</button>
+        <span class="modal-step-count" id="modal-fas-counter">1 / 10</span>
         <button type="button" class="modal-nav-minimal-btn" id="modal-fas-next">Berikutnya ›</button>
       </div>
     </div>
@@ -1054,24 +1132,36 @@
   <div class="lightbox" id="lightbox" onclick="lightboxBg(event)">
     <button type="button" class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Tutup galeri">✕</button>
     <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Foto sebelumnya">‹</button>
-    <img id="lb-img" src="" alt="Foto kegiatan Methodist-11">
+    <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Foto kegiatan Methodist-11">
     <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Foto berikutnya">›</button>
     <div class="lb-counter" id="lb-counter"></div>
   </div>
 
 <script>
+  function isReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  var ICON_SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
+  var ICON_MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function syncTheme() {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    b.innerHTML = dark ? ICON_SUN_SVG : ICON_MOON_SVG;
+    b.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+    b.setAttribute('title', dark ? 'Mode terang' : 'Mode gelap');
+    b.setAttribute('aria-pressed', String(dark));
+  }
   function toggleTheme() {
     var el = document.documentElement;
     var t = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     el.setAttribute('data-theme', t);
     try { localStorage.setItem('m11-theme', t); } catch (e) { }
-    var b = document.getElementById('theme-toggle');
-    if (b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+    syncTheme();
   }
-  (function () {
-    var b = document.getElementById('theme-toggle');
-    if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-  })();
+  syncTheme();
 
   function toggleMenu(force) {
     var menu = document.getElementById('menu');
@@ -1095,11 +1185,16 @@
   // Cinematic Smooth Scroll Engine (Mencegah Teleportasi & Menghasilkan Efek Meluncur Mulus)
   var scrollAnimId = null;
   function smoothScrollToY(targetY, duration) {
-    if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+    if (scrollAnimId) { cancelAnimationFrame(scrollAnimId); scrollAnimId = null; }
 
     var startY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     var distance = targetY - startY;
     if (Math.abs(distance) < 4) return;
+
+    if (isReducedMotion()) {
+      window.scrollTo(0, Math.round(targetY));
+      return;
+    }
 
     duration = duration || Math.min(850, Math.max(480, Math.round(Math.abs(distance) * 0.28)));
     var startTime = null;
@@ -1190,10 +1285,25 @@
   function gotoPengumuman() {
     closePopup();
     var s = document.getElementById('pengumuman');
-    if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (s) s.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
 
-  /* Floating Toast Notifikasi Pojok Kanan Bawah (Swipe to Dismiss) */
+  /* Compact Single Notification Pill + Expandable Popover */
+  function refreshToastCount() {
+    var toast = document.getElementById('toast-pengumuman');
+    if (!toast) return 0;
+    var count = toast.querySelectorAll('.toast-card:not([data-dismissing="1"])').length;
+    var badge = document.getElementById('toast-pill-count');
+    var headCount = document.getElementById('toast-popover-count');
+    if (badge) badge.textContent = String(count);
+    if (headCount) headCount.textContent = count + ' Info';
+    if (count === 0) {
+      toast.classList.remove('show', 'is-expanded');
+      try { sessionStorage.setItem('m11-toast-dismissed', '1'); } catch (e) {}
+    }
+    return count;
+  }
+
   (function initFloatingToast() {
     var toast = document.getElementById('toast-pengumuman');
     if (!toast) return;
@@ -1202,98 +1312,71 @@
     toast.querySelectorAll('.toast-card[data-expires]').forEach(function (c) {
       if (todayStr > c.getAttribute('data-expires')) c.remove();
     });
-    if (!toast.querySelector('.toast-card')) return;
+    if (refreshToastCount() === 0) return;
 
     try {
       if (sessionStorage.getItem('m11-toast-dismissed') === '1') return;
     } catch (e) {}
 
-    setTimeout(function () {
-      toast.classList.add('show');
-    }, 1000);
+    var trigger = document.getElementById('toast-pill-trigger');
+    var dismissAll = document.getElementById('toast-pill-dismiss');
 
-    var cards = toast.querySelectorAll('.toast-card');
-    cards.forEach(function (card) {
-      var startX = 0, startY = 0, currentX = 0;
-      var isSwiping = false, isDragging = false;
-      var dragThreshold = 55;
+    function setExpanded(open) {
+      toast.classList.toggle('is-expanded', open);
+      if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    }
 
-      function onTouchStart(e) {
-        if (e.target.closest('.toast-close')) return;
-        var t = e.touches ? e.touches[0] : e;
-        startX = t.clientX;
-        startY = t.clientY;
-        currentX = 0;
-        isSwiping = false;
-        isDragging = true;
-        card.style.transition = 'none';
-      }
+    if (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setExpanded(!toast.classList.contains('is-expanded'));
+      });
+    }
 
-      function onTouchMove(e) {
-        if (!isDragging) return;
-        var t = e.touches ? e.touches[0] : e;
-        var diffX = t.clientX - startX;
-        var diffY = t.clientY - startY;
+    if (dismissAll) {
+      dismissAll.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toast.classList.remove('show', 'is-expanded');
+        try { sessionStorage.setItem('m11-toast-dismissed', '1'); } catch (err) {}
+      });
+    }
 
-        if (!isSwiping) {
-          if (Math.abs(diffX) > 8 && Math.abs(diffX) > Math.abs(diffY)) {
-            isSwiping = true;
-          }
-        }
-
-        if (isSwiping && diffX > 0) {
-          if (e.cancelable) e.preventDefault();
-          currentX = diffX;
-          card.style.transform = 'translateX(' + diffX + 'px)';
-          card.style.opacity = Math.max(0, 1 - (diffX / 180));
-        }
-      }
-
-      function onTouchEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        if (isSwiping && currentX > dragThreshold) {
-          dismissToast(card);
-        } else {
-          card.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease';
-          card.style.transform = 'translateX(0)';
-          card.style.opacity = '1';
-        }
-        setTimeout(function () { isSwiping = false; }, 50);
-      }
-
-      card.addEventListener('touchstart', onTouchStart, { passive: true });
-      card.addEventListener('touchmove', onTouchMove, { passive: false });
-      card.addEventListener('touchend', onTouchEnd, { passive: true });
-
-      card.addEventListener('mousedown', onTouchStart);
-      window.addEventListener('mousemove', onTouchMove);
-      window.addEventListener('mouseup', onTouchEnd);
-
-      var link = card.querySelector('.toast-content');
-      if (link) {
-        link.addEventListener('click', function (e) {
-          if (currentX > 10) {
-            e.preventDefault();
-          }
-        });
+    document.addEventListener('click', function (e) {
+      if (toast.classList.contains('is-expanded') && !e.target.closest('#toast-pengumuman')) {
+        setExpanded(false);
       }
     });
+
+    function syncToastVisibility() {
+      if (refreshToastCount() === 0) return;
+      try {
+        if (sessionStorage.getItem('m11-toast-dismissed') === '1') {
+          toast.classList.remove('show', 'is-expanded');
+          return;
+        }
+      } catch (e) {}
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y >= 420) {
+        toast.classList.add('show');
+      } else if (y < 240) {
+        toast.classList.remove('show', 'is-expanded');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    window.addEventListener('scroll', syncToastVisibility, { passive: true });
+    syncToastVisibility();
   })();
 
+  function finalizeToastRemove(card) {
+    card.remove();
+    refreshToastCount();
+  }
+
   function dismissToast(card) {
-    if (!card) return;
-    card.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease';
-    card.style.transform = 'translateX(120%)';
-    card.style.opacity = '0';
-    setTimeout(function () {
-      card.remove();
-      var toast = document.getElementById('toast-pengumuman');
-      if (toast && !toast.querySelector('.toast-card')) {
-        toast.classList.remove('show');
-        try { sessionStorage.setItem('m11-toast-dismissed', '1'); } catch (e) {}
-      }
-    }, 300);
+    if (!card || card.getAttribute('data-dismissing') === '1') return;
+    card.setAttribute('data-dismissing', '1');
+    finalizeToastRemove(card);
   }
 
   function closeToast(e) {
@@ -1307,49 +1390,92 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var el = document.getElementById('popup-pengumuman');
-    if (el && el.classList.contains('show')) closePopup();
-    var toast = document.getElementById('toast-pengumuman');
-    if (toast && toast.classList.contains('show')) {
-      var cards = toast.querySelectorAll('.toast-card');
-      cards.forEach(function (c) { dismissToast(c); });
-    }
+    var lb = document.getElementById('lightbox');
+    if (lb && lb.classList.contains('open')) return;
     var m = document.getElementById('modal-fasilitas');
-    if (m && m.classList.contains('show')) tutupFasilitas();
+    if (m && m.classList.contains('show')) { tutupFasilitas(); return; }
+    var el = document.getElementById('popup-pengumuman');
+    if (el && el.classList.contains('show')) { closePopup(); return; }
     var menu = document.getElementById('menu');
     if (menu && menu.classList.contains('open')) {
       closeMenu();
       var mt = document.querySelector('.menu-toggle');
       if (mt) mt.focus();
+      return;
+    }
+    var toast = document.getElementById('toast-pengumuman');
+    if (toast && toast.classList.contains('is-expanded')) {
+      toast.classList.remove('is-expanded');
+      var trigger = document.getElementById('toast-pill-trigger');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
     }
   });
 
+  var LB_EMPTY_SRC = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   var lbItems = [];
   var lbIdx = 0;
+  var lbReturnFocus = null;
+  var lbPrevOverflow = '';
   function galeriItems() {
     var imgs = document.querySelectorAll('img[onclick*="openLightbox"]');
     return Array.prototype.slice.call(imgs);
   }
   function openLightbox(src) {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
     lbItems = galeriItems();
     lbIdx = lbItems.findIndex(function (i) { return i.src === src; });
     if (lbIdx === -1) lbIdx = 0;
+    if (!box.classList.contains('open')) {
+      lbReturnFocus = document.activeElement;
+      lbPrevOverflow = document.body.style.overflow;
+      document.querySelectorAll('body > :not(.lightbox):not(script)').forEach(function (el) {
+        if (!el.inert) {
+          el.inert = true;
+          el.setAttribute('data-lb-inert', 'true');
+        }
+      });
+    }
     showLb();
-    document.getElementById('lightbox').classList.add('open');
+    box.classList.add('open');
+    document.body.classList.add('has-open-modal');
     document.body.style.overflow = 'hidden';
+    var closeBtn = box.querySelector('.lb-close');
+    if (closeBtn) closeBtn.focus();
   }
   function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
+    var box = document.getElementById('lightbox');
+    if (!box || !box.classList.contains('open')) return;
+    if (typeof window.resetLbZoom === 'function') window.resetLbZoom(false);
+    box.classList.remove('open');
+    document.body.classList.remove('has-open-modal');
+    document.body.style.overflow = lbPrevOverflow;
+    var lbImg = document.getElementById('lb-img');
+    if (lbImg) {
+      lbImg.src = LB_EMPTY_SRC;
+      lbImg.alt = 'Foto kegiatan Methodist-11';
+    }
+    document.querySelectorAll('[data-lb-inert]').forEach(function (el) {
+      el.inert = false;
+      el.removeAttribute('data-lb-inert');
+    });
+    if (lbReturnFocus && typeof lbReturnFocus.focus === 'function') lbReturnFocus.focus();
+    lbReturnFocus = null;
   }
   function lightboxBg(e) {
     if (e.target.id === 'lightbox') closeLightbox();
   }
   function showLb() {
+    if (typeof window.resetLbZoom === 'function') window.resetLbZoom(false);
     var item = lbItems[lbIdx];
     var lbImg = document.getElementById('lb-img');
-    lbImg.src = item ? item.src : '';
-    lbImg.alt = item ? (item.alt || 'Foto kegiatan Methodist-11') : '';
+    if (lbImg) {
+      lbImg.src = item ? item.src : LB_EMPTY_SRC;
+      lbImg.alt = item ? (item.alt || 'Foto kegiatan Methodist-11') : 'Foto kegiatan Methodist-11';
+    }
     var counter = document.getElementById('lb-counter');
     if (counter) {
       counter.textContent = lbItems.length > 1 ? ((lbIdx + 1) + ' / ' + lbItems.length + (item && item.alt ? ' — ' + item.alt : '')) : '';
@@ -1364,24 +1490,152 @@
     lbIdx = (lbIdx + d + lbItems.length) % lbItems.length;
     showLb();
   }
+  document.querySelectorAll('img[onclick*="openLightbox"]').forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    if (img.alt) img.setAttribute('aria-label', 'Perbesar foto: ' + img.alt);
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(img.src);
+      }
+    });
+  });
+  (function initLightboxSwipe() {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
+    var swStartX = 0, swStartY = 0, swActive = false;
+    box.addEventListener('touchstart', function (e) {
+      if (!box.classList.contains('open') || !e.touches || e.touches.length !== 1) return;
+      if (typeof window.isLbZoomed === 'function' && window.isLbZoomed()) return;
+      swStartX = e.touches[0].clientX;
+      swStartY = e.touches[0].clientY;
+      swActive = true;
+    }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (!swActive || !box.classList.contains('open')) return;
+      swActive = false;
+      if (typeof window.isLbZoomed === 'function' && window.isLbZoomed()) return;
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - swStartX;
+      var dy = e.changedTouches[0].clientY - swStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3 && lbItems.length > 1) {
+        lbNav(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    box.addEventListener('touchcancel', function () { swActive = false; }, { passive: true });
+  })();
   document.addEventListener('keydown', function (e) {
-    if (!document.getElementById('lightbox').classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') lbNav(-1);
-    if (e.key === 'ArrowRight') lbNav(1);
+    var box = document.getElementById('lightbox');
+    if (!box || !box.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); lbNav(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); lbNav(1); }
+    if (e.key === 'Tab') {
+      var buttons = Array.prototype.slice.call(box.querySelectorAll('button')).filter(function (b) { return !b.hidden && !b.disabled; });
+      if (!buttons.length) return;
+      var first = buttons[0];
+      var last = buttons[buttons.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   var FASILITAS = [
-    { icon: '❄️', tag: 'Ruang Kelas', judul: 'Ruang belajar Full AC + LCD Infocus', desk: 'Setiap ruang kelas dilengkapi pendingin ruangan (AC) dan proyektor LCD agar proses belajar mengajar tetap nyaman, sejuk, dan lebih interaktif.' },
-    { icon: '🗣️', tag: 'Laboratorium Bahasa', judul: 'Lab Bahasa Full AC + LCD Infocus', desk: 'Laboratorium bahasa ber-AC dengan perangkat LCD Infocus untuk mendukung pembelajaran bahasa yang lebih interaktif dan menyenangkan.' },
-    { icon: '💻', tag: 'Laboratorium Komputer', judul: 'Lab Komputer Full AC + LCD Infocus', desk: 'Laboratorium komputer ber-AC yang dilengkapi sejumlah unit PC dan LCD Infocus untuk mengembangkan kemampuan digital siswa sejak dini.' },
-    { icon: '🔬', tag: 'Laboratorium Sains', judul: 'Lab Biologi Full AC', desk: 'Laboratorium Biologi ber-AC yang aman dan lengkap, siap mendukung praktikum sains siswa dengan bimbingan guru.' },
-    { icon: '📚', tag: 'Literasi Sekolah', judul: 'Perpustakaan Full AC', desk: 'Perpustakaan ber-AC dengan koleksi buku yang terus diperbarui untuk menumbuhkan budaya membaca dan literasi siswa.' },
-    { icon: '🏛️', tag: 'Aula Terpadu', judul: 'Aula Full AC', desk: 'Aula ber-AC yang luas, digunakan untuk ibadah, rapat, pentas seni, serta berbagai kegiatan sekolah lainnya.' },
-    { icon: '🧸', tag: 'Area Anak PG & TK', judul: 'Ruang Bermain TK', desk: 'Ruang bermain khusus anak TK yang aman dan menyenangkan untuk mengembangkan kreativitas dan motorik anak.' },
-    { icon: '🛝', tag: 'Stimulasi Motorik', judul: 'Alat Bermain Anak PG dan TK', desk: 'Tersedia berbagai alat bermain edukatif untuk anak PG dan TK, baik di dalam maupun luar ruangan.' },
-    { icon: '🏊', tag: 'Olahraga Air TK', judul: 'Kolam Renang TK', desk: 'Kolam renang khusus anak TK dengan air bersih dan suhu nyaman, selalu diawasi guru agar anak dapat berlatih dengan aman.' },
-    { icon: '🎭', tag: 'Fasilitas Pendukung', judul: 'Ruang Serba Guna', desk: 'Ruang serbaguna yang fleksibel untuk berbagai kegiatan sekolah, mulai dari seminar hingga latihan ekstrakurikuler.' }
+    {
+      icon: '❄️',
+      tag: 'Ruang Kelas',
+      jenjang: ['PG · TK', 'SD', 'SMP'],
+      judul: 'Ruang belajar Full AC + LCD Infocus',
+      desk: 'Setiap ruang kelas dilengkapi pendingin ruangan (AC) dan proyektor LCD agar proses belajar mengajar tetap nyaman, sejuk, dan lebih interaktif.',
+      highlights: ['100% ruang kelas ber-AC bersih & nyaman', 'Dilengkapi LCD Infocus untuk materi visual interaktif', 'Pencahayaan dan sirkulasi ruangan tertata kondusif'],
+      photo: 'assets/images/kegiatan.jpg',
+      photoAlt: 'Suasana kegiatan belajar dan prestasi siswa Methodist-11'
+    },
+    {
+      icon: '🗣️',
+      tag: 'Laboratorium Bahasa',
+      jenjang: ['SD', 'SMP'],
+      judul: 'Lab Bahasa Full AC + LCD Infocus',
+      desk: 'Laboratorium bahasa ber-AC dengan perangkat LCD Infocus untuk mendukung pembelajaran bahasa Inggris dan Mandarin secara interaktif.',
+      highlights: ['Latihan listening & speaking Bahasa Inggris dan Mandarin', 'Ruangan sejuk Full AC dengan proyektor multimedia', 'Mendukung kesiapan komunikasi global sejak dini']
+    },
+    {
+      icon: '💻',
+      tag: 'Laboratorium Komputer',
+      jenjang: ['SD', 'SMP'],
+      judul: 'Lab Komputer Full AC + LCD Infocus',
+      desk: 'Laboratorium komputer ber-AC yang dilengkapi unit PC dan LCD Infocus untuk mengembangkan literasi digital siswa sejak dini.',
+      highlights: ['Unit komputer terawat untuk praktikum TIK langsung', 'Pembiasaan logika digital & penggunaan teknologi positif', 'Dilengkapi LCD Infocus untuk demonstrasi guru']
+    },
+    {
+      icon: '🔬',
+      tag: 'Laboratorium Sains',
+      jenjang: ['SMP'],
+      judul: 'Lab Biologi Full AC',
+      desk: 'Laboratorium Biologi ber-AC yang aman dan terstruktur, mendukung praktikum sains mandiri siswa dengan bimbingan guru.',
+      highlights: ['Mikroskop & alat peraga eksperimen sains terpadu', 'Ruang praktikum Full AC dengan standar keamanan kelas', 'Mengasah penalaran ilmiah dan observasi langsung']
+    },
+    {
+      icon: '📚',
+      tag: 'Literasi Sekolah',
+      jenjang: ['PG · TK', 'SD', 'SMP'],
+      judul: 'Perpustakaan Full AC',
+      desk: 'Perpustakaan ber-AC dengan koleksi buku bacaan dan referensi yang terus diperbarui untuk menumbuhkan budaya literasi siswa.',
+      highlights: ['Koleksi buku pelajaran, cerita anak & referensi pengetahuan', 'Suasana membaca tenang dan sejuk Full AC', 'Mendukung program literasi harian sekolah']
+    },
+    {
+      icon: '🏛️',
+      tag: 'Aula Terpadu',
+      jenjang: ['PG · TK', 'SD', 'SMP'],
+      judul: 'Aula Full AC',
+      desk: 'Aula ber-AC yang luas untuk ibadah mingguan, rapat orang tua, pentas seni, perayaan hari besar, dan seminar OSIS.',
+      highlights: ['Pusat ibadah rutin & pembinaan rohani siswa', 'Kapasitas luas untuk pentas seni & acara sekolah', 'Ruangan Full AC dengan tata suara memadai'],
+      photo: 'assets/images/kegiatan/ibadah-1.jpg',
+      photoAlt: 'Kegiatan ibadah rutin di Aula Methodist-11'
+    },
+    {
+      icon: '🧸',
+      tag: 'Area Anak PG & TK',
+      jenjang: ['Khusus PG & TK'],
+      judul: 'Ruang Bermain TK',
+      desk: 'Ruang bermain khusus anak usia dini yang aman, ceria, dan higienis untuk menstimulasi kreativitas dan sosialisasi anak.',
+      highlights: ['Desain ramah anak & aman dalam pengawasan guru', 'Mendorong keberanian bersosialisasi & bermain edukatif', 'Lingkungan sekolah tertib dan terlindungi']
+    },
+    {
+      icon: '🛝',
+      tag: 'Stimulasi Motorik',
+      jenjang: ['Khusus PG & TK'],
+      judul: 'Alat Bermain Anak PG dan TK',
+      desk: 'Berbagai wahana dan alat bermain edukatif indoor maupun outdoor untuk melatih keseimbangan, kelincahan, dan motorik anak.',
+      highlights: ['Permainan edukatif indoor & outdoor terawat', 'Melatih koordinasi motorik kasar dan halus', 'Aktivitas ceria yang menumbuhkan kemandirian awal'],
+      photo: 'assets/images/galeri/outdoor/galeri-12.jpg',
+      photoAlt: 'Aktivitas luar ruangan siswa Methodist-11'
+    },
+    {
+      icon: '🏊',
+      tag: 'Olahraga Air TK',
+      jenjang: ['Khusus PG & TK'],
+      judul: 'Kolam Renang TK',
+      desk: 'Kolam renang dangkal khusus anak PG & TK dengan air bersih dan pengawasan ketat guru untuk melatih motorik air dan kebugaran.',
+      highlights: ['Kedalaman aman khusus anak usia dini', 'Air dijaga kebersihannya secara berkala', 'Didampingi langsung oleh guru selama aktivitas']
+    },
+    {
+      icon: '🎭',
+      tag: 'Fasilitas Pendukung',
+      jenjang: ['PG · TK', 'SD', 'SMP'],
+      judul: 'Ruang Serba Guna',
+      desk: 'Ruang serbaguna fleksibel untuk berbagai kegiatan sekolah, mulai dari latihan ekstrakurikuler, perayaan hari guru, hingga seminar.',
+      highlights: ['Mendukung kegiatan ekstrakurikuler seni, musik & pramuka', 'Digunakan untuk apresiasi siswa & acara kebersamaan', 'Terintegrasi dalam lingkungan sekolah yang aman'],
+      photo: 'assets/images/kegiatan/hari-guru-2026/hari-guru-1.jpg',
+      photoAlt: 'Kegiatan Hari Guru Nasional di Methodist-11'
+    }
   ];
 
   var fasilitasAktif = null;
@@ -1392,11 +1646,54 @@
     if (!f) return;
     fasilitasAktif = i;
     fasilitasFocus = document.activeElement;
-    document.getElementById('modal-fas-emoji').textContent = f.icon;
-    document.getElementById('modal-fas-tag').textContent = 'Fasilitas #' + (i + 1) + ' · ' + f.tag;
+
+    var photoWrap = document.getElementById('modal-fas-photo-wrap');
+    var photoEl = document.getElementById('modal-fas-photo');
+    var photoTag = document.getElementById('modal-fas-photo-tag');
+    var iconWrap = document.getElementById('modal-fas-icon-wrap');
+
+    if (f.photo && photoWrap && photoEl && iconWrap) {
+      photoEl.src = f.photo;
+      photoEl.alt = f.photoAlt || f.judul;
+      if (photoTag) photoTag.textContent = f.icon + ' Fasilitas #' + (i + 1) + ' · ' + f.tag;
+      photoWrap.hidden = false;
+      iconWrap.hidden = true;
+    } else if (photoWrap && iconWrap) {
+      photoWrap.hidden = true;
+      iconWrap.hidden = false;
+      document.getElementById('modal-fas-emoji').textContent = f.icon;
+      document.getElementById('modal-fas-tag').textContent = 'Fasilitas #' + (i + 1) + ' · ' + f.tag;
+    }
+
+    var metaEl = document.getElementById('modal-fas-meta');
+    if (metaEl) {
+      metaEl.innerHTML = '';
+      (f.jenjang || []).forEach(function (j) {
+        var pill = document.createElement('span');
+        pill.className = 'modal-jenjang-pill';
+        pill.textContent = j;
+        metaEl.appendChild(pill);
+      });
+    }
+
     document.getElementById('modal-fas-judul').textContent = f.judul;
     document.getElementById('modal-fas-desk').textContent = f.desk;
+
+    var hlEl = document.getElementById('modal-fas-highlights');
+    if (hlEl) {
+      hlEl.innerHTML = '';
+      (f.highlights || []).forEach(function (txt) {
+        var li = document.createElement('li');
+        li.textContent = txt;
+        hlEl.appendChild(li);
+      });
+    }
+
+    var counterEl = document.getElementById('modal-fas-counter');
+    if (counterEl) counterEl.textContent = (i + 1) + ' / ' + FASILITAS.length;
+
     document.getElementById('modal-fasilitas').classList.add('show');
+    document.body.classList.add('has-open-modal');
     document.body.style.overflow = 'hidden';
     document.querySelector('.modal-close').focus();
   }
@@ -1404,6 +1701,7 @@
   function tutupFasilitas() {
     fasilitasAktif = null;
     document.getElementById('modal-fasilitas').classList.remove('show');
+    document.body.classList.remove('has-open-modal');
     document.body.style.overflow = '';
     if (fasilitasFocus) fasilitasFocus.focus();
   }
@@ -1491,18 +1789,25 @@
         var maxScroll = row.scrollWidth - row.clientWidth;
         var targetRatio = (clickX - thumbWidth / 2) / (trackWidth - thumbWidth);
         var targetScroll = Math.max(0, Math.min(maxScroll, targetRatio * maxScroll));
-        row.scrollTo({ left: targetScroll, behavior: 'smooth' });
+        row.scrollTo({ left: targetScroll, behavior: isReducedMotion() ? 'instant' : 'smooth' });
       });
 
       // Draggable thumb
       var isDragging = false;
       var startX = 0;
       var startScrollLeft = 0;
+      var dragMaxScroll = 0;
+      var dragMaxThumbMove = 0;
 
       function onDragStart(e) {
+        if (isDragging) return;
         isDragging = true;
-        startX = e.clientX || (e.touches && e.touches[0].clientX);
+        startX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX);
         startScrollLeft = row.scrollLeft;
+        var trackWidth = track.clientWidth;
+        var thumbWidth = thumb.offsetWidth;
+        dragMaxScroll = row.scrollWidth - row.clientWidth;
+        dragMaxThumbMove = trackWidth - thumbWidth;
         thumb.classList.add('dragging');
         window.addEventListener('pointermove', onDragMove);
         window.addEventListener('pointerup', onDragEnd);
@@ -1515,12 +1820,8 @@
         if (!isDragging) return;
         var clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX);
         var deltaX = clientX - startX;
-        var trackWidth = track.clientWidth;
-        var thumbWidth = thumb.offsetWidth;
-        var maxScroll = row.scrollWidth - row.clientWidth;
-        var maxThumbMove = trackWidth - thumbWidth;
-        if (maxThumbMove > 0) {
-          var scrollDelta = (deltaX / maxThumbMove) * maxScroll;
+        if (dragMaxThumbMove > 0 && dragMaxScroll > 0) {
+          var scrollDelta = (deltaX / dragMaxThumbMove) * dragMaxScroll;
           row.scrollLeft = startScrollLeft + scrollDelta;
         }
       }
@@ -1542,14 +1843,14 @@
         btnPrev.addEventListener('click', function () {
           var card = row.querySelector('.kartu');
           var step = card ? (card.offsetWidth + 20) : 300;
-          row.scrollBy({ left: -step, behavior: 'smooth' });
+          row.scrollBy({ left: -step, behavior: isReducedMotion() ? 'instant' : 'smooth' });
         });
       }
       if (btnNext) {
         btnNext.addEventListener('click', function () {
           var card = row.querySelector('.kartu');
           var step = card ? (card.offsetWidth + 20) : 300;
-          row.scrollBy({ left: step, behavior: 'smooth' });
+          row.scrollBy({ left: step, behavior: isReducedMotion() ? 'instant' : 'smooth' });
         });
       }
     });
@@ -1595,13 +1896,71 @@
     }
   }
 
+  /* Reachability-Verified Lazy Google Map (keeps campus fallback card visible & clickable when offline/blocked) */
+  (function initCampusMap() {
+    var iframe = document.getElementById('campus-map-iframe');
+    var wrap = iframe ? iframe.closest('.map-wrap') : null;
+    if (!iframe || !wrap) return;
+    var mapSrc = iframe.getAttribute('data-src');
+    if (!mapSrc) return;
+    var attempted = false;
+
+    function mountMapIfReachable() {
+      if (attempted) return;
+      attempted = true;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+
+      var revealed = false;
+      function activateIframe() {
+        if (revealed) return;
+        revealed = true;
+        iframe.addEventListener('load', function () {
+          iframe.classList.add('is-loaded');
+        }, { once: true });
+        iframe.src = mapSrc;
+      }
+
+      if (typeof fetch === 'function') {
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (ctrl) ctrl.abort();
+        }, 3500);
+        fetch('https://www.google.com/maps/favicon.ico', {
+          mode: 'no-cors',
+          cache: 'no-store',
+          referrerPolicy: 'no-referrer',
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function () {
+          clearTimeout(timer);
+          activateIframe();
+        }).catch(function () {
+          clearTimeout(timer);
+        });
+      } else {
+        activateIframe();
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0] && entries[0].isIntersecting) {
+          io.disconnect();
+          mountMapIfReachable();
+        }
+      }, { rootMargin: '240px 0px' });
+      io.observe(wrap);
+    } else {
+      mountMapIfReachable();
+    }
+  })();
+
 </script>
 
 <div class="fx-mini-toast" id="fx-mini-toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/lightbox-zoom.js" defer></script>
-<script type="module" src="assets/js/hero-3d.js?v=8"></script>
-<script src="assets/js/sections-fx.js?v=7" defer></script>
-<script src="assets/js/natal-snow.js?v=4" defer></script>
+<script src="assets/js/lightbox-zoom.js?v=2" defer></script>
+<script type="module" src="assets/js/hero-3d.js?v=11"></script>
+<script src="assets/js/sections-fx.js?v=8" defer></script>
+<script src="assets/js/natal-snow.js?v=7" defer></script>
 </body>
 </html>

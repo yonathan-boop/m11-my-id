@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Methodist-11 Scroll-Driven 3D Hero Stage (Winner: Royal Crest Navy-Gold)
-   Zero video, zero navbar bloat, mobile-first (360px-430px)
+   Methodist-11 Scroll-Driven 3D Hero Stage (Royal Crest Navy-Gold & Natal)
+   Supports Hardware WebGL + Ultra-Fast Pure CSS 3D Medallion Fallback
+   Zero video, zero backdrop-filter, GPU-compositor only, mobile-first
    ========================================================================== */
 
 .hero.hero-3d-track {
@@ -18,6 +19,7 @@
   height: calc(100dvh - 72px);
   width: 100%;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 #hero-3d-canvas {
@@ -26,7 +28,7 @@
   width: 100%;
   height: 100%;
   display: block;
-  z-index: 1;
+  z-index: 2;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -37,6 +39,141 @@
   cursor: grabbing;
 }
 
+#hero-3d-canvas.is-hidden {
+  display: none !important;
+}
+
+/* Pure CSS 3D Medallion Fallback (60-144 FPS even with Software Rendering) */
+.hero-css3d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout style;
+}
+
+.hero-css3d-rig {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-css3d-coin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-css3d-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 38% 30%, #254aa5 0%, #102556 58%, #071126 100%);
+  border: 6px solid #f59e0b;
+  box-shadow:
+    inset 0 0 0 3px rgba(254, 240, 138, 0.78),
+    inset 0 0 22px rgba(251, 191, 36, 0.28),
+    0 14px 32px rgba(0, 0, 0, 0.34);
+}
+
+.hero-css3d-face--front {
+  transform: translateZ(7px);
+}
+
+.hero-css3d-face--back {
+  transform: rotateY(180deg) translateZ(7px);
+}
+
+.hero-css3d-edge {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde68a 0%, #d97706 50%, #92400e 100%);
+  transform: translateZ(0);
+}
+
+.hero-css3d-crest-halo {
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.99) 0%, rgba(239, 246, 255, 0.96) 76%, rgba(251, 191, 36, 0.16) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8%;
+}
+
+.hero-css3d-crest-halo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* Concentric Outer Halo Rings strictly BEHIND the medallion (never cut across logo!) */
+.hero-css3d-ring {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-css3d-ring--gold {
+  border: 2px dashed rgba(254, 240, 138, 0.78);
+  transform: translateZ(-22px) rotateZ(0deg);
+}
+
+.hero-css3d-ring--blue {
+  inset: -21%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  transform: translateZ(-28px) rotateZ(0deg);
+}
+
+.hero-3d-crest-slot {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 136px;
+  pointer-events: none;
+}
+
+.hero-css3d-pulse {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 3px solid #fde68a;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-css3d-pulse.is-pulsing {
+  animation: css3dPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes css3dPulse {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* Hero Overlay Typography & Above-the-Fold Rhythm */
 .hero-3d-overlay {
   position: absolute;
   inset: 0;
@@ -45,7 +182,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 20px 64px;
+  padding: 20px 20px 64px;
   pointer-events: none;
   text-align: center;
 }
@@ -55,44 +192,46 @@ body:not(.has-ticker) .hero-3d-overlay {
 }
 
 .hero-3d-top {
-  max-width: 840px;
+  max-width: 860px;
   will-change: transform, opacity;
 }
 
 .hero-3d-top .pengumuman {
   pointer-events: auto;
-  margin-bottom: 10px !important;
-  font-size: 0.74rem !important;
-  padding: 5px 16px !important;
+  margin-bottom: 8px !important;
+  font-size: 0.72rem !important;
+  padding: 4px 15px !important;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.76);
 }
 
 .hero-3d-top .hero-yayasan {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fde68a;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .hero-3d-top .hero-sekolah {
-  font-size: clamp(1.4rem, 3.1vw, 2.28rem);
+  font-size: clamp(1.42rem, 3.05vw, 2.24rem);
   font-weight: 800;
   line-height: 1.12;
   color: #ffffff;
   margin-bottom: 6px;
-  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
+  text-wrap: balance;
 }
 
 .hero-3d-top .tagline {
-  font-size: clamp(0.72rem, 1.25vw, 0.86rem);
-  color: rgba(241, 245, 249, 0.9);
-  max-width: 600px;
+  font-size: clamp(0.72rem, 1.18vw, 0.84rem);
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 690px;
   margin: 0 auto;
   line-height: 1.45;
+  text-wrap: balance;
 }
 
 .hero-3d-bottom {
@@ -100,7 +239,7 @@ body:not(.has-ticker) .hero-3d-overlay {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   will-change: transform, opacity;
 }
 
@@ -109,11 +248,14 @@ body:not(.has-ticker) .hero-3d-overlay {
 }
 
 .hero-3d-cue {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(253, 230, 138, 0.88);
+  color: #fef08a;
+  background: rgba(15, 23, 42, 0.62);
+  padding: 3px 12px;
+  border-radius: 999px;
 }
 
 /* Phase 2 Callout Cards around the Spinning 3D Crest */
@@ -128,12 +270,12 @@ body:not(.has-ticker) .hero-3d-overlay {
 
 .hero-3d-callout {
   position: absolute;
-  width: 248px;
+  width: clamp(195px, 22vw, 248px);
   padding: 13px 15px;
   border-radius: 16px;
-  background: rgba(9, 19, 38, 0.90);
-  border: 1px solid rgba(251, 191, 36, 0.38);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  background: rgba(9, 19, 38, 0.92);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
   text-align: left;
   opacity: 0;
   transform: translate3d(0, 18px, 0) scale(0.96);
@@ -147,10 +289,10 @@ body:not(.has-ticker) .hero-3d-overlay {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.hero-3d-callout.pos-tl { top: 10%; left: 3.5%; }
-.hero-3d-callout.pos-tr { top: 10%; right: 3.5%; }
-.hero-3d-callout.pos-bl { bottom: 24%; left: 3.5%; }
-.hero-3d-callout.pos-br { bottom: 25%; right: 3.5%; }
+.hero-3d-callout.pos-tl { top: 10%; left: 3%; }
+.hero-3d-callout.pos-tr { top: 10%; right: 3%; }
+.hero-3d-callout.pos-bl { bottom: 26%; left: 3%; }
+.hero-3d-callout.pos-br { bottom: 26%; right: 3%; }
 
 .hero-3d-callout .c-num {
   display: inline-block;
@@ -171,7 +313,7 @@ body:not(.has-ticker) .hero-3d-overlay {
 .hero-3d-callout p {
   font-size: 0.67rem;
   line-height: 1.45;
-  color: #cbd5e1;
+  color: #e2e8f0;
   margin: 0;
 }
 
@@ -181,33 +323,43 @@ body:not(.has-ticker) .hero-3d-overlay {
     height: 205vh;
   }
   .hero-3d-stage {
-    top: 64px;
-    height: calc(100dvh - 64px);
+    top: 66px;
+    height: calc(100dvh - 66px);
+  }
+  .hero-3d-crest-slot {
+    min-height: 112px;
   }
   .hero-3d-overlay {
-    padding: 12px 12px 154px;
+    padding: 12px 12px 112px;
+  }
+  .hero-3d-cue {
+    font-size: 0.56rem;
+    padding: 3px 10px;
   }
   .hero-3d-top .pengumuman {
-    font-size: 0.66rem !important;
-    padding: 5px 12px !important;
-    margin-bottom: 6px !important;
+    font-size: 0.64rem !important;
+    padding: 4px 11px !important;
+    margin-bottom: 5px !important;
   }
   .hero-3d-top .hero-yayasan {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
   .hero-3d-top .tagline {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
+    max-width: 96%;
   }
   .hero-3d-bottom .hero-actions {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
   }
   .hero-3d-bottom .hero-actions .btn {
-    padding: 8px 12px !important;
-    font-size: 12px !important;
+    min-height: 44px;
+    padding: 10px 14px !important;
+    font-size: 12.5px !important;
     width: auto !important;
+    max-width: 100%;
     white-space: nowrap;
   }
   .hero-3d-callouts {
@@ -215,7 +367,7 @@ body:not(.has-ticker) .hero-3d-overlay {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     align-content: space-between;
-    padding: 12px 10px 158px;
+    padding: 28px 10px 58px;
   }
   body:not(.has-ticker) .hero-3d-callouts,
   body:not(.has-ticker) .hero-3d-overlay {
@@ -247,7 +399,19 @@ body:not(.has-ticker) .hero-3d-overlay {
     height: auto;
     min-height: 540px;
   }
+  .hero-3d-overlay {
+    position: relative;
+    inset: auto;
+    min-height: 540px;
+    padding-bottom: 36px;
+  }
+  .hero-3d-callout {
+    transition: none !important;
+  }
   .hero-3d-callouts {
     display: none;
+  }
+  .hero-css3d-pulse.is-pulsing {
+    animation: none !important;
   }
 }

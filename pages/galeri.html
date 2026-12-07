@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-season="natal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,10 +26,12 @@
     } catch (e) { }
   })();
 </script>
-<link rel="stylesheet" href="../assets/css/style.css?v=89">
+<link rel="stylesheet" href="../assets/css/style.css?v=92">
+<link rel="stylesheet" href="../assets/css/natal-theme.css?v=9">
 <link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
 
 <header>
   <div class="container nav">
@@ -52,12 +54,13 @@
       <a href="pendaftaran.html" class="nav-cta">Pendaftaran PPDB ↗</a>
     </nav>
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap">🌙</button>
-      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu navigasi">☰</button>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti mode gelap terang" title="Mode gelap" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu navigasi" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
 </header>
 
+<main id="main-content" tabindex="-1">
 <section class="page-hero">
   <div class="container">
     <h1>Galeri Kegiatan</h1>
@@ -107,103 +110,24 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   © 2026 Yayasan Pendidikan Kristen Methodist Titus<br>TK-SD-SMP Swasta Methodist-11
-  <div class="footer-meta">Versi 0.0072</div>
+  <div class="natal-footer-note">🎄 Damai Natal Menyertai Keluarga Besar Methodist-11 · 2026/2027 ✨</div>
+  <div class="footer-meta">Versi 0.0074</div>
 </footer>
 
   <div class="lightbox" id="lightbox" onclick="lightboxBg(event)">
     <button type="button" class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Tutup galeri">✕</button>
     <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Foto sebelumnya">‹</button>
-    <img id="lb-img" src="" alt="Foto dokumentasi Methodist-11">
+    <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Foto dokumentasi Methodist-11">
     <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Foto berikutnya">›</button>
     <div class="lb-counter" id="lb-counter"></div>
   </div>
 
-<script>
-  function toggleTheme() {
-    var el = document.documentElement;
-    var t = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    el.setAttribute('data-theme', t);
-    try { localStorage.setItem('m11-theme', t); } catch (e) { }
-    var b = document.getElementById('theme-toggle');
-    if (b) b.textContent = t === 'dark' ? '☀️' : '🌙';
-  }
-  (function () {
-    var b = document.getElementById('theme-toggle');
-    if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-  })();
-
-  function toggleMenu(force) {
-    var menu = document.getElementById('menu');
-    if (!menu) return;
-    var open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
-    menu.classList.toggle('open', open);
-    var btn = document.querySelector('.menu-toggle');
-    if (btn) {
-      btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-      btn.textContent = open ? '✕' : '☰';
-    }
-  }
-  function closeMenu() { toggleMenu(false); }
-  document.querySelectorAll('#menu a').forEach(function (a) {
-    a.addEventListener('click', closeMenu);
-  });
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('header')) closeMenu();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      var lb = document.getElementById('lightbox');
-      if (!lb || !lb.classList.contains('open')) closeMenu();
-    }
-  });
-  var lbItems = [];
-  var lbIdx = 0;
-  function galeriItems() {
-    var imgs = document.querySelectorAll('.list-item img');
-    return Array.prototype.slice.call(imgs).map(function (i) { return i.src; });
-  }
-  function openLightbox(src) {
-    lbItems = galeriItems();
-    lbIdx = lbItems.indexOf(src);
-    if (lbIdx === -1) lbIdx = 0;
-    showLb();
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function lightboxBg(e) {
-    if (e.target.id === 'lightbox') closeLightbox();
-  }
-  function showLb() {
-      var img = document.getElementById('lb-img');
-      if (img) img.src = lbItems[lbIdx];
-      var counter = document.getElementById('lb-counter');
-      if (counter) {
-        counter.textContent = lbItems.length > 1 ? ((lbIdx + 1) + ' / ' + lbItems.length) : '';
-        counter.hidden = lbItems.length < 2;
-      }
-      document.querySelectorAll('.lb-prev, .lb-next').forEach(function (btn) {
-        btn.hidden = lbItems.length < 2;
-      });
-    }
-  function lbNav(d) {
-    lbIdx = (lbIdx + d + lbItems.length) % lbItems.length;
-    showLb();
-  }
-  document.addEventListener('keydown', function (e) {
-    if (!document.getElementById('lightbox').classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') lbNav(-1);
-    if (e.key === 'ArrowRight') lbNav(1);
-  });
-</script>
-<script src="../assets/js/lightbox-zoom.js" defer></script>
+<script src="../assets/js/site.js?v=35" defer></script>
+<script src="../assets/js/lightbox-zoom.js?v=2" defer></script>
+<script src="../assets/js/natal-snow.js?v=7" defer></script>
 </body>
 </html>
