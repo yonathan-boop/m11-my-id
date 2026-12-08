@@ -335,13 +335,214 @@
       var lr = snowLayer.getBoundingClientRect();
       var localX = bestCx - lr.left;
       var localY = bestCy - lr.top;
+      var isGold = bestFlake.classList.contains('is-gold');
       bestFlake.classList.add('is-popped');
-      burstSnowflakeAt(localX, localY, bestFlake.classList.contains('is-gold'));
+      playSnowPopSound(isGold);
+      burstSnowflakeAt(localX, localY, isGold);
       respawnFlake(bestFlake);
     }, { passive: true });
   }
 
-  /* --- 3. Interactive Christmas Ornaments (Snowman & Gift Box) --- */
+  /* --- 3. Lightweight Zero-KB Web Audio API Festive Sound Engine --- */
+  var SFX_STORAGE_KEY = 'm11_natal_sfx';
+  var sfxMuted = false;
+  try {
+    sfxMuted = window.localStorage && window.localStorage.getItem(SFX_STORAGE_KEY) === 'off';
+  } catch (_e) {
+    sfxMuted = false;
+  }
+
+  var audioCtx = null;
+  var masterGain = null;
+  var noiseBuf = null;
+  var popNoteIdx = 0;
+  var lastPopAudioMs = 0;
+  var sfxCount = 0;
+  var lastSfxType = '';
+  var PENTATONIC_CHIMES = [1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0];
+
+  function getAudioReady() {
+    if (sfxMuted) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) {
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+        audioCtx.resume().catch(function () {});
+      }
+      if (!noiseBuf) {
+        var len = Math.floor(audioCtx.sampleRate * 0.14);
+        noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        var data = noiseBuf.getChannelData(0);
+        for (var i = 0; i < len; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      return audioCtx;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function playTone(ctx, freq, startTime, dur, peakGain, wave, endFreq) {
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = wave || 'sine';
+    osc.frequency.setValueAtTime(freq, startTime);
+    if (endFreq && endFreq > 0) {
+      osc.frequency.exponentialRampToValueAtTime(endFreq, startTime + dur);
+    }
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(peakGain, startTime + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(startTime);
+    osc.stop(startTime + dur + 0.02);
+  }
+
+  function playNoiseBurst(ctx, startTime, dur, peakGain, filterType, filterFreq, q) {
+    if (!noiseBuf) return;
+    var src = ctx.createBufferSource();
+    src.buffer = noiseBuf;
+    var flt = ctx.createBiquadFilter();
+    flt.type = filterType || 'highpass';
+    flt.frequency.setValueAtTime(filterFreq || 3400, startTime);
+    if (q) flt.Q.setValueAtTime(q, startTime);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(peakGain, startTime + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+    src.connect(flt);
+    flt.connect(g);
+    g.connect(masterGain);
+    src.start(startTime);
+    src.stop(startTime + dur + 0.015);
+  }
+
+  function playSnowPopSound(isGold) {
+    if (sfxMuted) return;
+    var nowMs = Date.now();
+    if (nowMs - lastPopAudioMs < 45) return;
+    lastPopAudioMs = nowMs;
+    sfxCount++;
+    lastSfxType = 'snow-pop';
+    var ctx = getAudioReady();
+    if (!ctx) return;
+    try {
+      var t = ctx.currentTime + 0.004;
+      playNoiseBurst(ctx, t, 0.028, 0.09, 'highpass', 3400, 1.0);
+      playTone(ctx, 900, t, 0.055, 0.11, 'sine', 1480);
+      if (isGold) {
+        playTone(ctx, 1567.98, t + 0.012, 0.19, 0.13, 'sine');
+        playTone(ctx, 2349.32, t + 0.028, 0.18, 0.08, 'triangle');
+      } else {
+        var note = PENTATONIC_CHIMES[popNoteIdx % PENTATONIC_CHIMES.length];
+        popNoteIdx++;
+        var shimmer = 1 + (Math.random() - 0.5) * 0.015;
+        playTone(ctx, note * shimmer, t + 0.012, 0.16, 0.12, 'triangle');
+      }
+    } catch (_e) {}
+  }
+
+  function playSnowmanGreetSound() {
+    if (sfxMuted) return;
+    sfxCount++;
+    lastSfxType = 'snowman-greet';
+    var ctx = getAudioReady();
+    if (!ctx) return;
+    try {
+      var t = ctx.currentTime + 0.006;
+      var notes = [
+        { f: 392.0, at: 0.0, dur: 0.14, g: 0.14 },
+        { f: 493.88, at: 0.10, dur: 0.15, g: 0.14 },
+        { f: 587.33, at: 0.21, dur: 0.16, g: 0.15 },
+        { f: 783.99, at: 0.34, dur: 0.28, g: 0.16 }
+      ];
+      for (var i = 0; i < notes.length; i++) {
+        var n = notes[i];
+        playTone(ctx, n.f, t + n.at, n.dur, n.g, 'triangle');
+      }
+      playTone(ctx, 1567.98, t + 0.34, 0.24, 0.07, 'sine');
+      playNoiseBurst(ctx, t + 0.05, 0.07, 0.07, 'bandpass', 5800, 4.5);
+      playNoiseBurst(ctx, t + 0.28, 0.09, 0.08, 'bandpass', 6600, 4.5);
+    } catch (_e) {}
+  }
+
+  function playGiftOpenSound() {
+    if (sfxMuted) return;
+    sfxCount++;
+    lastSfxType = 'gift-open';
+    var ctx = getAudioReady();
+    if (!ctx) return;
+    try {
+      var t = ctx.currentTime + 0.006;
+      playNoiseBurst(ctx, t, 0.07, 0.09, 'bandpass', 2600, 2.2);
+      playTone(ctx, 340, t, 0.085, 0.12, 'sine', 780);
+      var arp = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51];
+      for (var i = 0; i < arp.length; i++) {
+        var isLast = i === arp.length - 1;
+        playTone(ctx, arp[i], t + 0.06 + i * 0.07, isLast ? 0.32 : 0.22, isLast ? 0.15 : 0.12, 'sine');
+        playTone(ctx, arp[i] * 2, t + 0.06 + i * 0.07, 0.14, 0.04, 'triangle');
+      }
+    } catch (_e) {}
+  }
+
+  function syncSfxToggleUI() {
+    var btns = document.querySelectorAll('.natal-sfx-toggle');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.classList.toggle('is-muted', sfxMuted);
+      b.setAttribute('aria-pressed', sfxMuted ? 'false' : 'true');
+      b.textContent = sfxMuted ? '🔇 Bisu' : '🔊 Suara';
+    }
+  }
+
+  function setSfxMuted(val) {
+    sfxMuted = !!val;
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(SFX_STORAGE_KEY, sfxMuted ? 'off' : 'on');
+      }
+    } catch (_e) {}
+    syncSfxToggleUI();
+    return sfxMuted;
+  }
+
+  window.__natalSfx = {
+    getMuted: function () { return sfxMuted; },
+    setMuted: setSfxMuted,
+    getStats: function () { return { count: sfxCount, lastType: lastSfxType }; }
+  };
+
+  function bindSfxToggle() {
+    syncSfxToggleUI();
+    var btns = document.querySelectorAll('.natal-sfx-toggle');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      if (btn.dataset.sfxBound === '1') continue;
+      btn.dataset.sfxBound = '1';
+      btn.addEventListener('click', function () {
+        var nextMuted = !sfxMuted;
+        setSfxMuted(nextMuted);
+        if (!nextMuted) {
+          var ctx = getAudioReady();
+          if (ctx) {
+            try {
+              playTone(ctx, 1046.5, ctx.currentTime + 0.004, 0.14, 0.11, 'sine');
+            } catch (_e) {}
+          }
+        }
+      });
+    }
+  }
+
+  /* --- 4. Interactive Christmas Ornaments (Snowman & Gift Box) --- */
   function showFestiveToast(msg) {
     var toast = document.getElementById('fx-mini-toast');
     if (!toast) {
@@ -390,6 +591,11 @@
       btn.dataset.natalBound = '1';
       btn.addEventListener('click', function () {
         var msg = btn.getAttribute('data-natal-msg') || '🎄 Selamat Natal 2026 & Tahun Baru 2027!';
+        if (btn.classList.contains('natal-ornament-btn--snow')) {
+          playSnowmanGreetSound();
+        } else {
+          playGiftOpenSound();
+        }
         showFestiveToast(msg);
         if (!prefersReduced) {
           btn.classList.remove('is-popping');
@@ -404,6 +610,7 @@
   function boot() {
     if (!prefersReduced) buildSnowLayer();
     bindSnowPop();
+    bindSfxToggle();
     bindOrnaments();
   }
 

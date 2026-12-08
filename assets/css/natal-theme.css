@@ -389,7 +389,7 @@ html[data-season="natal"] .stat-strip::before {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 15px;
   border-radius: 999px;
   border: 1.5px solid #dc2626;
@@ -413,6 +413,32 @@ html[data-season="natal"] .stat-strip::before {
 [data-theme="dark"] .natal-ornament-btn--snow {
   background: rgba(255, 255, 255, 0.96);
   color: #991b1b;
+}
+
+.natal-sfx-toggle {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-color: rgba(185, 28, 28, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #7f1d1d;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .natal-sfx-toggle {
+  border-color: rgba(254, 240, 138, 0.45);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fde68a;
+}
+
+.natal-sfx-toggle.is-muted {
+  opacity: 0.78;
+  border-color: #94a3b8;
+  color: #475569;
+}
+
+[data-theme="dark"] .natal-sfx-toggle.is-muted {
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #cbd5e1;
 }
 
 .natal-ornament-btn:hover {
