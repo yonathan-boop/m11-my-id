@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
 
-# Tools internal (Generator RPP) & Buku Retreat tidak diindeks
+# Tools internal (Generator RPP), Buku Retreat & Kamar/Bus tidak diindeks
 Disallow: /rpp/
 Disallow: /buku/
+Disallow: /kamar-dan-bus/
+Disallow: /kamar-dan-buss/
 
 Sitemap: https://methodist-11.my.id/sitemap.xml

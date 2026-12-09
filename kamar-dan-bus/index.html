@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Penyusun Kamar &amp; Bus — Retreat XIII Methodist-11 (2027)</title>
+  <link rel="stylesheet" href="./style.css?v=20261209">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <div class="brand-badge">M-11</div>
+        <div>
+          <h1>Penyusun Kamar &amp; Bus — Retreat XIII (2027)</h1>
+          <p class="subtitle">Tarik &amp; lepas (drag &amp; drop) atau klik nama lalu klik kamar/bus tujuan</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="saveStatus" class="save-badge saved">Tersimpan di browser</span>
+        <button id="btnUndo" class="btn btn-ghost" title="Batalkan langkah terakhir (Ctrl+Z)" disabled>↶ Undo</button>
+        <button id="btnExportJson" class="btn btn-ghost" title="Unduh salinan file .json untuk dikirim lewat WA / cadangan">💾 Backup (.json)</button>
+        <button id="btnImportJson" class="btn btn-ghost" title="Muat file .json dari perangkat lain">📂 Muat (.json)</button>
+        <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
+        <button id="btnExportXlsx" class="btn btn-green">⬇ Excel (.xlsx)</button>
+        <button id="btnExportDocx" class="btn btn-navy">⬇ Word (.docx)</button>
+        <button id="btnExportPdf" class="btn btn-red" title="PDF 1 lembar ukuran pas kotak buku (14 × 16,4 cm)">⬇ PDF (Siap Buku)</button>
+        <button id="btnExportPng" class="btn btn-amber" title="Gambar PNG tajam 300 DPI ukuran pas kotak buku (14 × 16,4 cm), siap Insert Picture ke Word">🖼 PNG (Siap Buku)</button>
+        <button id="btnPrint" class="btn btn-ghost">🖨 Cetak</button>
+      </div>
+    </div>
+
+    <div class="nav-strip">
+      <div class="tabs">
+        <button id="tabRooms" class="tab-btn active" data-tab="rooms">🛏️ Susunan Kamar</button>
+        <button id="tabBuses" class="tab-btn" data-tab="buses">🚌 Pembagian Bus (3 Bus)</button>
+      </div>
+
+      <div class="find-placed">
+        <input id="globalFindInput" type="search" placeholder="Cari orang yang sudah masuk kamar/bus...">
+        <span id="globalFindResult" class="find-result"></span>
+      </div>
+    </div>
+  </header>
+
+  <section id="summaryRibbon" class="summary-ribbon"></section>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-hdr">
+        <div>
+          <h2 id="poolTitle">Belum Masuk Kamar</h2>
+          <p class="pool-hint" id="poolHint">Klik nama lalu klik kamar, atau seret langsung</p>
+        </div>
+        <button id="btnAddPerson" class="btn btn-sm btn-outline">+ Tambah Nama</button>
+      </div>
+
+      <div class="sidebar-controls">
+        <input id="poolSearch" type="search" placeholder="Cari nama, kelas, atau kelompok...">
+        <div id="filterPills" class="filter-pills"></div>
+      </div>
+
+      <div id="busQuickBar" class="bus-quick-bar hidden">
+        <div class="quick-row">
+          <label for="kelompokSelect">Isi per Kelompok:</label>
+          <select id="kelompokSelect"></select>
+        </div>
+        <div class="quick-btns">
+          <button class="btn btn-xs btn-navy" data-quick-bus="bus_a">→ Bus A</button>
+          <button class="btn btn-xs btn-navy" data-quick-bus="bus_b">→ Bus B</button>
+          <button class="btn btn-xs btn-navy" data-quick-bus="bus_c">→ Bus C</button>
+        </div>
+        <div class="quick-utility">
+          <button id="btnAutoDistribute" class="btn btn-xs btn-amber">⚡ Auto-Bagi Rata (3 Bus)</button>
+          <button id="btnResetTab" class="btn btn-xs btn-danger-outline">Kosongkan Bus</button>
+        </div>
+      </div>
+
+      <div id="roomQuickBar" class="room-quick-bar">
+        <span id="selectedTip" class="selected-tip"></span>
+        <button id="btnResetRooms" class="btn btn-xs btn-danger-outline">Kosongkan Kamar</button>
+      </div>
+
+      <div id="poolList" class="pool-list" data-drop-zone="pool"></div>
+    </aside>
+
+    <section class="board-area">
+      <div id="roomsView" class="rooms-view"></div>
+      <div id="busesView" class="buses-view hidden"></div>
+    </section>
+  </main>
+
+  <!-- Modal Tambah Nama -->
+  <div id="addPersonModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Tambah Nama Peserta / Supir</h3>
+      <form id="addPersonForm">
+        <label>Nama Lengkap
+          <input id="newPersonName" type="text" required placeholder="Contoh: Supir Bus A / Guru Baru">
+        </label>
+        <div class="form-row">
+          <label>Kategori
+            <select id="newPersonCat">
+              <option value="Guru/Panitia">Guru / Panitia</option>
+              <option value="NCO">NCO</option>
+              <option value="Murid">Murid</option>
+            </select>
+          </label>
+          <label>Jenis Kelamin
+            <select id="newPersonGender">
+              <option value="L">Putra (L)</option>
+              <option value="P">Putri (P)</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Kelas / Peran
+            <input id="newPersonRole" type="text" placeholder="Contoh: Supir / 6A / Panitia">
+          </label>
+          <label>Kelompok (opsional)
+            <input id="newPersonKelompok" type="text" placeholder="Contoh: SINAI">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelAddPerson" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-navy">Simpan Nama</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Kamar -->
+  <div id="addRoomModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Tambah Kamar Baru</h3>
+      <form id="addRoomForm">
+        <input id="newRoomSection" type="hidden">
+        <div class="form-row">
+          <label>Nomor Kamar
+            <input id="newRoomNumber" type="text" required placeholder="Contoh: 319">
+          </label>
+          <label>Kapasitas (maks. 3)
+            <input id="newRoomCap" type="number" min="1" max="3" value="3" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Khusus Putra / Putri
+            <select id="newRoomGender">
+              <option value="">Pilih nanti di kartu kamar</option>
+              <option value="L">Putra (L)</option>
+              <option value="P">Putri (P)</option>
+            </select>
+          </label>
+          <label>Catatan (opsional)
+            <input id="newRoomNote" type="text" placeholder="Contoh: Guru / Ekstra">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelAddRoom" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-navy">Tambah Kamar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printSheet" class="print-sheet"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./exporters.js?v=20261209"></script>
+  <script src="./app.js?v=20261209"></script>
+</body>
+</html>
