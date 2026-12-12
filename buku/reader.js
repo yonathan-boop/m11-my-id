@@ -6,9 +6,9 @@ const EDITIONS = {
     aspect: 467.8 / 612.1,
     pagePrefix: '/buku/pages/p',
     thumbPrefix: '/buku/thumbs/t',
-    pdfUrl: '/buku/buku-retreat-2027.pdf?v=202612120721',
+    pdfUrl: '/buku/buku-retreat-2027.pdf?v=202612120955',
     pdfName: 'Buku-Retreat-2027-Murid.pdf',
-    ver: '202612120721',
+    ver: '202612120955',
   },
   guru: {
     key: 'guru',
@@ -17,9 +17,9 @@ const EDITIONS = {
     aspect: 467.8 / 612.1,
     pagePrefix: '/buku/guru/pages/p',
     thumbPrefix: '/buku/guru/thumbs/t',
-    pdfUrl: '/buku/buku-retreat-2027-guru.pdf?v=202612120721',
+    pdfUrl: '/buku/buku-retreat-2027-guru.pdf?v=202612120955',
     pdfName: 'Buku-Retreat-2027-Guru.pdf',
-    ver: '202612120721',
+    ver: '202612120955',
   },
 };
 
