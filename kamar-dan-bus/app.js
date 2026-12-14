@@ -1078,6 +1078,12 @@
           Array.isArray(parsed.buses)
         ) {
           state = parsed;
+          const zef = state.participants.find((p) => p.id === "p_049" && p.category === "NCO");
+          if (zef) {
+            zef.category = "Guru/Panitia";
+            zef.role = "PD (Panitia)";
+            saveToServer();
+          }
           render();
           const hhmmss = (state.updatedAt || "").slice(11, 19);
           $("saveStatus").textContent = hhmmss ? `Tersimpan (${hhmmss})` : "Tersimpan di browser";
