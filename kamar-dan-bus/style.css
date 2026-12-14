@@ -29,15 +29,14 @@ html, body {
   color: var(--text);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   font-size: 14px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .hidden { display: none !important; }
 
 /* Topbar */
 .topbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
   background: var(--navy);
   color: #fff;
@@ -221,8 +220,8 @@ html, body {
 
 .sidebar {
   position: sticky;
-  top: 108px;
-  max-height: calc(100vh - 124px);
+  top: 12px;
+  max-height: calc(100vh - 24px);
   display: flex;
   flex-direction: column;
   background: var(--surface);
