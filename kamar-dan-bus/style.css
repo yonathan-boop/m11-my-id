@@ -820,6 +820,29 @@ html, body {
   z-index: 100;
 }
 
+
+.gender-mini-btn {
+  white-space: nowrap;
+}
+.gender-reset-btn {
+  width: 100%;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.gender-reset-btn:hover {
+  background: #f1f5f9;
+  color: var(--navy);
+  border-color: #94a3b8;
+}
+
 @media (max-width: 1200px) {
   .rooms-grid { grid-template-columns: repeat(3, minmax(190px, 1fr)); }
 }

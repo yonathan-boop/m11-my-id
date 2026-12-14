@@ -339,6 +339,8 @@
                   </div>
                 </div>
               `
+              : members.length === 0
+              ? `<button type="button" class="gender-reset-btn" data-reset-room-gender="${rm.id}" title="Kembalikan ke belum pilih jenis kamar (terkunci)">&#8634; Reset pilihan jenis kamar</button>`
               : "";
 
             const memberRows = members
@@ -537,6 +539,24 @@
         render();
         saveToServer();
         showToast(`Kamar ${rm.number} diganti ke ${rm.gender === "L" ? "Putra (L)" : "Putri (P)"}.`);
+      }
+      return;
+    }
+
+    const resetGenBtn = e.target.closest("[data-reset-room-gender]");
+    if (resetGenBtn) {
+      e.stopPropagation();
+      const rm = state.rooms.find((r) => r.id === resetGenBtn.dataset.resetRoomGender);
+      if (rm) {
+        if (rm.members.length > 0) {
+          showToast(`Kamar ${rm.number} masih terisi. Keluarkan penghuninya dulu untuk reset jenis kamar.`);
+          return;
+        }
+        pushUndo();
+        rm.gender = "";
+        render();
+        saveToServer();
+        showToast(`Jenis kamar ${rm.number} direset (terkunci kembali).`);
       }
       return;
     }
