@@ -34,6 +34,7 @@
     if (!p) return "";
     if (p.category === "Murid" && p.className) return `${p.name} (${p.className})`;
     if (p.category === "NCO") return `${p.name} (NCO)`;
+    if (p.category === "CNCO") return `${p.name} (CNCO)`;
     return p.name;
   }
 

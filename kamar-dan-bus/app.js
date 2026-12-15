@@ -132,6 +132,7 @@
     if (activeFilter === "MURID" && p.category !== "Murid") return false;
     if (activeFilter === "GURU" && p.category !== "Guru/Panitia") return false;
     if (activeFilter === "NCO" && p.category !== "NCO") return false;
+    if (activeFilter === "CNCO" && p.category !== "CNCO") return false;
     if (activeFilter === "L" && p.gender !== "L") return false;
     if (activeFilter === "P" && p.gender !== "P") return false;
     if (["6A", "6B", "9A", "9B"].includes(activeFilter) && p.className !== activeFilter) return false;
@@ -175,7 +176,7 @@
     }
 
     $("summaryRibbon").innerHTML = `
-      <span class="stat-chip">Total Peserta: <b>${pAll.length}</b> (${muridCount} Murid + ${staffCount} Guru/Panitia/NCO)</span>
+      <span class="stat-chip">Total Peserta: <b>${pAll.length}</b> (${muridCount} Murid + ${staffCount} Guru/Panitia/NCO/CNCO)</span>
       <span class="stat-chip ok">Sudah Masuk: <b>${assignedCount}</b></span>
       <span class="stat-chip ${unassignedCount > 0 ? "warn" : "ok"}">Belum Masuk: <b>${unassignedCount}</b></span>
       ${extraChips}
@@ -188,6 +189,7 @@
       ["MURID", "Murid"],
       ["GURU", "Guru/Panitia"],
       ["NCO", "NCO"],
+      ["CNCO", "CNCO"],
       ["L", "Putra (L)"],
       ["P", "Putri (P)"],
       ["6A", "6A"],
@@ -246,6 +248,8 @@
             ? `<span class="tag tag-cls">${p.className}</span>`
             : p.category === "NCO"
             ? `<span class="tag tag-nco">NCO</span>`
+            : p.category === "CNCO"
+            ? `<span class="tag tag-cnco">CNCO</span>`
             : `<span class="tag tag-guru">Guru/Panitia</span>`;
         const klpTag = p.kelompok ? `<span class="tag tag-klp">${p.kelompok}</span>` : "";
         const selCls = selectedPersonId === p.id ? "selected" : "";
@@ -351,6 +355,8 @@
                     ? `<span class="tag tag-cls">${m.className}</span>`
                     : m.category === "NCO"
                     ? `<span class="tag tag-nco">NCO</span>`
+                    : m.category === "CNCO"
+                    ? `<span class="tag tag-cnco">CNCO</span>`
                     : `<span class="tag tag-guru">Guru</span>`;
                 return `
                   <div class="member-pill ${matched}" draggable="true" data-person-id="${m.id}" data-from-type="room" data-from-id="${rm.id}">
@@ -438,6 +444,8 @@
                 ? `<span class="tag tag-cls">${m.className}</span>`
                 : m.category === "NCO"
                 ? `<span class="tag tag-nco">NCO</span>`
+                : m.category === "CNCO"
+                ? `<span class="tag tag-cnco">CNCO</span>`
                 : `<span class="tag tag-guru">Guru</span>`;
             const klpTag = m.kelompok ? `<span class="tag tag-klp">${m.kelompok}</span>` : "";
             return `
@@ -465,7 +473,7 @@
               </div>
             </div>
             <div class="bus-stats">
-              <span>Guru/Panitia/NCO: ${guruCnt}</span>
+              <span>Guru/Panitia/NCO/CNCO: ${guruCnt}</span>
               <span>• Murid: ${muridCnt}</span>
               <span>• L: ${lCnt} / P: ${pCnt}</span>
             </div>
@@ -1078,12 +1086,46 @@
           Array.isArray(parsed.buses)
         ) {
           state = parsed;
+          let migrated = false;
           const zef = state.participants.find((p) => p.id === "p_049" && p.category === "NCO");
           if (zef) {
             zef.category = "Guru/Panitia";
             zef.role = "PD (Panitia)";
-            saveToServer();
+            migrated = true;
           }
+          const charlotte = state.participants.find((p) => p.id === "p_097" && p.category !== "CNCO");
+          if (charlotte) {
+            charlotte.category = "CNCO";
+            charlotte.role = "CNCO";
+            migrated = true;
+          }
+          const hasHelious = state.participants.some(
+            (p) => p.id === "p_117" || String(p.name || "").trim().toLowerCase() === "helious"
+          );
+          if (!hasHelious) {
+            state.participants.push({
+              id: "p_117",
+              name: "Helious",
+              category: "CNCO",
+              className: "",
+              role: "CNCO",
+              gender: "L",
+              kelompok: "",
+            });
+            migrated = true;
+          }
+          const hadRafael = state.participants.some((p) => p.id === "p_090");
+          if (hadRafael) {
+            state.participants = state.participants.filter((p) => p.id !== "p_090");
+            for (const r of state.rooms) {
+              if (Array.isArray(r.members)) r.members = r.members.filter((id) => id !== "p_090");
+            }
+            for (const b of state.buses) {
+              if (Array.isArray(b.members)) b.members = b.members.filter((id) => id !== "p_090");
+            }
+            migrated = true;
+          }
+          if (migrated) saveToServer();
           render();
           const hhmmss = (state.updatedAt || "").slice(11, 19);
           $("saveStatus").textContent = hhmmss ? `Tersimpan (${hhmmss})` : "Tersimpan di browser";

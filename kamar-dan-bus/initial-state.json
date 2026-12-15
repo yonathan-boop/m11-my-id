@@ -804,15 +804,6 @@
       "kelompok": "YERUSALEM"
     },
     {
-      "id": "p_090",
-      "name": "Rafael Tristan Sitompul",
-      "category": "Murid",
-      "className": "9A",
-      "role": "9A",
-      "gender": "L",
-      "kelompok": "YERUSALEM"
-    },
-    {
       "id": "p_091",
       "name": "Rayen Azarael Aurelio Sembiring",
       "category": "Murid",
@@ -869,9 +860,9 @@
     {
       "id": "p_097",
       "name": "Charlotte Luxandra",
-      "category": "NCO",
+      "category": "CNCO",
       "className": "",
-      "role": "NCO",
+      "role": "CNCO",
       "gender": "P",
       "kelompok": "KAPERNAUM"
     },
@@ -1044,6 +1035,15 @@
       "className": "",
       "role": "Panitia",
       "gender": "P",
+      "kelompok": ""
+    },
+    {
+      "id": "p_117",
+      "name": "Helious",
+      "category": "CNCO",
+      "className": "",
+      "role": "CNCO",
+      "gender": "L",
       "kelompok": ""
     }
   ],
