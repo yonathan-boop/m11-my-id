@@ -1099,19 +1099,28 @@
             charlotte.role = "CNCO";
             migrated = true;
           }
-          const hasHelious = state.participants.some(
-            (p) => p.id === "p_117" || String(p.name || "").trim().toLowerCase() === "helious"
+          const helious = state.participants.find(
+            (p) =>
+              p.id === "p_117" ||
+              String(p.name || "").trim().toLowerCase() === "helious" ||
+              String(p.name || "").trim().toLowerCase() === "helious putra laurence"
           );
-          if (!hasHelious) {
+          if (!helious) {
             state.participants.push({
               id: "p_117",
-              name: "Helious",
+              name: "Helious Putra Laurence",
               category: "CNCO",
               className: "",
               role: "CNCO",
               gender: "L",
               kelompok: "",
             });
+            migrated = true;
+          } else if (helious.name !== "Helious Putra Laurence" || helious.category !== "CNCO" || helious.gender !== "L") {
+            helious.name = "Helious Putra Laurence";
+            helious.category = "CNCO";
+            helious.role = "CNCO";
+            helious.gender = "L";
             migrated = true;
           }
           const hadRafael = state.participants.some((p) => p.id === "p_090");
