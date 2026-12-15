@@ -29,7 +29,7 @@
     $("btnUndo").disabled = undoStack.length === 0;
   }
 
-  const STORAGE_KEY = "m11_retreat_2027_kamar_bus_v1";
+  const STORAGE_KEY = "m11_retreat_2027_kamar_bus_v2";
 
   function saveToServer() {
     const badge = $("saveStatus");

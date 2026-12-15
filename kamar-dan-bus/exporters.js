@@ -135,7 +135,7 @@
         ctx.strokeRect(x0, y0, colW, hdrH);
 
         const gen = rm.gender ? ` (${rm.gender})` : "";
-        const rawHdr = rm.note ? `${rm.number}${gen} - ${rm.note}` : `${rm.number}${gen}`;
+        const rawHdr = `${rm.number}${gen}`;
         setCanvasFont(ctx, "700", fsHdr);
         const hTxt = fitText(rawHdr, ctx, colW - 6);
         ctx.fillStyle = "#FFFFFF";
