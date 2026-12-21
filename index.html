@@ -67,6 +67,7 @@
 <link rel="stylesheet" href="assets/css/hero-3d.css?v=9">
 <link rel="stylesheet" href="assets/css/sections-fx.css?v=8">
 <link rel="stylesheet" href="assets/css/natal-theme.css?v=17">
+<link rel="stylesheet" href="assets/css/komentar.css?v=1">
 <link rel="icon" href="/assets/images/Picture1.png" type="image/png">
 </head>
 <body class="has-ticker">
@@ -1039,6 +1040,91 @@
     </div>
   </div>
 </section>
+
+<section class="komentar-sec" id="komentar" aria-labelledby="kmt-heading">
+  <div class="container">
+    <div class="kmt-head">
+      <span class="kmt-badge">💬 Suara Orang Tua &amp; Masyarakat</span>
+      <h2 id="kmt-heading">Komentar &amp; Saran</h2>
+      <p class="kmt-sub">Sampaikan masukan, pertanyaan, atau apresiasi Anda untuk membantu TK–SD–SMP Swasta Methodist-11 Medan terus bertumbuh lebih baik.</p>
+    </div>
+
+    <div class="kmt-grid">
+      <div class="kmt-card">
+        <div class="kmt-card-title">
+          <span>✍️ Tulis Komentar atau Saran</span>
+        </div>
+        <form id="kmt-form" autocomplete="off" novalidate>
+          <input type="text" id="kmt-website" name="website" class="kmt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="kmt-field">
+            <label for="kmt-nama">Nama Lengkap / Panggilan *</label>
+            <input type="text" id="kmt-nama" class="kmt-input" maxlength="80" placeholder="Contoh: Ibu Maria / Pak Budi" required>
+          </div>
+
+          <div class="kmt-row-2">
+            <div class="kmt-field">
+              <label for="kmt-peran">Status</label>
+              <select id="kmt-peran" class="kmt-select">
+                <option value="Orang Tua / Wali">Orang Tua / Wali</option>
+                <option value="Alumni">Alumni</option>
+                <option value="Siswa">Siswa</option>
+                <option value="Guru / Staf">Guru / Staf</option>
+                <option value="Masyarakat Umum">Masyarakat Umum</option>
+              </select>
+            </div>
+            <div class="kmt-field">
+              <label for="kmt-kategori">Kategori</label>
+              <select id="kmt-kategori" class="kmt-select">
+                <option value="Saran">Saran</option>
+                <option value="Apresiasi">Apresiasi</option>
+                <option value="Pertanyaan">Pertanyaan</option>
+                <option value="Fasilitas &amp; Layanan">Fasilitas &amp; Layanan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kmt-field">
+            <label>Penilaian Anda</label>
+            <input type="hidden" id="kmt-rating" value="5">
+            <div class="kmt-stars" role="group" aria-label="Pilih bintang penilaian">
+              <button type="button" class="kmt-star-btn" data-val="1" aria-label="1 bintang">★</button>
+              <button type="button" class="kmt-star-btn" data-val="2" aria-label="2 bintang">★</button>
+              <button type="button" class="kmt-star-btn" data-val="3" aria-label="3 bintang">★</button>
+              <button type="button" class="kmt-star-btn" data-val="4" aria-label="4 bintang">★</button>
+              <button type="button" class="kmt-star-btn" data-val="5" aria-label="5 bintang">★</button>
+            </div>
+          </div>
+
+          <div class="kmt-field">
+            <label for="kmt-pesan">Komentar / Saran *</label>
+            <textarea id="kmt-pesan" class="kmt-textarea" maxlength="1000" placeholder="Tulis komentar, saran, atau pertanyaan Anda di sini..." required></textarea>
+            <div class="kmt-char">
+              <span>Disimpan langsung &amp; tampil di halaman ini</span>
+              <span id="kmt-char-count">0 / 1000</span>
+            </div>
+          </div>
+
+          <button type="submit" id="kmt-submit" class="kmt-submit">Kirim Komentar &amp; Saran</button>
+          <div id="kmt-status" class="kmt-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="kmt-card">
+        <div class="kmt-card-title">
+          <span>📋 Daftar Komentar &amp; Saran</span>
+          <div style="display:flex;align-items:center;gap:.45rem;">
+            <div id="kmt-stats" class="kmt-stats"></div>
+            <button type="button" id="kmt-admin-toggle" class="kmt-admin-btn" title="Moderasi Admin">Kelola</button>
+          </div>
+        </div>
+        <div id="kmt-list" class="kmt-list">
+          <div class="kmt-empty">Memuat komentar...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -1963,5 +2049,6 @@
 <script type="module" src="assets/js/hero-3d.js?v=11"></script>
 <script src="assets/js/sections-fx.js?v=8" defer></script>
 <script src="assets/js/natal-snow.js?v=14" defer></script>
+<script src="assets/js/komentar.js?v=1" defer></script>
 </body>
 </html>
