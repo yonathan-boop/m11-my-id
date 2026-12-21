@@ -6,3 +6,5 @@ Thumbs.db
 # Dependencies & local temporary files
 node_modules/
 .temp/
+
+.wrangler/
